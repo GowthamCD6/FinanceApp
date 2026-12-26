@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { PublicHeader } from '../PublicHeader';
-import { PublicFooter } from '../PublicFooter';
+import { PublicHeader } from '../Layout/PublicHeader';
+import { PublicFooter } from '../Layout/PublicFooter';
 import { Lock, ShieldCheck, Key, Cpu, Server, CheckCircle, Award, Terminal } from 'lucide-react';
-import '../PublicLayout.css';
+import '../Layout/PublicLayout.css';
 
 export const SecurityStandard = () => {
   useEffect(() => {

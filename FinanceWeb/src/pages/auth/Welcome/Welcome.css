@@ -8,34 +8,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Surfaces */
-  --bg-page: #FFFFFF;
-  --bg-subtle: #F8FAFC;
+  /* 60% Base: Crisp Off-White */
+  --bg-page: #F8FAFC;
+  --bg-subtle: #F1F5F9;
   --bg-card: #FFFFFF;
-  --bg-hover: #F1F5F9;
+  --bg-hover: #E2E8F0;
 
   /* Borders */
   --border-light: #E2E8F0;
   --border-hover: #CBD5E1;
-  --border-focus: #4F46E5;
+  --border-focus: #059669;
 
-  /* Typography */
+  /* 30% Brand: Deep Navy */
+  --brand-navy: #0F172A;
   --text-dark: #0F172A;
-  --text-body: #475569;
+  --text-body: #334155;
   --text-muted: #64748B;
   --text-light: #94A3B8;
 
-  /* Brand Accents */
-  --primary: #4F46E5;
-  --primary-hover: #4338CA;
-  --primary-subtle: rgba(79, 70, 229, 0.08);
-  --primary-glow: 0 4px 14px rgba(79, 70, 229, 0.25);
+  /* 10% Accent: Emerald Green */
+  --primary: #059669;
+  --primary-hover: #047857;
+  --primary-subtle: rgba(5, 150, 105, 0.1);
+  --primary-glow: 0 6px 18px rgba(5, 150, 105, 0.28);
 
   --emerald: #059669;
-  --emerald-subtle: rgba(5, 150, 105, 0.08);
+  --emerald-subtle: rgba(5, 150, 105, 0.1);
   --amber: #D97706;
-  --cyan: #0891B2;
-  --purple: #7C3AED;
+  --cyan: #059669;
+  --purple: #0F172A;
 
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -6015,4 +6016,719 @@
   .wf-capabilities-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   GLOBAL SCROLLING ANIMATION SYSTEM (PROGRESS, RAIL, PARALLAX & REVEALS)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 1. Top Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  background: linear-gradient(90deg, #4F46E5 0%, #2563EB 45%, #06B6D4 80%, #10B981 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  box-shadow: 0 1px 8px rgba(79, 70, 229, 0.35);
+}
+
+/* 2. Floating Section Navigation Rail */
+.scroll-section-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.rail-dot-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rail-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #CBD5E1;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.rail-dot-btn:hover .rail-dot {
+  transform: scale(1.35);
+  background: #6366F1;
+}
+
+.rail-dot-btn.active .rail-dot {
+  transform: scale(1.45);
+  background: #4F46E5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+}
+
+.rail-tooltip {
+  position: absolute;
+  right: 26px;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.rail-dot-btn:hover .rail-tooltip,
+.rail-dot-btn:focus-visible .rail-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1180px) {
+  .scroll-section-rail {
+    display: none;
+  }
+}
+
+/* 3. Hero Initial Staggered Entrance & Scroll-Down Cue */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+.exact-content-overlay .et-main-title {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+}
+
+.exact-content-overlay .et-sub-title {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.exact-content-overlay .et-desc {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+.exact-content-overlay .et-actions {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both;
+}
+
+.exact-content-overlay .et-trust-bar {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1E293B;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  opacity: clamp(0, calc(1 - var(--hero-scroll, 0) * 3.2), 1);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-scroll-cue:hover {
+  border-color: rgba(79, 70, 229, 0.45);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.16);
+}
+
+.scroll-cue-mouse {
+  width: 14px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1.8px solid #4F46E5;
+  display: flex;
+  justify-content: center;
+  padding-top: 3px;
+}
+
+.scroll-cue-wheel {
+  width: 2.5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #4F46E5;
+  animation: scrollWheelBounce 1.6s ease-in-out infinite;
+}
+
+.scroll-cue-chevron {
+  color: #4F46E5;
+  animation: scrollChevronBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollWheelBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(6px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes scrollChevronBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* 4. Scroll-Linked Parallax Depth (CSS individual translate preserves transform) */
+.exact-liquid-code-wrapper {
+  translate: 0 calc(var(--hero-scroll, 0) * 42px);
+  will-change: translate;
+}
+
+.stage-top-right-inverted-flow {
+  translate: 0 calc(var(--stage-parallax, 0px) * -0.8);
+  will-change: translate;
+}
+
+.stage-inverted-sphere-1 {
+  translate: 0 calc(var(--stage-parallax, 0px) * 1.15);
+}
+
+.stage-inverted-sphere-2 {
+  translate: 0 calc(var(--stage-parallax, 0px) * -1.35);
+}
+
+/* 5. Scroll-Reveal Choreography ([data-reveal]) */
+[data-reveal] {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+[data-reveal="fade-up"] {
+  transform: translate3d(0, 36px, 0);
+}
+
+[data-reveal="fade-down"] {
+  transform: translate3d(0, -32px, 0);
+}
+
+[data-reveal="fade-left"] {
+  transform: translate3d(-40px, 0, 0);
+}
+
+[data-reveal="fade-right"] {
+  transform: translate3d(40px, 0, 0);
+}
+
+[data-reveal="scale-in"] {
+  transform: scale(0.95) translate3d(0, 20px, 0);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+/* Staggered Delays for Grids & Lists */
+[data-stagger="1"] { transition-delay: 0.06s; }
+[data-stagger="2"] { transition-delay: 0.14s; }
+[data-stagger="3"] { transition-delay: 0.22s; }
+[data-stagger="4"] { transition-delay: 0.30s; }
+[data-stagger="5"] { transition-delay: 0.38s; }
+[data-stagger="6"] { transition-delay: 0.46s; }
+
+/* Smooth FAQ Content Reveal */
+@keyframes faqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-row-item.open .faq-content-body {
+  animation: faqReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 6. Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  .exact-content-overlay .et-main-title,
+  .exact-content-overlay .et-sub-title,
+  .exact-content-overlay .et-desc,
+  .exact-content-overlay .et-actions,
+  .exact-content-overlay .et-trust-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .exact-liquid-code-wrapper,
+  .stage-top-right-inverted-flow,
+  .stage-inverted-sphere-1,
+  .stage-inverted-sphere-2 {
+    translate: none !important;
+  }
+
+  .scroll-cue-wheel,
+  .scroll-cue-chevron {
+    animation: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   7. SCROLL-REACTIVE INFINITE MARQUEE BAND
+   ========================================================================== */
+.scroll-marquee-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0;
+  background: linear-gradient(90deg, #F8FAFC 0%, #EEF2FF 50%, #F8FAFC 100%);
+  border-top: 1px solid rgba(226, 232, 240, 0.85);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+@keyframes marqueeScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScrollLeft 34s linear infinite;
+  translate: calc(var(--scroll-px, 0px) * -0.35) 0;
+}
+
+.scroll-marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(79, 70, 229, 0.14);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  color: #1E293B;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.marquee-chip svg {
+  color: #4F46E5;
+  flex-shrink: 0;
+}
+
+.marquee-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(5, 150, 105, 0.4);
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.12);
+}
+
+/* ==========================================================================
+   8. 60-30-10 ENTERPRISE FINTECH THEME OVERRIDES
+      60% Base:   #F8FAFC (Crisp Off-White)
+      30% Brand:  #0F172A (Deep Navy)
+      10% Accent: #059669 (Emerald Green)
+   ========================================================================== */
+
+/* Base Canvas (#F8FAFC) */
+.landing-wrapper,
+.exact-liquid-screen,
+.plain-finance-stage-section,
+.architecture-section,
+.admin-powers-section,
+.repayment-modes-section,
+.solutions-section,
+.calculator-section,
+.metrics-banner-section,
+.faq-section {
+  background-color: #F8FAFC !important;
+  color: #0F172A;
+}
+
+.exact-liquid-frame {
+  background: #F8FAFC;
+}
+
+/* Top Navigation Bar & Links (#0F172A Brand + #059669 Active Accent) */
+.exact-top-nav .et-link {
+  color: #0F172A;
+}
+
+.exact-top-nav .et-link:hover,
+.exact-top-nav .et-link.active {
+  color: #059669;
+}
+
+.exact-top-nav .et-link::after {
+  background: #059669;
+}
+
+.et-tool-btn {
+  color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.et-tool-btn:hover {
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+/* Scroll Progress Bar & Floating Section Rail (#059669 Accent) */
+.scroll-progress-bar {
+  background: linear-gradient(90deg, #0F172A 0%, #059669 65%, #10B981 100%);
+  box-shadow: 0 1px 8px rgba(5, 150, 105, 0.35);
+}
+
+.rail-dot-btn:hover .rail-dot {
+  background: #059669;
+}
+
+.rail-dot-btn.active .rail-dot {
+  background: #059669;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.2);
+}
+
+.scroll-cue-mouse {
+  border-color: #059669;
+}
+
+.scroll-cue-wheel {
+  background: #059669;
+}
+
+.scroll-cue-chevron {
+  color: #059669;
+}
+
+.hero-scroll-cue {
+  background: rgba(248, 250, 252, 0.92);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+}
+
+.hero-scroll-cue:hover {
+  border-color: #059669;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.18);
+}
+
+/* Marquee Band */
+.scroll-marquee-band {
+  background: linear-gradient(90deg, #F8FAFC 0%, #F1F5F9 50%, #F8FAFC 100%);
+}
+
+.marquee-chip {
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0F172A;
+}
+
+.marquee-chip svg {
+  color: #059669;
+}
+
+/* Hero Section Typography & CTAs (#0F172A Brand + #059669 Primary CTA) */
+.et-main-title {
+  color: #0F172A;
+}
+
+.et-sub-title {
+  color: #059669;
+}
+
+.et-desc {
+  color: #334155;
+}
+
+.btn-et-join {
+  background: #059669;
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+}
+
+.btn-et-join:hover {
+  background: #047857;
+  box-shadow: 0 12px 30px rgba(5, 150, 105, 0.4);
+}
+
+.btn-et-signup {
+  background: #F8FAFC;
+  border: 2px solid #0F172A;
+  color: #0F172A;
+}
+
+.btn-et-signup:hover {
+  background: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.2);
+}
+
+.et-check-icon {
+  color: #059669;
+}
+
+/* Section Headers, Pills & Primary CTAs */
+.section-pill,
+.stage-tag-pill {
+  background: rgba(5, 150, 105, 0.1);
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+.section-title,
+.stage-headline {
+  color: #0F172A;
+}
+
+.section-subtitle,
+.stage-description {
+  color: #334155;
+}
+
+.btn-stage-deploy,
+.btn-sol-action,
+.btn-calc-disburse {
+  background: #059669 !important;
+  color: #FFFFFF !important;
+  border-color: #059669 !important;
+  box-shadow: 0 8px 22px rgba(5, 150, 105, 0.26) !important;
+}
+
+.btn-stage-deploy:hover,
+.btn-sol-action:hover,
+.btn-calc-disburse:hover {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  box-shadow: 0 12px 28px rgba(5, 150, 105, 0.36) !important;
+}
+
+/* Active Tabs, Scheme Pills & Toggles (#059669 Accent) */
+.stage-scheme-pill.active,
+.tab-nav-btn.active,
+.rm-toggle-btn.active,
+.calc-chip.active,
+.scheme-btn.active {
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24) !important;
+}
+
+.rm-toggle-btn.active strong,
+.rm-toggle-btn.active span,
+.rm-toggle-btn.active svg,
+.tab-nav-btn.active svg,
+.stage-scheme-pill.active svg {
+  color: #FFFFFF !important;
+}
+
+.calc-value-display,
+.highlight-blue {
+  color: #059669 !important;
+}
+
+.clean-slider {
+  accent-color: #059669;
+}
+
+/* Data Tables & Cards (#F8FAFC / #FFFFFF + #0F172A text) */
+.ml-table th,
+.ml-table td {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+.ml-table thead th {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.sol-tag,
+.check-ico {
+  color: #059669;
+}
+
+/* Metrics Banner (30% Deep Navy Brand + 10% Emerald Green Accent) */
+.metrics-banner-inner {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+  border: 1px solid rgba(5, 150, 105, 0.3) !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 24px 50px -15px rgba(15, 23, 42, 0.32) !important;
+}
+
+.metric-big-num {
+  color: #F8FAFC !important;
+}
+
+.metric-small-label {
+  color: #CBD5E1 !important;
+}
+
+.metric-progress-bar {
+  background: rgba(248, 250, 252, 0.14);
+}
+
+.metric-progress-bar span {
+  background: linear-gradient(90deg, #059669 0%, #34D399 100%);
+}
+
+/* FAQ Accordion */
+.faq-row-item {
+  background: #FFFFFF;
+}
+
+.faq-row-item.open {
+  border-color: #059669;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.1);
+}
+
+.faq-row-item.open .faq-arrow-icon {
+  color: #059669;
+}
+
+/* Footer (30% Deep Navy Brand #0F172A + #059669 Accent Links) */
+.landing-footer {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-top: 1px solid rgba(248, 250, 252, 0.08);
+}
+
+.footer-cloud-bg {
+  opacity: 0.14;
+}
+
+.footer-cloud-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(15, 23, 42, 0.84) 60%,
+    rgba(15, 23, 42, 0.98) 100%
+  ) !important;
+}
+
+.footer-brand-title,
+.footer-nav-column h6 {
+  color: #F8FAFC !important;
+}
+
+.footer-brand-desc,
+.footer-nav-column ul li a,
+.footer-bottom-bar,
+.footer-legal-links a {
+  color: #CBD5E1 !important;
+}
+
+.footer-nav-column ul li a:hover,
+.footer-legal-links a:hover {
+  color: #059669 !important;
+}
+
+.footer-bottom-bar {
+  border-top-color: rgba(248, 250, 252, 0.12) !important;
+}
+
+.arch-card {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    opacity 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.78s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arch-card.is-revealed:hover {
+  transform: translate3d(0, -8px, 0);
 }

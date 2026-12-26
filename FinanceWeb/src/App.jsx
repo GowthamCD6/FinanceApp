@@ -27,7 +27,7 @@ import { MobileAppUpdates } from './pages/Superadmin/MobileUpdates/MobileAppUpda
 import { PrivacyPolicy } from './pages/Superadmin/PrivacyPolicy/PrivacyPolicy';
 import { AuditLogsBroadcast } from './pages/Superadmin/AditLog/AuditLogsBroadcast';
 import { KubernetesCluster } from './pages/Superadmin/Kubernetes/KubernetesCluster';
-import { RouteStaffDashboard } from './pages/Staff/RouteStaffDashboard';
+import { RouteStaffDashboard } from './pages/Staff/RouteStaffDashboard/RouteStaffDashboard';
 
 // Dedicated Admin Portal Pages
 import { AdminDashboard } from './pages/Admin/Dashboard/Dashboard';

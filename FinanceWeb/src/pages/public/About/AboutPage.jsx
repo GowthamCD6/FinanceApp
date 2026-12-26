@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { PublicHeader } from '../PublicHeader';
-import { PublicFooter } from '../PublicFooter';
+import { PublicHeader } from '../Layout/PublicHeader';
+import { PublicFooter } from '../Layout/PublicFooter';
 import { Building, ShieldCheck, Users, TrendingUp, Cpu, Award, Globe, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import '../PublicLayout.css';
+import '../Layout/PublicLayout.css';
 
 export const AboutPage = () => {
   const navigate = useNavigate();

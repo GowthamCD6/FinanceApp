@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { PublicHeader } from '../PublicHeader';
-import { PublicFooter } from '../PublicFooter';
+import { PublicHeader } from '../Layout/PublicHeader';
+import { PublicFooter } from '../Layout/PublicFooter';
 import { Mail, Phone, MapPin, Send, CheckCircle2, MessageSquare, Building2, HelpCircle } from 'lucide-react';
-import '../PublicLayout.css';
+import '../Layout/PublicLayout.css';
 
 export const ContactPage = () => {
   useEffect(() => {

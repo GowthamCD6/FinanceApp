@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import logoImg from '../../../assets/logo-tight.png';
-import { LiquidHeroArtwork } from './LiquidHeroArtwork';
-import { ThreeVaultEnclave } from './ThreeVaultEnclave';
-import { ThreeCollectionDemo } from './ThreeCollectionDemo';
+import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
+import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
+import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import sphere1Img from '../../../assets/sphere-1.png';
 import sphere4Img from '../../../assets/sphere-4.png';
@@ -51,8 +51,17 @@ import './Welcome.css';
 export const WelcomePage = () => {
   const navigate = useNavigate();
 
-  // Scroll Header state
+  // Scroll Header, Progress & Section Reveal state
+  const landingRef = useRef(null);
+  const metricsTriggeredRef = useRef(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+  const [metricCounts, setMetricCounts] = useState({
+    orgs: 0,
+    cr: 0,
+    recovery: 0,
+    isolation: 0,
+  });
 
   // Multi-Tenant Interactive Hero State
   const [selectedTenantIdx, setSelectedTenantIdx] = useState(0);
@@ -258,11 +267,137 @@ export const WelcomePage = () => {
 
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const root = landingRef.current;
+    if (!root) return;
+
+    const sectionIds = [
+      'hero',
+      'workspace-preview',
+      'multi-tenancy',
+      'admin-powers',
+      'repayment-modes',
+      'solutions',
+      'calculator',
+      'metrics',
+      'faq',
+      'footer',
+    ];
+
+    let rafId = null;
+
+    const updateScrollMetrics = () => {
+      rafId = null;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const docHeight = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const progress = Math.min(1, Math.max(0, scrollY / docHeight));
+      const heroEl = document.getElementById('hero');
+      const heroH = heroEl ? heroEl.offsetHeight : window.innerHeight;
+      const heroScroll = Math.min(1, Math.max(0, scrollY / Math.max(1, heroH)));
+
+      const stageEl = document.getElementById('workspace-preview');
+      let stageParallax = 0;
+      if (stageEl) {
+        const rect = stageEl.getBoundingClientRect();
+        const centerOffset = rect.top / Math.max(1, window.innerHeight);
+        stageParallax = Math.max(-1, Math.min(1, centerOffset)) * 36;
+      }
+
+      root.style.setProperty('--scroll-progress', progress.toFixed(4));
+      root.style.setProperty('--hero-scroll', heroScroll.toFixed(4));
+      root.style.setProperty('--stage-parallax', `${stageParallax.toFixed(2)}px`);
+      root.style.setProperty('--scroll-px', `${(scrollY * 0.18).toFixed(1)}px`);
+
+      setIsScrolled(scrollY > 20);
+
+      // Determine active section closest to upper-middle viewport
+      const anchor = scrollY + window.innerHeight * 0.35;
+      let current = 'hero';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= anchor) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateScrollMetrics);
+      }
+    };
+
+    updateScrollMetrics();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    // IntersectionObserver for smooth scroll-reveal choreography
+    const revealEls = Array.from(root.querySelectorAll('[data-reveal]'));
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+
+    // Animated Metrics Count-Up when metrics banner enters viewport
+    const metricsEl = document.getElementById('metrics');
+    let metricsObserver = null;
+    let countRaf = null;
+    if (metricsEl && !metricsTriggeredRef.current) {
+      metricsObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries[0]?.isIntersecting && !metricsTriggeredRef.current) {
+            metricsTriggeredRef.current = true;
+            const duration = 1400;
+            const start = performance.now();
+            const step = (now) => {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              setMetricCounts({
+                orgs: Math.round(100 * eased),
+                cr: Math.round(50 * eased),
+                recovery: Number((99.4 * eased).toFixed(1)),
+                isolation: Math.round(100 * eased),
+              });
+              if (t < 1) {
+                countRaf = requestAnimationFrame(step);
+              }
+            };
+            countRaf = requestAnimationFrame(step);
+            metricsObserver.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      metricsObserver.observe(metricsEl);
+    }
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (countRaf !== null) cancelAnimationFrame(countRaf);
+      revealObserver.disconnect();
+      if (metricsObserver) metricsObserver.disconnect();
+    };
   }, []);
 
   const totalInterest = Math.round(calcAmount * (calcInterestRate / 100));
@@ -698,8 +833,39 @@ export const WelcomePage = () => {
     </div>
   );
 
+  const scrollNavItems = [
+    { id: 'hero', label: 'Overview' },
+    { id: 'workspace-preview', label: '3D Matrix' },
+    { id: 'multi-tenancy', label: 'Architecture' },
+    { id: 'admin-powers', label: 'Admin Powers' },
+    { id: 'repayment-modes', label: 'Repayment' },
+    { id: 'solutions', label: 'Solutions' },
+    { id: 'calculator', label: 'Calculator' },
+    { id: 'metrics', label: 'Metrics' },
+    { id: 'faq', label: 'FAQ' },
+  ];
+
   return (
-    <div className="landing-wrapper">
+    <div className="landing-wrapper" ref={landingRef}>
+      {/* Global Scroll Progress Bar */}
+      <div className="scroll-progress-bar" aria-hidden="true" />
+
+      {/* Floating Section Navigation Rail */}
+      <nav className="scroll-section-rail" aria-label="Section navigation">
+        {scrollNavItems.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`rail-dot-btn ${activeSection === item.id ? 'active' : ''}`}
+            onClick={(e) => scrollToSection(e, item.id)}
+            aria-label={`Scroll to ${item.label}`}
+          >
+            <span className="rail-tooltip">{item.label}</span>
+            <span className="rail-dot" />
+          </button>
+        ))}
+      </nav>
+
       {/* ================================================================
           1. EXACT LIQUID FLUID HOME SCREEN (100% IDENTICAL ARTWORK FROM REFERENCE)
           ================================================================ */}
@@ -713,11 +879,11 @@ export const WelcomePage = () => {
           {/* Integrated Top Navigation */}
           <nav className="exact-top-nav">
             <div className="et-links">
-              <a href="#hero" onClick={(e) => scrollToSection(e, 'hero')} className="et-link active">Home</a>
-              <a href="#multi-tenancy" onClick={(e) => scrollToSection(e, 'multi-tenancy')} className="et-link">Service</a>
-              <a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')} className="et-link">Products</a>
-              <a href="#admin-powers" onClick={(e) => scrollToSection(e, 'admin-powers')} className="et-link">About Us</a>
-              <a href="#footer" onClick={(e) => scrollToSection(e, 'footer')} className="et-link">Contact</a>
+              <a href="#hero" onClick={(e) => scrollToSection(e, 'hero')} className={`et-link ${activeSection === 'hero' || activeSection === 'workspace-preview' ? 'active' : ''}`}>Home</a>
+              <a href="#multi-tenancy" onClick={(e) => scrollToSection(e, 'multi-tenancy')} className={`et-link ${activeSection === 'multi-tenancy' || activeSection === 'repayment-modes' ? 'active' : ''}`}>Service</a>
+              <a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')} className={`et-link ${activeSection === 'solutions' || activeSection === 'calculator' ? 'active' : ''}`}>Products</a>
+              <a href="#admin-powers" onClick={(e) => scrollToSection(e, 'admin-powers')} className={`et-link ${activeSection === 'admin-powers' || activeSection === 'metrics' || activeSection === 'faq' ? 'active' : ''}`}>About Us</a>
+              <a href="#footer" onClick={(e) => scrollToSection(e, 'footer')} className={`et-link ${activeSection === 'footer' ? 'active' : ''}`}>Contact</a>
             </div>
 
             <div className="et-right-tools">
@@ -857,6 +1023,20 @@ export const WelcomePage = () => {
               </div>
             </div>
           </div>
+
+          {/* Scroll-Down Cue */}
+          <button
+            type="button"
+            className="hero-scroll-cue"
+            onClick={(e) => scrollToSection(e, 'workspace-preview')}
+            aria-label="Scroll to explore platform"
+          >
+            <span className="scroll-cue-mouse">
+              <span className="scroll-cue-wheel" />
+            </span>
+            <span className="scroll-cue-label">Scroll to explore</span>
+            <ChevronDown size={14} className="scroll-cue-chevron" />
+          </button>
         </div>
       </section>
 
@@ -928,7 +1108,7 @@ export const WelcomePage = () => {
 
         <div className="plain-stage-container">
           {/* Left Column: Arranged Text, Scheme Engine & Live Metrics */}
-          <div className="plain-stage-copy">
+          <div className="plain-stage-copy" data-reveal="fade-left">
             <div className="stage-tag-pill">
               <Sparkles size={14} className="tag-sparkle" />
               <span>3D TREASURY & ROUTE MATRIX</span>
@@ -1010,7 +1190,7 @@ export const WelcomePage = () => {
           </div>
 
           {/* Right Column: Open 3D Visualizer matching Home Screen */}
-          <div className="plain-stage-visual">
+          <div className="plain-stage-visual" data-reveal="fade-right">
             <ThreeVaultEnclave
               selectedScheme={adminConfigScheme}
               onSelectScheme={(s) => setAdminConfigScheme(s)}
@@ -1021,11 +1201,31 @@ export const WelcomePage = () => {
       </section>
 
       {/* ================================================================
+          2B. SCROLL-REACTIVE INFINITE CAPABILITIES MARQUEE
+          ================================================================ */}
+      <div className="scroll-marquee-band" aria-hidden="true">
+        <div className="marquee-track track-forward">
+          {[0, 1].map((dup) => (
+            <div className="marquee-group" key={dup}>
+              <span className="marquee-chip"><ShieldCheck size={14} /> Cryptographic Tenant Isolation</span>
+              <span className="marquee-chip"><Activity size={14} /> 100-Day Daily Bazaar Advances</span>
+              <span className="marquee-chip"><Calendar size={14} /> Weekly Chit Syndicate Engine</span>
+              <span className="marquee-chip"><Wallet size={14} /> Double-Entry Branch Vaults</span>
+              <span className="marquee-chip"><Smartphone size={14} /> Offline SQLite Field Fleet</span>
+              <span className="marquee-chip"><Receipt size={14} /> 58mm Bluetooth Thermal Print</span>
+              <span className="marquee-chip"><MessageSquare size={14} /> Automated WhatsApp Receipts</span>
+              <span className="marquee-chip"><Lock size={14} /> Zero Credential Leakage</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ================================================================
           3. MULTI-TENANT ARCHITECTURE: 4-TIER GOVERNANCE
           ================================================================ */}
       <section className="architecture-section" id="multi-tenancy">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">ENTERPRISE SAAS INFRASTRUCTURE</div>
             <h2 className="section-title">Engineered from the ground up for multi-tenancy</h2>
             <p className="section-subtitle">
@@ -1035,7 +1235,7 @@ export const WelcomePage = () => {
 
           <div className="architecture-grid">
             {/* Tier 1 */}
-            <div className="arch-card tier-1">
+            <div className="arch-card tier-1" data-reveal="fade-up" data-stagger="1">
               <div className="arch-card-top-bar">
                 <span className="arch-tier-pill tier-pill-1">TIER 1 · GLOBAL SAAS</span>
                 <span className="arch-num-badge">01</span>
@@ -1068,7 +1268,7 @@ export const WelcomePage = () => {
             </div>
 
             {/* Tier 2 */}
-            <div className="arch-card tier-2">
+            <div className="arch-card tier-2" data-reveal="fade-up" data-stagger="2">
               <div className="arch-card-top-bar">
                 <span className="arch-tier-pill tier-pill-2">TIER 2 · TENANT ORG</span>
                 <span className="arch-num-badge">02</span>
@@ -1101,7 +1301,7 @@ export const WelcomePage = () => {
             </div>
 
             {/* Tier 3 */}
-            <div className="arch-card tier-3">
+            <div className="arch-card tier-3" data-reveal="fade-up" data-stagger="3">
               <div className="arch-card-top-bar">
                 <span className="arch-tier-pill tier-pill-3">TIER 3 · PHYSICAL BRANCH</span>
                 <span className="arch-num-badge">03</span>
@@ -1134,7 +1334,7 @@ export const WelcomePage = () => {
             </div>
 
             {/* Tier 4 */}
-            <div className="arch-card tier-4">
+            <div className="arch-card tier-4" data-reveal="fade-up" data-stagger="4">
               <div className="arch-card-top-bar">
                 <span className="arch-tier-pill tier-pill-4">TIER 4 · FIELD FLEET</span>
                 <span className="arch-num-badge">04</span>
@@ -1174,7 +1374,7 @@ export const WelcomePage = () => {
           ================================================================ */}
       <section className="admin-powers-section" id="admin-powers">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">TENANT AUTONOMY & CONTROL</div>
             <h2 className="section-title">Complete power in the hands of the Org Admin</h2>
             <p className="section-subtitle">
@@ -1184,6 +1384,7 @@ export const WelcomePage = () => {
 
           <div
             className="admin-continuous-showcase"
+            data-reveal="scale-in"
             onMouseEnter={() => setIsAdminSlidePaused(true)}
             onMouseLeave={() => setIsAdminSlidePaused(false)}
           >
@@ -1268,7 +1469,7 @@ export const WelcomePage = () => {
           ================================================================ */}
       <section className="repayment-modes-section" id="repayment-modes">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">SPECIALIZED FINTECH WORKFLOW</div>
             <h2 className="section-title">Cycle installments or collect full amount at the last date</h2>
             <p className="section-subtitle">
@@ -1279,12 +1480,12 @@ export const WelcomePage = () => {
           {/* Repayment Modes Split Presentation: Independent 3D Visual & Right Content */}
           <div className="rm-split-layout">
             {/* Left Column: Realistic 3D Architectural Animation (Fixed & Clock Based) */}
-            <div className="rm-left-visual">
+            <div className="rm-left-visual" data-reveal="fade-left">
               <ThreeCollectionDemo mode={repaymentDemoMode} onModeChange={setRepaymentDemoMode} />
             </div>
 
             {/* Right Column: Mode Selector, Explanation & Live Schedule Preview */}
-            <div className="rm-right-content">
+            <div className="rm-right-content" data-reveal="fade-right">
               <div className="rm-mode-selector">
                 <button
                   type="button"
@@ -1386,7 +1587,7 @@ export const WelcomePage = () => {
           ================================================================ */}
       <section className="solutions-section" id="solutions">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">FLEXIBLE TENANT SCHEMES</div>
             <h2 className="section-title">Support every financial model on your tenant workspace</h2>
             <p className="section-subtitle">
@@ -1394,7 +1595,7 @@ export const WelcomePage = () => {
             </p>
           </div>
 
-          <div className="solutions-tabs-nav">
+          <div className="solutions-tabs-nav" data-reveal="fade-up" data-stagger="1">
             <button
               type="button"
               className={`tab-nav-btn ${activeTab === 'daily' ? 'active' : ''}`}
@@ -1421,7 +1622,7 @@ export const WelcomePage = () => {
             </button>
           </div>
 
-          <div className="solution-content-card">
+          <div className="solution-content-card" data-reveal="scale-in" data-stagger="2">
             {activeTab === 'daily' && (
               <div className="solution-grid">
                 <div className="solution-copy">
@@ -1648,7 +1849,7 @@ export const WelcomePage = () => {
           ================================================================ */}
       <section className="calculator-section" id="calculator">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">INTERACTIVE AMORTIZATION ENGINE</div>
             <h2 className="section-title">Simulate any lending scheme in real time</h2>
             <p className="section-subtitle">
@@ -1658,7 +1859,7 @@ export const WelcomePage = () => {
 
           <div className="calculator-container">
             {/* Controls Column */}
-            <div className="calc-inputs-column">
+            <div className="calc-inputs-column" data-reveal="fade-left">
               <div className="calc-group">
                 <div className="calc-label-row">
                   <span className="calc-label">Principal Disbursal Amount</span>
@@ -1781,7 +1982,7 @@ export const WelcomePage = () => {
             </div>
 
             {/* Breakdown Card */}
-            <div className="calc-summary-column">
+            <div className="calc-summary-column" data-reveal="fade-right">
               <div className="summary-card">
                 <div className="summary-header">
                   <span className="summary-badge">SIMULATED SCHEDULE</span>
@@ -1843,24 +2044,28 @@ export const WelcomePage = () => {
       {/* ================================================================
           7. METRICS BANNER
           ================================================================ */}
-      <section className="metrics-banner-section">
+      <section className="metrics-banner-section" id="metrics">
         <div className="standard-container">
           <div className="metrics-banner-inner">
-            <div className="metric-box">
-              <div className="metric-big-num">100+</div>
+            <div className="metric-box" data-reveal="fade-up" data-stagger="1">
+              <div className="metric-big-num">{metricCounts.orgs}+</div>
               <div className="metric-small-label">Finance Organizations Supported</div>
+              <div className="metric-progress-bar"><span /></div>
             </div>
-            <div className="metric-box">
-              <div className="metric-big-num">₹50 Cr+</div>
+            <div className="metric-box" data-reveal="fade-up" data-stagger="2">
+              <div className="metric-big-num">₹{metricCounts.cr} Cr+</div>
               <div className="metric-small-label">Circulating Portfolio Deployed</div>
+              <div className="metric-progress-bar"><span /></div>
             </div>
-            <div className="metric-box">
-              <div className="metric-big-num">99.4%</div>
+            <div className="metric-box" data-reveal="fade-up" data-stagger="3">
+              <div className="metric-big-num">{metricCounts.recovery.toFixed(1)}%</div>
               <div className="metric-small-label">On-Time Daily Recovery Rate</div>
+              <div className="metric-progress-bar"><span /></div>
             </div>
-            <div className="metric-box">
-              <div className="metric-big-num">100%</div>
+            <div className="metric-box" data-reveal="fade-up" data-stagger="4">
+              <div className="metric-big-num">{metricCounts.isolation}%</div>
               <div className="metric-small-label">Tenant Cryptographic Isolation</div>
+              <div className="metric-progress-bar"><span /></div>
             </div>
           </div>
         </div>
@@ -1871,7 +2076,7 @@ export const WelcomePage = () => {
           ================================================================ */}
       <section className="faq-section" id="faq">
         <div className="standard-container">
-          <div className="section-header">
+          <div className="section-header" data-reveal="fade-up">
             <div className="section-pill">FREQUENTLY ASKED QUESTIONS</div>
             <h2 className="section-title">Everything you need to know about the SaaS platform</h2>
             <p className="section-subtitle">
@@ -1881,7 +2086,12 @@ export const WelcomePage = () => {
 
           <div className="faq-accordion-list">
             {faqs.map((faq, idx) => (
-              <div key={idx} className={`faq-row-item ${openFaq === idx ? 'open' : ''}`}>
+              <div
+                key={idx}
+                className={`faq-row-item ${openFaq === idx ? 'open' : ''}`}
+                data-reveal="fade-up"
+                data-stagger={Math.min(6, idx + 1)}
+              >
                 <button
                   type="button"
                   className="faq-toggle-btn"
@@ -1916,7 +2126,7 @@ export const WelcomePage = () => {
 
         <div className="standard-container footer-content-container">
           <div className="footer-top-grid">
-            <div className="footer-brand-column">
+            <div className="footer-brand-column" data-reveal="fade-up" data-stagger="1">
               <div className="footer-brand-title">
                 <img src={logoImg} alt="Finance Portal" className="footer-logo-img" />
                 <span>Finance Portal SaaS</span>
@@ -1926,7 +2136,7 @@ export const WelcomePage = () => {
               </p>
             </div>
 
-            <div className="footer-nav-column">
+            <div className="footer-nav-column" data-reveal="fade-up" data-stagger="2">
               <h6>Multi-Tenant Platform</h6>
               <ul>
                 <li><a href="#multi-tenancy" onClick={(e) => scrollToSection(e, 'multi-tenancy')}>SuperAdmin Global Hub</a></li>
@@ -1936,7 +2146,7 @@ export const WelcomePage = () => {
               </ul>
             </div>
 
-            <div className="footer-nav-column">
+            <div className="footer-nav-column" data-reveal="fade-up" data-stagger="3">
               <h6>Lending Schemes</h6>
               <ul>
                 <li><a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')}>Daily Merchant 100-Day</a></li>
@@ -1946,7 +2156,7 @@ export const WelcomePage = () => {
               </ul>
             </div>
 
-            <div className="footer-nav-column">
+            <div className="footer-nav-column" data-reveal="fade-up" data-stagger="4">
               <h6>Company & Legal</h6>
               <ul>
                 <li><Link to="/about">About Us & Vision</Link></li>
