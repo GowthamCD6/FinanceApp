@@ -6441,18 +6441,19 @@ html {
   background: #F8FAFC;
 }
 
-/* Top Navigation Bar & Links (#0F172A Brand + #059669 Active Accent) */
+/* Top Navigation Bar & Links (Crisp Off-White on #0F172A Dark Wave + Emerald Active Accent) */
 .exact-top-nav .et-link {
-  color: #0F172A;
+  color: rgba(248, 250, 252, 0.88);
+  text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
 }
 
 .exact-top-nav .et-link:hover,
 .exact-top-nav .et-link.active {
-  color: #059669;
+  color: #34D399;
 }
 
 .exact-top-nav .et-link::after {
-  background: #059669;
+  background: #34D399;
 }
 
 .et-tool-btn {
@@ -6677,47 +6678,6 @@ html {
 
 .faq-row-item.open .faq-arrow-icon {
   color: #059669;
-}
-
-/* Footer (30% Deep Navy Brand #0F172A + #059669 Accent Links) */
-.landing-footer {
-  background: #0F172A !important;
-  color: #F8FAFC !important;
-  border-top: 1px solid rgba(248, 250, 252, 0.08);
-}
-
-.footer-cloud-bg {
-  opacity: 0.14;
-}
-
-.footer-cloud-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.96) 0%,
-    rgba(15, 23, 42, 0.84) 60%,
-    rgba(15, 23, 42, 0.98) 100%
-  ) !important;
-}
-
-.footer-brand-title,
-.footer-nav-column h6 {
-  color: #F8FAFC !important;
-}
-
-.footer-brand-desc,
-.footer-nav-column ul li a,
-.footer-bottom-bar,
-.footer-legal-links a {
-  color: #CBD5E1 !important;
-}
-
-.footer-nav-column ul li a:hover,
-.footer-legal-links a:hover {
-  color: #059669 !important;
-}
-
-.footer-bottom-bar {
-  border-top-color: rgba(248, 250, 252, 0.12) !important;
 }
 
 .arch-card {

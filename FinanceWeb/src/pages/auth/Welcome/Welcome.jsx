@@ -4,9 +4,9 @@ import logoImg from '../../../assets/logo-tight.png';
 import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
 import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
-import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
-import sphere1Img from '../../../assets/sphere-1.png';
-import sphere4Img from '../../../assets/sphere-4.png';
+import singleBottomHeroImg from '../../../assets/singleBottomhero-emerald.png';
+import sphere1Img from '../../../assets/sphere-1-emerald.png';
+import sphere4Img from '../../../assets/sphere-4-emerald.png';
 import {
   ArrowRight,
   CheckCircle2,
@@ -1084,16 +1084,16 @@ export const WelcomePage = () => {
             />
             <defs>
               <linearGradient id="seamGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#4338CA" stopOpacity="0.12" />
-                <stop offset="45%" stopColor="#2563EB" stopOpacity="0.08" />
-                <stop offset="85%" stopColor="#38BDF8" stopOpacity="0.04" />
-                <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
+                <stop offset="0%" stopColor="#0F172A" stopOpacity="0.1" />
+                <stop offset="45%" stopColor="#059669" stopOpacity="0.08" />
+                <stop offset="85%" stopColor="#10B981" stopOpacity="0.04" />
+                <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="seamLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.5" />
-                <stop offset="45%" stopColor="#3B82F6" stopOpacity="0.8" />
-                <stop offset="75%" stopColor="#60A5FA" stopOpacity="0.7" />
-                <stop offset="100%" stopColor="#818CF8" stopOpacity="0.3" />
+                <stop offset="0%" stopColor="#0F172A" stopOpacity="0.45" />
+                <stop offset="45%" stopColor="#059669" stopOpacity="0.85" />
+                <stop offset="75%" stopColor="#10B981" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="#0F172A" stopOpacity="0.25" />
               </linearGradient>
             </defs>
           </svg>

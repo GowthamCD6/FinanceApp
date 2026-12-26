@@ -1,10 +1,10 @@
 import React from 'react';
-import singleHeroImg from '../../../../assets/singleHero.png';
-import singleBottomHeroImg from '../../../../assets/singleBottomhero.png';
-import sphere1Img from '../../../../assets/sphere-1.png';
-import sphere2Img from '../../../../assets/sphere-2.png';
-import sphere3Img from '../../../../assets/sphere-3.png';
-import sphere4Img from '../../../../assets/sphere-4.png';
+import singleHeroImg from '../../../../assets/singleHero-emerald.png';
+import singleBottomHeroImg from '../../../../assets/singleBottomhero-emerald.png';
+import sphere1Img from '../../../../assets/sphere-1-emerald.png';
+import sphere2Img from '../../../../assets/sphere-2-emerald.png';
+import sphere3Img from '../../../../assets/sphere-3-emerald.png';
+import sphere4Img from '../../../../assets/sphere-4-emerald.png';
 
 /**
  * LiquidHeroArtwork.jsx
@@ -27,18 +27,18 @@ export const LiquidHeroArtwork = () => {
       >
         <defs>
           <linearGradient id="heroNavyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#030038" />
-            <stop offset="35%" stopColor="#050044" />
-            <stop offset="65%" stopColor="#080150" />
-            <stop offset="100%" stopColor="#0c025c" />
+            <stop offset="0%" stopColor="#0F172A" />
+            <stop offset="40%" stopColor="#0F172A" />
+            <stop offset="75%" stopColor="#0B2230" />
+            <stop offset="100%" stopColor="#092E32" />
           </linearGradient>
           <radialGradient id="heroPurpleGlow" cx="12%" cy="0%" r="55%">
-            <stop offset="0%" stopColor="#3c0278" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#3c0278" stopOpacity="0" />
+            <stop offset="0%" stopColor="#059669" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#059669" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="heroRightGlow" cx="88%" cy="0%" r="50%">
-            <stop offset="0%" stopColor="#1a0256" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#1a0256" stopOpacity="0" />
+            <stop offset="0%" stopColor="#047857" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#047857" stopOpacity="0" />
           </radialGradient>
         </defs>
         {/* Navy base fill tracing safely inside the singleHero wave body */}
