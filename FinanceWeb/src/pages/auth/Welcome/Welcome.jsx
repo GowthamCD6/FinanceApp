@@ -4,9 +4,9 @@ import logoImg from '../../../assets/logo-tight.png';
 import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
 import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
-import singleBottomHeroImg from '../../../assets/singleBottomhero-emerald.png';
-import sphere1Img from '../../../assets/sphere-1-emerald.png';
-import sphere4Img from '../../../assets/sphere-4-emerald.png';
+import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
+import sphere1Img from '../../../assets/sphere-1.png';
+import sphere4Img from '../../../assets/sphere-4.png';
 import {
   ArrowRight,
   CheckCircle2,

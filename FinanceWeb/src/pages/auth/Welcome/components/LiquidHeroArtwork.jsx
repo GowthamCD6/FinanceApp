@@ -1,10 +1,10 @@
 import React from 'react';
-import singleHeroImg from '../../../../assets/singleHero-emerald.png';
-import singleBottomHeroImg from '../../../../assets/singleBottomhero-emerald.png';
-import sphere1Img from '../../../../assets/sphere-1-emerald.png';
-import sphere2Img from '../../../../assets/sphere-2-emerald.png';
-import sphere3Img from '../../../../assets/sphere-3-emerald.png';
-import sphere4Img from '../../../../assets/sphere-4-emerald.png';
+import singleHeroImg from '../../../../assets/singleHero.png';
+import singleBottomHeroImg from '../../../../assets/singleBottomhero.png';
+import sphere1Img from '../../../../assets/sphere-1.png';
+import sphere2Img from '../../../../assets/sphere-2.png';
+import sphere3Img from '../../../../assets/sphere-3.png';
+import sphere4Img from '../../../../assets/sphere-4.png';
 
 /**
  * LiquidHeroArtwork.jsx

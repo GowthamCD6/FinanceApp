@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import logoImg from '../../../assets/logo-tight.png';
-import singleBottomHeroImg from '../../../assets/singleBottomhero-emerald.png';
+import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import './PublicLayout.css';
 
 export const PublicFooter = () => {
