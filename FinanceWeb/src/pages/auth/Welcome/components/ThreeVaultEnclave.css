@@ -5,24 +5,24 @@
   position: relative;
   width: 100%;
   height: 560px;
-  background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F8FAFD 60%, #EEF4FF 100%);
+  background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FFFFFF 75%, #F8FAFC 100%);
   border-radius: 26px;
   overflow: hidden;
-  border: 1px solid rgba(191, 219, 254, 0.9);
+  border: 1px solid rgba(5, 150, 105, 0.22);
   box-shadow:
-    0 25px 60px -15px rgba(8, 13, 43, 0.14),
+    0 25px 60px -15px rgba(15, 23, 42, 0.14),
     0 0 0 1px rgba(255, 255, 255, 0.9) inset,
-    0 0 45px -10px rgba(59, 130, 246, 0.16);
+    0 0 45px -10px rgba(5, 150, 105, 0.14);
   user-select: none;
   transition: all 0.3s ease;
 }
 
 .open-stage-3d-wrapper:hover {
-  border-color: rgba(147, 197, 253, 0.95);
+  border-color: rgba(5, 150, 105, 0.42);
   box-shadow:
-    0 30px 70px -15px rgba(8, 13, 43, 0.18),
+    0 30px 70px -15px rgba(15, 23, 42, 0.18),
     0 0 0 1px rgba(255, 255, 255, 0.95) inset,
-    0 0 55px -8px rgba(59, 130, 246, 0.22);
+    0 0 55px -8px rgba(5, 150, 105, 0.2);
 }
 
 .open-stage-canvas {
@@ -76,14 +76,14 @@
 }
 
 .open-view-btn:hover {
-  background: rgba(29, 78, 216, 0.06);
-  color: #1D4ED8;
+  background: rgba(5, 150, 105, 0.08);
+  color: #059669;
 }
 
 .open-view-btn.active {
-  background: #1D4ED8;
+  background: #059669;
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
 }
 
 .open-icon-btn {
@@ -100,12 +100,12 @@
 }
 
 .open-icon-btn:hover {
-  color: #1D4ED8;
-  background: rgba(29, 78, 216, 0.08);
+  color: #059669;
+  background: rgba(5, 150, 105, 0.08);
 }
 
 .open-icon-btn.active {
-  color: #1D4ED8;
+  color: #059669;
 }
 
 .spin-anim {

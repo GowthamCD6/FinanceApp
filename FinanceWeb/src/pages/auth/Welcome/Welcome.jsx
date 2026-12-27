@@ -167,6 +167,37 @@ export const WelcomePage = () => {
   // Screen 2 Lending Engine Scheme Selection ('DAILY', 'WEEKLY', 'MONTHLY')
   const [adminConfigScheme, setAdminConfigScheme] = useState('DAILY');
 
+  const stageSchemeDetails = {
+    DAILY: {
+      cta: 'Deploy 100-Day Daily Engine',
+      trust: 'Zero Cash Discrepancy Verified',
+      cards: [
+        { label: 'Cycle Cadence', val: '100 Days', sub: '₹125/day per ₹10,000 Advance', green: false },
+        { label: 'Collection Recovery', val: '99.4% On-Time', sub: 'Automated Daily Sweep', green: true },
+        { label: 'Treasury Balancing', val: 'Double-Entry', sub: 'Normal & Last-Date Settlement', green: false },
+      ],
+    },
+    WEEKLY: {
+      cta: 'Deploy Weekly Chit Engine',
+      trust: 'Auction & Dividend Ledger Synced',
+      cards: [
+        { label: 'Auction Tenure', val: '10–20 Weeks', sub: 'Automated Member Dividend Split', green: false },
+        { label: 'Collection Recovery', val: '99.8% On-Time', sub: 'Sunday Route Batch Sweep', green: true },
+        { label: 'Syndicate Pool', val: '₹10L+ Vaults', sub: 'Multi-Branch Safe Verified', green: false },
+      ],
+    },
+    MONTHLY: {
+      cta: 'Deploy Monthly SME Engine',
+      trust: 'Automated EMI & Penalty Grace',
+      cards: [
+        { label: 'Amortization', val: '12–36 Months', sub: '18% Custom Tenant Fee Rules', green: false },
+        { label: 'Collection Recovery', val: '99.1% On-Time', sub: '1st-of-Month Auto Sweep', green: true },
+        { label: 'Disbursal SLA', val: 'Under 24 Hrs', sub: 'Branch Safe & UPI Reconciled', green: false },
+      ],
+    },
+  };
+  const activeStageScheme = stageSchemeDetails[adminConfigScheme] || stageSchemeDetails.DAILY;
+
   // Org Admin Seamless Infinite Carousel (Moves forward continuously in the same direction)
   // Track has 5 positions: [0: Monthly clone, 1: Daily, 2: Weekly, 3: Monthly, 4: Daily clone]
   const [adminTrackIndex, setAdminTrackIndex] = useState(1);
@@ -1079,11 +1110,12 @@ export const WelcomePage = () => {
             </div>
 
             <h2 className="stage-headline">
-              Central safe liquidity with automated 100-day collection routes
+              Central safe liquidity with{' '}
+              <span className="stage-headline-accent">automated 100-day collection routes</span>
             </h2>
 
             <p className="stage-description">
-              High-throughput cloud infrastructure engineered for automated 100-day daily merchant advances, weekly chit fund syndicates, and centralized double-entry branch safe reconciliation.
+              Enterprise-grade multi-tenant cloud infrastructure engineered for automated 100-day daily merchant advances, weekly chit syndicates, and real-time double-entry branch safe reconciliation.
             </p>
 
             {/* Clean Scheme Switcher */}
@@ -1117,23 +1149,15 @@ export const WelcomePage = () => {
               </div>
             </div>
 
-            {/* Financial Capabilities Grid */}
-            <div className="stage-metrics-grid">
-              <div className="stage-metric-card">
-                <span className="sm-label">Tenant Isolation</span>
-                <div className="sm-val">Cryptographic</div>
-                <span className="sm-sub">Row-Level Security Hardened</span>
-              </div>
-              <div className="stage-metric-card">
-                <span className="sm-label">Collection Recovery</span>
-                <div className="sm-val highlight-green">99.4% On-Time</div>
-                <span className="sm-sub">Automated Daily Sweep</span>
-              </div>
-              <div className="stage-metric-card">
-                <span className="sm-label">Treasury Balancing</span>
-                <div className="sm-val">Double-Entry</div>
-                <span className="sm-sub">Zero Cash Discrepancy</span>
-              </div>
+            {/* Financial Capabilities Grid (Updates Dynamically per Lending Engine) */}
+            <div className="stage-metrics-grid" key={adminConfigScheme}>
+              {activeStageScheme.cards.map((item) => (
+                <div className="stage-metric-card" key={item.label}>
+                  <span className="sm-label">{item.label}</span>
+                  <div className={`sm-val ${item.green ? 'highlight-green' : ''}`}>{item.val}</div>
+                  <span className="sm-sub">{item.sub}</span>
+                </div>
+              ))}
             </div>
 
             {/* Call to action & trust bar */}
@@ -1143,12 +1167,12 @@ export const WelcomePage = () => {
                 className="btn-stage-deploy"
                 onClick={() => navigate('/login')}
               >
-                <span>Deploy Lending Engine</span>
+                <span>{activeStageScheme.cta}</span>
                 <ArrowRight size={17} />
               </button>
               <div className="stage-trust-inline">
                 <CheckCircle2 size={16} className="text-emerald" />
-                <span>Zero Cash Discrepancy Verified</span>
+                <span>{activeStageScheme.trust}</span>
               </div>
             </div>
           </div>

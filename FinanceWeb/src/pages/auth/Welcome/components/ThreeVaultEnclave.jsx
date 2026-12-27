@@ -32,11 +32,16 @@ export const ThreeVaultEnclave = ({
   const vaultWheelRef = useRef(null);
   const cashPacketsRef = useRef([]);
   const yieldBarsRef = useRef({ principal: null, yield: null });
-  const targetCamPosRef = useRef(new THREE.Vector3(0, 20, 48));
+  const pulseRingRef = useRef(null);
+  const targetCamPosRef = useRef(new THREE.Vector3(0, 22, 52));
+  const targetLookAtRef = useRef(new THREE.Vector3(0, 3.5, 0));
+  const currentLookAtRef = useRef(new THREE.Vector3(0, 3.5, 0));
 
   // Interactive controls
   const [activeCamPreset, setActiveCamPreset] = useState('all'); // 'all', 'vault', 'merchants', 'branches'
   const [isAutoRotate, setIsAutoRotate] = useState(true);
+  const activePresetRef = useRef('all');
+  const isAutoRotateRef = useRef(true);
 
   // Ultra-crisp high-DPI text canvas generator for 3D architectural signage
   const makeTextTexture = (title, subtitle = '', tag = 'ENTERPRISE SYSTEM') => {
@@ -96,25 +101,25 @@ export const ThreeVaultEnclave = ({
     ctx.fillText(tag.toUpperCase(), tagX + 52, 76);
 
     // Main Architectural Signage Title (Deep navy, maximum contrast)
-    ctx.fillStyle = '#080D2B';
+    ctx.fillStyle = '#0F172A';
     ctx.font = '800 64px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(title, 640, 200);
 
-    // Subtitle in Dedicated Pill Container (Legible & comfortable from any angle)
+    // Subtitle in Dedicated Pill Container (Emerald theme)
     if (subtitle) {
       const subWidth = 720;
       const subX = (1280 - subWidth) / 2;
-      ctx.fillStyle = '#EFF6FF';
+      ctx.fillStyle = '#ECFDF5';
       ctx.beginPath();
       ctx.roundRect(subX, 300, subWidth, 76, 38);
       ctx.fill();
-      ctx.strokeStyle = '#BFDBFE';
+      ctx.strokeStyle = '#A7F3D0';
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.fillStyle = '#1D4ED8';
+      ctx.fillStyle = '#059669';
       ctx.font = '700 36px "Plus Jakarta Sans", "Inter", -apple-system, sans-serif';
       ctx.fillText(subtitle, 640, 339);
     }
@@ -139,12 +144,12 @@ export const ThreeVaultEnclave = ({
     const scene = new THREE.Scene();
     sceneRef.current = scene;
     scene.background = null;
-    scene.fog = new THREE.FogExp2(0xf0f4ff, 0.005);
+    scene.fog = new THREE.FogExp2(0xf8fafc, 0.0045);
 
     // 2. Camera setup
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 1000);
-    camera.position.set(0, 20, 48);
-    camera.lookAt(0, 3, 0);
+    camera.position.set(0, 22, 52);
+    camera.lookAt(0, 3.5, 0);
     cameraRef.current = camera;
 
     // 3. WebGL Renderer with soft realistic shadows
@@ -181,7 +186,7 @@ export const ThreeVaultEnclave = ({
     topDownLight.position.set(0, 48, 0);
     scene.add(topDownLight);
 
-    const vaultAccentLight = new THREE.PointLight(0x38bdf8, 2.8, 36);
+    const vaultAccentLight = new THREE.PointLight(0x10b981, 3.0, 40);
     vaultAccentLight.position.set(0, 6.5, 0);
     scene.add(vaultAccentLight);
 
@@ -198,16 +203,17 @@ export const ThreeVaultEnclave = ({
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Architectural curved concentric paving rings
+    // Architectural curved concentric paving rings (Emerald & Teal)
     const ringGeo1 = new THREE.RingGeometry(18, 18.3, 64);
-    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x93c5fd, side: THREE.DoubleSide });
+    const ringMat1 = new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide, transparent: true, opacity: 0.72 });
     const floorRing1 = new THREE.Mesh(ringGeo1, ringMat1);
     floorRing1.rotation.x = -Math.PI / 2;
     floorRing1.position.y = 0.05;
+    pulseRingRef.current = floorRing1;
     scene.add(floorRing1);
 
     const ringGeo2 = new THREE.RingGeometry(32, 32.35, 64);
-    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0xc7d2fe, side: THREE.DoubleSide });
+    const ringMat2 = new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide, transparent: true, opacity: 0.55 });
     const floorRing2 = new THREE.Mesh(ringGeo2, ringMat2);
     floorRing2.rotation.x = -Math.PI / 2;
     floorRing2.position.y = 0.05;
@@ -492,7 +498,7 @@ export const ThreeVaultEnclave = ({
         // --- 1. MERCHANT TERMINAL: Curved Airfoil / Wing Canopy Architecture ---
         // Semicircular Curved Service Counter
         const counterGeo = new THREE.CylinderGeometry(3.6, 3.6, 1.8, 36, 1, false, -Math.PI * 0.4, Math.PI * 1.8);
-        const counterMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, roughness: 0.25, metalness: 0.6 });
+        const counterMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.65 });
         const counter = new THREE.Mesh(counterGeo, counterMat);
         counter.position.y = 1.7;
         counter.castShadow = true;
@@ -500,7 +506,7 @@ export const ThreeVaultEnclave = ({
 
         // Curved Cantilevered Roof Wing
         const canopyGeo = new THREE.TorusGeometry(4.4, 0.35, 16, 36, Math.PI * 1.5);
-        const canopyMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.8, roughness: 0.2 });
+        const canopyMat = new THREE.MeshStandardMaterial({ color: 0x059669, metalness: 0.8, roughness: 0.2 });
         const canopy = new THREE.Mesh(canopyGeo, canopyMat);
         canopy.rotation.x = Math.PI / 2;
         canopy.position.set(0, 4.2, 0);
@@ -517,7 +523,7 @@ export const ThreeVaultEnclave = ({
         for (let m = 0; m < 4; m++) {
           const a = (m / 4) * Math.PI * 2;
           const kGeo = new THREE.CylinderGeometry(0.7, 0.8, 1.2, 16);
-          const kMat = new THREE.MeshStandardMaterial({ color: 0x60a5fa, roughness: 0.2, metalness: 0.5 });
+          const kMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.2, metalness: 0.5 });
           const kiosk = new THREE.Mesh(kGeo, kMat);
           kiosk.position.set(Math.cos(a) * 4.6, 1.5, Math.sin(a) * 4.6);
           sGroup.add(kiosk);
@@ -647,8 +653,8 @@ export const ThreeVaultEnclave = ({
       for (let p = 0; p < 3; p++) {
         const pGeo = new THREE.BoxGeometry(0.75, 0.25, 1.2);
         const pMat = new THREE.MeshStandardMaterial({
-          color: 0x3b82f6,
-          emissive: 0x1d4ed8,
+          color: 0x0284c7,
+          emissive: 0x0369a1,
           emissiveIntensity: 0.65,
           metalness: 0.6,
         });
@@ -718,7 +724,7 @@ export const ThreeVaultEnclave = ({
 
     // Principal Column
     const b1Geo = new THREE.CylinderGeometry(0.8, 0.8, 4.0, 24);
-    const b1Mat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.7, roughness: 0.2 });
+    const b1Mat = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.7, roughness: 0.2 });
     const b1Mesh = new THREE.Mesh(b1Geo, b1Mat);
     b1Mesh.position.set(-1.8, 2.4, 0);
     yieldGroup.add(b1Mesh);
@@ -797,16 +803,23 @@ export const ThreeVaultEnclave = ({
       lastTime = now;
 
       camera.position.lerp(targetCamPosRef.current, 0.06);
-      camera.lookAt(0, 3.5, 0);
+      currentLookAtRef.current.lerp(targetLookAtRef.current, 0.06);
+      camera.lookAt(currentLookAtRef.current);
 
       // Rotunda vault combination wheel rotation
       if (vaultWheelRef.current) {
-        vaultWheelRef.current.rotation.y += delta * 0.45;
+        vaultWheelRef.current.rotation.y += delta * 0.55;
+      }
+
+      // Subtle breathing pulse on base emerald ring
+      if (pulseRingRef.current) {
+        const pulse = 1 + Math.sin(now * 0.0022) * 0.035;
+        pulseRingRef.current.scale.set(pulse, pulse, 1);
       }
 
       // Smooth auto-orbit camera
-      if (isAutoRotate && !isDragging && activeCamPreset === 'all') {
-        spherical.theta += delta * 0.07;
+      if (isAutoRotateRef.current && !isDragging && activePresetRef.current === 'all') {
+        spherical.theta += delta * 0.085;
         targetCamPosRef.current.x = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
         targetCamPosRef.current.z = spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
       }
@@ -859,8 +872,25 @@ export const ThreeVaultEnclave = ({
     };
   }, []);
 
-  // Update yield bars when scheme changes
+  // Update 3D camera focus, packet speed, and yield bars when scheme changes
   useEffect(() => {
+    if (selectedScheme === 'DAILY') {
+      setCamPreset('all');
+      cashPacketsRef.current.forEach((pkt) => {
+        pkt.speed = 0.0046;
+      });
+    } else if (selectedScheme === 'WEEKLY') {
+      setCamPreset('branches');
+      cashPacketsRef.current.forEach((pkt) => {
+        pkt.speed = 0.0034;
+      });
+    } else {
+      setCamPreset('vault');
+      cashPacketsRef.current.forEach((pkt) => {
+        pkt.speed = 0.0026;
+      });
+    }
+
     if (!yieldBarsRef.current.principal || !yieldBarsRef.current.yield) return;
 
     if (selectedScheme === 'DAILY') {
@@ -877,15 +907,28 @@ export const ThreeVaultEnclave = ({
 
   const setCamPreset = (preset) => {
     setActiveCamPreset(preset);
+    activePresetRef.current = preset;
     if (preset === 'all') {
-      targetCamPosRef.current.set(0, 20, 48);
+      targetCamPosRef.current.set(0, 22, 52);
+      targetLookAtRef.current.set(0, 3.5, 0);
     } else if (preset === 'vault') {
-      targetCamPosRef.current.set(0, 11, 20);
+      targetCamPosRef.current.set(0, 14, 28);
+      targetLookAtRef.current.set(0, 4, 0);
     } else if (preset === 'merchants') {
-      targetCamPosRef.current.set(-25, 13, 28);
+      targetCamPosRef.current.set(-32, 16, 36);
+      targetLookAtRef.current.set(-14, 3, 2);
     } else if (preset === 'branches') {
-      targetCamPosRef.current.set(25, 13, 28);
+      targetCamPosRef.current.set(32, 16, 36);
+      targetLookAtRef.current.set(14, 3, 2);
     }
+  };
+
+  const toggleAutoRotate = () => {
+    setIsAutoRotate((prev) => {
+      const next = !prev;
+      isAutoRotateRef.current = next;
+      return next;
+    });
   };
 
   return (
@@ -934,7 +977,7 @@ export const ThreeVaultEnclave = ({
         <button
           type="button"
           className={`open-icon-btn ${isAutoRotate ? 'active' : ''}`}
-          onClick={() => setIsAutoRotate(!isAutoRotate)}
+          onClick={toggleAutoRotate}
           title="Toggle Auto Orbit"
         >
           <RefreshCw size={13} className={isAutoRotate ? 'spin-anim' : ''} />

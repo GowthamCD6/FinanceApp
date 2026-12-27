@@ -8,8 +8,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* 60% Base: Crisp Off-White */
-  --bg-page: #F8FAFC;
+  /* 60% Base: Pure White */
+  --bg-page: #FFFFFF;
   --bg-subtle: #F1F5F9;
   --bg-card: #FFFFFF;
   --bg-hover: #E2E8F0;
@@ -5891,26 +5891,25 @@
   overflow: hidden;
 }
 
-.stage-metric-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 3px;
-  height: 100%;
-  background: linear-gradient(180deg, #1D4ED8, #6366F1);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
 .stage-metric-card:hover {
-  border-color: #93C5FD;
+  border-color: rgba(5, 150, 105, 0.38);
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px -6px rgba(29, 78, 216, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 12px 28px -6px rgba(5, 150, 105, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
-.stage-metric-card:hover::before {
-  opacity: 1;
+@keyframes stageMetricsSwap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-metrics-grid {
+  animation: stageMetricsSwap 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sm-label {
@@ -6422,7 +6421,7 @@ html {
       10% Accent: #059669 (Emerald Green)
    ========================================================================== */
 
-/* Base Canvas (#F8FAFC) */
+/* Base Canvas (#FFFFFF) */
 .landing-wrapper,
 .exact-liquid-screen,
 .plain-finance-stage-section,
@@ -6433,12 +6432,12 @@ html {
 .calculator-section,
 .metrics-banner-section,
 .faq-section {
-  background-color: #F8FAFC !important;
+  background-color: #FFFFFF !important;
   color: #0F172A;
 }
 
 .exact-liquid-frame {
-  background: #F8FAFC;
+  background: #FFFFFF;
 }
 
 /* Top Navigation Bar & Links (Crisp Off-White on #0F172A Dark Wave + Emerald Active Accent) */
@@ -6507,7 +6506,7 @@ html {
 
 /* Marquee Band */
 .scroll-marquee-band {
-  background: linear-gradient(90deg, #F8FAFC 0%, #F1F5F9 50%, #F8FAFC 100%);
+  background: #FFFFFF;
 }
 
 .marquee-chip {
@@ -6703,6 +6702,27 @@ html {
   transform: translateY(-48%);
   width: auto;
   z-index: 22;
+}
+
+.stage-headline {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: #0F172A;
+}
+
+.stage-headline-accent {
+  background: linear-gradient(135deg, #059669 0%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stage-description {
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #334155;
 }
 
 @media (min-width: 961px) {
