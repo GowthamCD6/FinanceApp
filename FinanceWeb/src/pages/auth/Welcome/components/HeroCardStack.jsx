@@ -113,10 +113,10 @@ export const HeroCardStack = () => {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
 
-        const x = -52 + 52 * cos - 8 * sin;
-        const y = -10 - 54 * sin + 10 * cos;
+        const x = -58 + 58 * cos;
+        const y = -4 - 72 * sin;
         const scale = 0.92 + 0.08 * cos;
-        const opacity = 0.84 + 0.16 * cos;
+        const opacity = 0.82 + 0.18 * cos;
         const zIndex = Math.round(25 + 15 * cos);
 
         el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
