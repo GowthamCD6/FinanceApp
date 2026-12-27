@@ -1198,20 +1198,42 @@ export const WelcomePage = () => {
       </section>
 
       {/* ================================================================
-          2B. SCROLL-REACTIVE INFINITE CAPABILITIES MARQUEE
+          2B. ENTERPRISE SECURITY & SETTLEMENT MARQUEE (ABOVE MULTI-TENANCY)
           ================================================================ */}
       <div className="scroll-marquee-band" aria-hidden="true">
-        <div className="marquee-track track-forward">
+        <div className="marquee-track track-reverse">
           {[0, 1].map((dup) => (
-            <div className="marquee-group" key={dup}>
-              <span className="marquee-chip"><ShieldCheck size={14} /> Cryptographic Tenant Isolation</span>
-              <span className="marquee-chip"><Activity size={14} /> 100-Day Daily Bazaar Advances</span>
-              <span className="marquee-chip"><Calendar size={14} /> Weekly Chit Syndicate Engine</span>
-              <span className="marquee-chip"><Wallet size={14} /> Double-Entry Branch Vaults</span>
-              <span className="marquee-chip"><Smartphone size={14} /> Offline SQLite Field Fleet</span>
-              <span className="marquee-chip"><Receipt size={14} /> 58mm Bluetooth Thermal Print</span>
-              <span className="marquee-chip"><MessageSquare size={14} /> Automated WhatsApp Receipts</span>
-              <span className="marquee-chip"><Lock size={14} /> Zero Credential Leakage</span>
+            <div className="marquee-group" key={`top-marq-${dup}`}>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><MessageSquare size={14} /></span>
+                <span>Automated WhatsApp Receipts</span>
+                <span className="marquee-chip-tag">INSTANT</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Lock size={14} /></span>
+                <span>Zero Credential Leakage</span>
+                <span className="marquee-chip-tag">AES-256</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><CheckCircle2 size={14} /></span>
+                <span>1-Click Last-Date Maturity Settle</span>
+                <span className="marquee-chip-tag">BULLET</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Building2 size={14} /></span>
+                <span>Multi-Branch Safe Reconciliation</span>
+                <span className="marquee-chip-tag">ZERO GAP</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><TrendingUp size={14} /></span>
+                <span>Real-Time Portfolio Yield Analytics</span>
+                <span className="marquee-chip-tag">LIVE</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Server size={14} /></span>
+                <span>60-Second Tenant Provisioning</span>
+                <span className="marquee-chip-tag">CLOUD</span>
+              </span>
             </div>
           ))}
         </div>
@@ -1390,6 +1412,48 @@ export const WelcomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* ================================================================
+          3A. ENTERPRISE CAPABILITIES MARQUEE (SINGLE-ROW BELOW MULTI-TENANCY)
+          ================================================================ */}
+      <div className="scroll-marquee-band" aria-hidden="true">
+        <div className="marquee-track track-forward">
+          {[0, 1].map((dup) => (
+            <div className="marquee-group" key={`fwd-${dup}`}>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><ShieldCheck size={14} /></span>
+                <span>Cryptographic Tenant Isolation</span>
+                <span className="marquee-chip-tag">RLS</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Activity size={14} /></span>
+                <span>100-Day Daily Bazaar Advances</span>
+                <span className="marquee-chip-tag">99.4%</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Calendar size={14} /></span>
+                <span>Weekly Chit Syndicate Engine</span>
+                <span className="marquee-chip-tag">AUTO</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Wallet size={14} /></span>
+                <span>Double-Entry Branch Vaults</span>
+                <span className="marquee-chip-tag">24/7</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Smartphone size={14} /></span>
+                <span>Offline SQLite Field Fleet</span>
+                <span className="marquee-chip-tag">SYNC</span>
+              </span>
+              <span className="marquee-chip">
+                <span className="marquee-chip-ico"><Receipt size={14} /></span>
+                <span>58mm Bluetooth Thermal Print</span>
+                <span className="marquee-chip-tag">POS</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ================================================================
           3B. ORG ADMIN POWERS: RATE CONFIGURATION & ADMIN DELEGATION
