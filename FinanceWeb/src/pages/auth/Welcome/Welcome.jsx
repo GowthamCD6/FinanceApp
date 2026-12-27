@@ -8,6 +8,9 @@ import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import sphere1Img from '../../../assets/sphere-1.png';
 import sphere4Img from '../../../assets/sphere-4.png';
+import financeDailyMerchantImg from '../../../assets/finance-daily-merchant.jpg';
+import financeWeeklyChitImg from '../../../assets/finance-weekly-chit.jpg';
+import financeMonthlyVaultImg from '../../../assets/finance-monthly-vault.jpg';
 import {
   ArrowRight,
   CheckCircle2,
@@ -171,6 +174,8 @@ export const WelcomePage = () => {
     DAILY: {
       cta: 'Deploy 100-Day Daily Engine',
       trust: 'Zero Cash Discrepancy Verified',
+      image: financeDailyMerchantImg,
+      imageTag: 'LIVE BAZAAR COUNTER · 100-DAY ADVANCE',
       cards: [
         { label: 'Cycle Cadence', val: '100 Days', sub: '₹125/day per ₹10,000 Advance', green: false },
         { label: 'Collection Recovery', val: '99.4% On-Time', sub: 'Automated Daily Sweep', green: true },
@@ -180,6 +185,8 @@ export const WelcomePage = () => {
     WEEKLY: {
       cta: 'Deploy Weekly Chit Engine',
       trust: 'Auction & Dividend Ledger Synced',
+      image: financeWeeklyChitImg,
+      imageTag: 'SYNDICATE TREASURY · WEEKLY CHIT',
       cards: [
         { label: 'Auction Tenure', val: '10–20 Weeks', sub: 'Automated Member Dividend Split', green: false },
         { label: 'Collection Recovery', val: '99.8% On-Time', sub: 'Sunday Route Batch Sweep', green: true },
@@ -189,6 +196,8 @@ export const WelcomePage = () => {
     MONTHLY: {
       cta: 'Deploy Monthly SME Engine',
       trust: 'Automated EMI & Penalty Grace',
+      image: financeMonthlyVaultImg,
+      imageTag: 'BRANCH VAULT HUB · MONTHLY SME',
       cards: [
         { label: 'Amortization', val: '12–36 Months', sub: '18% Custom Tenant Fee Rules', green: false },
         { label: 'Collection Recovery', val: '99.1% On-Time', sub: '1st-of-Month Auto Sweep', green: true },
@@ -1221,6 +1230,31 @@ export const WelcomePage = () => {
             </p>
           </div>
 
+          {/* Real-World Operations Visual Gallery */}
+          <div className="arch-photo-gallery" data-reveal="fade-up" data-stagger="1">
+            <div className="arch-photo-tile">
+              <img src={financeDailyMerchantImg} alt="Bazaar Daily Merchant Collection" />
+              <div className="arch-photo-meta">
+                <span className="arch-photo-tag">FIELD OPERATIONS</span>
+                <strong>Doorstep Merchant POS & Thermal Receipts</strong>
+              </div>
+            </div>
+            <div className="arch-photo-tile">
+              <img src={financeWeeklyChitImg} alt="Syndicate & Tenant Executive Review" />
+              <div className="arch-photo-meta">
+                <span className="arch-photo-tag">TENANT GOVERNANCE</span>
+                <strong>Multi-Branch Audit & Syndicate Ledgers</strong>
+              </div>
+            </div>
+            <div className="arch-photo-tile">
+              <img src={financeMonthlyVaultImg} alt="Enterprise Treasury & Branch Vault" />
+              <div className="arch-photo-meta">
+                <span className="arch-photo-tag">TREASURY VAULT</span>
+                <strong>Centralized Double-Entry Branch Safes</strong>
+              </div>
+            </div>
+          </div>
+
           <div className="architecture-grid">
             {/* Tier 1 */}
             <div className="arch-card tier-1" data-reveal="fade-up" data-stagger="1">
@@ -1500,6 +1534,20 @@ export const WelcomePage = () => {
                 </button>
               </div>
 
+              <div className="rm-mode-photo-strip" key={`rm-img-${repaymentDemoMode}`}>
+                <img
+                  src={repaymentDemoMode === 'NORMAL' ? financeDailyMerchantImg : financeMonthlyVaultImg}
+                  alt={repaymentDemoMode === 'NORMAL' ? 'Daily Merchant Collection' : 'Last-Date Maturity Settlement'}
+                />
+                <div className="rm-mode-photo-label">
+                  <span>
+                    {repaymentDemoMode === 'NORMAL'
+                      ? 'ACTIVE ROUTE · EQUAL DAILY INSTALLMENTS'
+                      : 'BULLET MATURITY · 1-CLICK LAST-DATE SETTLE'}
+                  </span>
+                </div>
+              </div>
+
               <div className="rm-demo-display">
                 {repaymentDemoMode === 'NORMAL' ? (
                   <div className="rm-mode-details">
@@ -1640,6 +1688,10 @@ export const WelcomePage = () => {
                 </div>
 
                 <div className="solution-preview-box">
+                  <div className="solution-photo-banner">
+                    <img src={financeDailyMerchantImg} alt="Daily Merchant Advance Operations" />
+                    <span className="solution-photo-caption">Doorstep Merchant POS & Thermal Receipt Collection</span>
+                  </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
                       <span>100-Day Collection Route Ledger · Tenant Enclave</span>
@@ -1724,6 +1776,10 @@ export const WelcomePage = () => {
                 </div>
 
                 <div className="solution-preview-box">
+                  <div className="solution-photo-banner">
+                    <img src={financeWeeklyChitImg} alt="Weekly Chit Syndicate Governance" />
+                    <span className="solution-photo-caption">Weekly Chit Syndicate Auctions & Dividend Ledgers</span>
+                  </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
                       <span>Weekly Chit Batch #W-20 · Syndicate Pool</span>
@@ -1801,6 +1857,10 @@ export const WelcomePage = () => {
                 </div>
 
                 <div className="solution-preview-box">
+                  <div className="solution-photo-banner">
+                    <img src={financeMonthlyVaultImg} alt="Multi-Branch Treasury Vault" />
+                    <span className="solution-photo-caption">Centralized Double-Entry Branch Safe & Treasury Hub</span>
+                  </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
                       <span>Central Vault Summary · Tenant #ORG-7750</span>
@@ -1972,6 +2032,19 @@ export const WelcomePage = () => {
             {/* Breakdown Card */}
             <div className="calc-summary-column" data-reveal="fade-right">
               <div className="summary-card">
+                <div className="calc-summary-photo">
+                  <img
+                    src={
+                      calcScheme === 'DAILY'
+                        ? financeDailyMerchantImg
+                        : calcScheme === 'WEEKLY'
+                        ? financeWeeklyChitImg
+                        : financeMonthlyVaultImg
+                    }
+                    alt={`${calcScheme} Lending Scheme`}
+                  />
+                  <span className="calc-photo-badge">{calcScheme} LENDING ENGINE</span>
+                </div>
                 <div className="summary-header">
                   <span className="summary-badge">SIMULATED SCHEDULE</span>
                   <span className="rate-badge">{calcInterestRate}% Configured Fee</span>
@@ -2072,7 +2145,19 @@ export const WelcomePage = () => {
             </p>
           </div>
 
-          <div className="faq-accordion-list">
+          <div className="faq-split-layout">
+            <div className="faq-visual-panel" data-reveal="fade-left">
+              <div className="faq-photo-frame">
+                <img src={financeWeeklyChitImg} alt="Enterprise Finance Onboarding" />
+                <div className="faq-photo-overlay">
+                  <span className="faq-photo-pill">ENTERPRISE ONBOARDING</span>
+                  <h4>Dedicated Tenant Provisioning in 60 Seconds</h4>
+                  <p>Isolated cryptographic workspaces, custom subdomains, and 24/7 institutional support.</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="faq-accordion-list">
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
@@ -2098,6 +2183,7 @@ export const WelcomePage = () => {
                 )}
               </div>
             ))}
+            </div>
           </div>
         </div>
       </section>
