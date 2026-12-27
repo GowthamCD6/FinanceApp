@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import logoImg from '../../../assets/logo-tight.png';
 import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
+import { HeroCardStack } from './components/HeroCardStack';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
 import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
@@ -833,38 +834,10 @@ export const WelcomePage = () => {
     </div>
   );
 
-  const scrollNavItems = [
-    { id: 'hero', label: 'Overview' },
-    { id: 'workspace-preview', label: '3D Matrix' },
-    { id: 'multi-tenancy', label: 'Architecture' },
-    { id: 'admin-powers', label: 'Admin Powers' },
-    { id: 'repayment-modes', label: 'Repayment' },
-    { id: 'solutions', label: 'Solutions' },
-    { id: 'calculator', label: 'Calculator' },
-    { id: 'metrics', label: 'Metrics' },
-    { id: 'faq', label: 'FAQ' },
-  ];
-
   return (
     <div className="landing-wrapper" ref={landingRef}>
       {/* Global Scroll Progress Bar */}
       <div className="scroll-progress-bar" aria-hidden="true" />
-
-      {/* Floating Section Navigation Rail */}
-      <nav className="scroll-section-rail" aria-label="Section navigation">
-        {scrollNavItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`rail-dot-btn ${activeSection === item.id ? 'active' : ''}`}
-            onClick={(e) => scrollToSection(e, item.id)}
-            aria-label={`Scroll to ${item.label}`}
-          >
-            <span className="rail-tooltip">{item.label}</span>
-            <span className="rail-dot" />
-          </button>
-        ))}
-      </nav>
 
       {/* ================================================================
           1. EXACT LIQUID FLUID HOME SCREEN (100% IDENTICAL ARTWORK FROM REFERENCE)
@@ -980,6 +953,11 @@ export const WelcomePage = () => {
             </div>
           )}
 
+          {/* Left-Side 4-Card Layered Glassmorphism Stack */}
+          <div className="hero-left-card-stack">
+            <HeroCardStack />
+          </div>
+
           {/* Content Block overlaid directly on the right white region */}
           <div className="exact-content-overlay">
             <h1 className="et-main-title">FINANCE PORTAL</h1>
@@ -1023,20 +1001,6 @@ export const WelcomePage = () => {
               </div>
             </div>
           </div>
-
-          {/* Scroll-Down Cue */}
-          <button
-            type="button"
-            className="hero-scroll-cue"
-            onClick={(e) => scrollToSection(e, 'workspace-preview')}
-            aria-label="Scroll to explore platform"
-          >
-            <span className="scroll-cue-mouse">
-              <span className="scroll-cue-wheel" />
-            </span>
-            <span className="scroll-cue-label">Scroll to explore</span>
-            <ChevronDown size={14} className="scroll-cue-chevron" />
-          </button>
         </div>
       </section>
 

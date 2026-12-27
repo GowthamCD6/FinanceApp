@@ -1,0 +1,231 @@
+.hcs-wrapper {
+  position: relative;
+  padding-top: 70px;
+  padding-left: 108px;
+  padding-bottom: 48px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-stack {
+  position: relative;
+  width: 340px;
+  height: 222px;
+}
+
+.metric-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 18px 22px;
+  background: linear-gradient(145deg, rgba(30, 32, 48, 0.92), rgba(18, 19, 30, 0.96));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.52);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity;
+}
+
+.floating-badge {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+
+.badge-orange {
+  background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+}
+
+.badge-purple {
+  background: linear-gradient(135deg, #C084FC 0%, #9333EA 100%);
+}
+
+.badge-yellow {
+  background: linear-gradient(135deg, #FACC15 0%, #CA8A04 100%);
+}
+
+.badge-violet {
+  background: linear-gradient(135deg, #A78BFA 0%, #6D28D9 100%);
+}
+
+/* Exact 4-Slot Fanned Cluster Positions (Matching Reference Motion) */
+.slot-0 {
+  z-index: 40;
+  transform: translate(0px, 0px) scale(1);
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.slot-1 {
+  z-index: 30;
+  transform: translate(-34px, -62px) scale(0.95);
+  opacity: 0.88;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.slot-2 {
+  z-index: 20;
+  transform: translate(-48px, 42px) scale(0.94);
+  opacity: 0.72;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.slot-3 {
+  z-index: 10;
+  transform: translate(-102px, -12px) scale(0.84);
+  opacity: 0.52;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.slot-exit {
+  z-index: 50;
+  transform: translate(30px, 18px) scale(1.02);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-recycle {
+  z-index: 5;
+  transform: translate(-135px, -20px) scale(0.76);
+  opacity: 0;
+  transition: none !important;
+  pointer-events: none;
+}
+
+/* 2. Header */
+.hcs-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 16px;
+}
+
+.hcs-card-title {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.hcs-pill-badge {
+  border-radius: 9999px;
+  padding: 3px 9px;
+  background: rgba(234, 88, 12, 0.2);
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  color: #FDBA74;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* 3. Hero Metric Row */
+.hcs-metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.hcs-hero-metric {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.hcs-vector-graphic {
+  width: 82px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* 4. Subtext & Footer */
+.hcs-subtext {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.4;
+  color: #94A3B8;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hcs-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.3), rgba(148, 163, 184, 0.1));
+}
+
+.hcs-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hcs-footer-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #FBBF24;
+}
+
+.hcs-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.hcs-status-dot.paused {
+  background: #FBBF24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+}
+
+@media (max-width: 1280px) {
+  .hcs-wrapper {
+    transform: scale(0.84);
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 960px) {
+  .hcs-wrapper {
+    transform: scale(0.82);
+    transform-origin: center center;
+    padding-top: 130px;
+    padding-left: 110px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .hcs-wrapper {
+    transform: scale(0.66);
+    transform-origin: center center;
+    padding-top: 115px;
+    padding-left: 95px;
+  }
+}

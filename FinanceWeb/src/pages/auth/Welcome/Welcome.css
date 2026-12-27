@@ -6692,3 +6692,36 @@ html {
 .arch-card.is-revealed:hover {
   transform: translate3d(0, -8px, 0);
 }
+
+/* ==========================================================================
+   9. HERO LEFT-SIDE 4-CARD GLASSMORPHISM STACK PLACEMENT
+   ========================================================================== */
+.hero-left-card-stack {
+  position: absolute;
+  top: 64%;
+  left: clamp(18%, 22vw, 25%);
+  transform: translateY(-48%);
+  width: auto;
+  z-index: 22;
+}
+
+@media (min-width: 961px) {
+  .exact-content-overlay {
+    right: clamp(5%, 7.5vw, 10%);
+    width: clamp(430px, 44vw, 600px);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-left-card-stack {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 1.25rem 2rem;
+    z-index: 22;
+  }
+}
