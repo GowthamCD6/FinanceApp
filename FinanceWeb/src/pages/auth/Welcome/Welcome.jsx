@@ -279,6 +279,103 @@ export const WelcomePage = () => {
 
   const [savedSchemeToast, setSavedSchemeToast] = useState(null);
   const [adminTouchStartX, setAdminTouchStartX] = useState(null);
+  const [simTick, setSimTick] = useState(0);
+
+  // Continuous video-like live portal simulation ticker
+  useEffect(() => {
+    if (isAdminSlidePaused) return;
+    const t = setInterval(() => {
+      setSimTick((prev) => (prev + 1) % 4);
+    }, 1800);
+    return () => clearInterval(t);
+  }, [isAdminSlidePaused]);
+
+  const renderLivePortalSim = (schemeType) => {
+    const configs = {
+      DAILY: {
+        url: 'portal.financeapp.io/admin/daily-100',
+        metric: '₹3,84,250',
+        delta: '+18.4% Today',
+        events: [
+          { label: 'Merchant #M-8821 · Paid ₹125.00', tag: 'THERMAL PRINT' },
+          { label: 'WhatsApp Receipt Dispatched', tag: 'VERIFIED' },
+          { label: 'Route #04 Synced · 42/42 Shops', tag: 'ONLINE' },
+          { label: 'Branch Safe Reconciled · ₹0 Gap', tag: 'LOCKED' },
+        ],
+      },
+      WEEKLY: {
+        url: 'portal.financeapp.io/admin/weekly-chit',
+        metric: '₹10,00,000',
+        delta: 'Batch #W-20 Live',
+        events: [
+          { label: 'Auction Cycle 04 · Bid Cleared', tag: 'ESCROW' },
+          { label: 'Member Dividends Credited', tag: 'AUTO-SPLIT' },
+          { label: 'Dual-Custody Payout Approved', tag: 'SIGNED' },
+          { label: 'Digital Passbook Updated', tag: 'SYNCED' },
+        ],
+      },
+      MONTHLY: {
+        url: 'portal.financeapp.io/admin/monthly-sme',
+        metric: '₹4,82,50,000',
+        delta: '99.1% On-Time',
+        events: [
+          { label: 'NACH Auto-Debit Batch #12 Cleared', tag: 'UPI / BANK' },
+          { label: '18.0% Custom Rate Rule Applied', tag: 'ACTIVE' },
+          { label: 'SME Facility #F-904 Disbursed', tag: '24H SLA' },
+          { label: 'Audit Journal Exported (PDF)', tag: 'COMPLIANT' },
+        ],
+      },
+    };
+    const cfg = configs[schemeType] || configs.DAILY;
+    const activeEvt = cfg.events[simTick % cfg.events.length];
+
+    return (
+      <div className="admin-live-browser" aria-hidden="true">
+        <div className="alb-chrome">
+          <div className="alb-dots">
+            <span /><span /><span />
+          </div>
+          <div className="alb-url">{cfg.url}</div>
+          <div className="alb-live-pill">
+            <span className="alb-live-dot" />
+            <span>LIVE</span>
+          </div>
+        </div>
+        <div className="alb-body">
+          <div className="alb-stat-col">
+            <span className="alb-stat-lbl">REAL-TIME VOLUME</span>
+            <strong className="alb-stat-val">{cfg.metric}</strong>
+            <span className="alb-stat-delta">{cfg.delta}</span>
+          </div>
+          <svg className="alb-sparkline" viewBox="0 0 120 38" fill="none">
+            <defs>
+              <linearGradient id={`albGrad-${schemeType}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
+                <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3 L118 37 L2 37 Z"
+              fill={`url(#albGrad-${schemeType})`}
+            />
+            <path
+              className="alb-spark-path"
+              d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3"
+              stroke="#34D399"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle cx="118" cy="3" r="3" fill="#34D399" />
+          </svg>
+        </div>
+        <div className="alb-feed-ticker" key={`${schemeType}-${simTick}`}>
+          <CheckCircle2 size={13} className="alb-feed-ico" />
+          <span className="alb-feed-text">{activeEvt.label}</span>
+          <span className="alb-feed-tag">{activeEvt.tag}</span>
+        </div>
+      </div>
+    );
+  };
 
   // Auto-slide every 3.5 seconds forward when not paused
   useEffect(() => {
@@ -557,8 +654,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Clear Text Workflow Rules & Capabilities */}
+        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
+          {renderLivePortalSim('DAILY')}
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill blue">OPERATIONAL CAPABILITIES</span>
@@ -682,8 +780,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Clear Text Workflow Rules & Capabilities */}
+        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
+          {renderLivePortalSim('WEEKLY')}
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill green">OPERATIONAL CAPABILITIES</span>
@@ -808,8 +907,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Clear Text Workflow Rules & Capabilities */}
+        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
+          {renderLivePortalSim('MONTHLY')}
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill cyan">OPERATIONAL CAPABILITIES</span>
@@ -1474,6 +1574,27 @@ export const WelcomePage = () => {
             onMouseEnter={() => setIsAdminSlidePaused(true)}
             onMouseLeave={() => setIsAdminSlidePaused(false)}
           >
+            {/* Top Segmented Scheme Switcher */}
+            <div className="admin-scheme-tabs" role="tablist" aria-label="Lending scheme controls">
+              {[
+                { idx: 0, num: '01', label: 'Daily Advance' },
+                { idx: 1, num: '02', label: 'Weekly Chit' },
+                { idx: 2, num: '03', label: 'Monthly SME' },
+              ].map((tab) => (
+                <button
+                  key={tab.num}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeAdminSlide === tab.idx}
+                  className={`admin-scheme-tab ${activeAdminSlide === tab.idx ? 'active' : ''}`}
+                  onClick={() => jumpToSlide(tab.idx)}
+                >
+                  <span className="ast-num">{tab.num}</span>
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
+
             {/* Carousel Stage with Floating Side Navigation Arrows */}
             <div className="admin-slider-stage">
               <button
