@@ -286,7 +286,7 @@ export const WelcomePage = () => {
     if (isAdminSlidePaused) return;
     const t = setInterval(() => {
       setSimTick((prev) => (prev + 1) % 4);
-    }, 1800);
+    }, 2200);
     return () => clearInterval(t);
   }, [isAdminSlidePaused]);
 
@@ -296,38 +296,49 @@ export const WelcomePage = () => {
         url: 'portal.financeapp.io/admin/daily-100',
         metric: '₹3,84,250',
         delta: '+18.4% Today',
-        events: [
-          { label: 'Merchant #M-8821 · Paid ₹125.00', tag: 'THERMAL PRINT' },
-          { label: 'WhatsApp Receipt Dispatched', tag: 'VERIFIED' },
-          { label: 'Route #04 Synced · 42/42 Shops', tag: 'ONLINE' },
-          { label: 'Branch Safe Reconciled · ₹0 Gap', tag: 'LOCKED' },
+        rate: '10.0%',
+        tenure: '100 Days',
+        rows: [
+          { shop: 'Merchant #M-8821', route: 'Sector 04', amt: '₹125.00', badge: 'Thermal ✓' },
+          { shop: 'Merchant #M-4412', route: 'Sector 12', amt: '₹250.00', badge: 'Cleared ✓' },
         ],
+        receipt: { id: 'TX-9042', amt: '₹125.00', bal: '₹8,750', to: 'WhatsApp Sent ✓' },
+        safe: { total: '₹12,45,000', status: '0.00 Discrepancy' },
       },
       WEEKLY: {
         url: 'portal.financeapp.io/admin/weekly-chit',
         metric: '₹10,00,000',
         delta: 'Batch #W-20 Live',
-        events: [
-          { label: 'Auction Cycle 04 · Bid Cleared', tag: 'ESCROW' },
-          { label: 'Member Dividends Credited', tag: 'AUTO-SPLIT' },
-          { label: 'Dual-Custody Payout Approved', tag: 'SIGNED' },
-          { label: 'Digital Passbook Updated', tag: 'SYNCED' },
+        rate: '12.0%',
+        tenure: '10 Weeks',
+        rows: [
+          { shop: 'Chit Group #G-104', route: 'Batch A', amt: '₹2,500.00', badge: 'Escrow ✓' },
+          { shop: 'Chit Group #G-208', route: 'Batch B', amt: '₹5,000.00', badge: 'Dividend ✓' },
         ],
+        receipt: { id: 'CH-4410', amt: '₹2,500.00', bal: 'Cycle 04/10', to: 'Passbook Synced ✓' },
+        safe: { total: '₹38,50,000', status: 'Dual-Custody Locked' },
       },
       MONTHLY: {
         url: 'portal.financeapp.io/admin/monthly-sme',
         metric: '₹4,82,50,000',
         delta: '99.1% On-Time',
-        events: [
-          { label: 'NACH Auto-Debit Batch #12 Cleared', tag: 'UPI / BANK' },
-          { label: '18.0% Custom Rate Rule Applied', tag: 'ACTIVE' },
-          { label: 'SME Facility #F-904 Disbursed', tag: '24H SLA' },
-          { label: 'Audit Journal Exported (PDF)', tag: 'COMPLIANT' },
+        rate: '18.0%',
+        tenure: '12 Months',
+        rows: [
+          { shop: 'SME Facility #F-904', route: 'NACH Auto', amt: '₹14,200', badge: 'Cleared ✓' },
+          { shop: 'Wholesale #W-212', route: 'UPI Debit', amt: '₹22,500', badge: 'Settled ✓' },
         ],
+        receipt: { id: 'SM-7721', amt: '₹14,200', bal: '08/12 EMIs', to: 'NOC Ledger Updated ✓' },
+        safe: { total: '₹84,20,500', status: 'RBI Audit Ready' },
       },
     };
     const cfg = configs[schemeType] || configs.DAILY;
-    const activeEvt = cfg.events[simTick % cfg.events.length];
+    const steps = [
+      { id: 0, label: '01 Rate Rule' },
+      { id: 1, label: '02 Route Sync' },
+      { id: 2, label: '03 Receipt' },
+      { id: 3, label: '04 Safe Lock' },
+    ];
 
     return (
       <div className="admin-live-browser" aria-hidden="true">
@@ -338,40 +349,130 @@ export const WelcomePage = () => {
           <div className="alb-url">{cfg.url}</div>
           <div className="alb-live-pill">
             <span className="alb-live-dot" />
-            <span>LIVE</span>
+            <span>INSIDE PORTAL</span>
           </div>
         </div>
-        <div className="alb-body">
-          <div className="alb-stat-col">
-            <span className="alb-stat-lbl">REAL-TIME VOLUME</span>
-            <strong className="alb-stat-val">{cfg.metric}</strong>
-            <span className="alb-stat-delta">{cfg.delta}</span>
-          </div>
-          <svg className="alb-sparkline" viewBox="0 0 120 38" fill="none">
-            <defs>
-              <linearGradient id={`albGrad-${schemeType}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3 L118 37 L2 37 Z"
-              fill={`url(#albGrad-${schemeType})`}
-            />
-            <path
-              className="alb-spark-path"
-              d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3"
-              stroke="#34D399"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <circle cx="118" cy="3" r="3" fill="#34D399" />
-          </svg>
+
+        {/* Video Progress Track */}
+        <div className="alb-video-progress">
+          <div
+            className="alb-video-progress-fill"
+            style={{ width: `${((simTick + 1) / 4) * 100}%` }}
+          />
         </div>
-        <div className="alb-feed-ticker" key={`${schemeType}-${simTick}`}>
-          <CheckCircle2 size={13} className="alb-feed-ico" />
-          <span className="alb-feed-text">{activeEvt.label}</span>
-          <span className="alb-feed-tag">{activeEvt.tag}</span>
+
+        {/* Step Navigation Bar inside Simulated Portal */}
+        <div className="alb-step-bar">
+          {steps.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={`alb-step-chip ${simTick === s.id ? 'active' : ''}`}
+              onClick={() => setSimTick(s.id)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Animated Inside-Screen Viewport */}
+        <div className="alb-screen-stage" key={`${schemeType}-stage-${simTick}`}>
+          {simTick === 0 && (
+            <div className="alb-scene alb-scene-config">
+              <div className="alb-scene-row">
+                <div className="alb-mini-tile">
+                  <span>Configured Fee</span>
+                  <strong>{cfg.rate}</strong>
+                </div>
+                <div className="alb-mini-tile">
+                  <span>Active Tenure</span>
+                  <strong>{cfg.tenure}</strong>
+                </div>
+                <div className="alb-mini-tile accent">
+                  <span>Status</span>
+                  <strong>Active ✓</strong>
+                </div>
+              </div>
+              <div className="alb-rule-bar">
+                <span>Calendar &amp; Penalty Grace Rules Synced to 12 Branches</span>
+                <span className="alb-tag-ok">APPLIED</span>
+              </div>
+            </div>
+          )}
+
+          {simTick === 1 && (
+            <div className="alb-scene alb-scene-route">
+              <div className="alb-body">
+                <div className="alb-stat-col">
+                  <span className="alb-stat-lbl">LIVE COLLECTION VOLUME</span>
+                  <strong className="alb-stat-val">{cfg.metric}</strong>
+                  <span className="alb-stat-delta">{cfg.delta}</span>
+                </div>
+                <svg className="alb-sparkline" viewBox="0 0 120 38" fill="none">
+                  <defs>
+                    <linearGradient id={`albGrad-${schemeType}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3 L118 37 L2 37 Z"
+                    fill={`url(#albGrad-${schemeType})`}
+                  />
+                  <path
+                    d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3"
+                    stroke="#34D399"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="118" cy="3" r="3" fill="#34D399" />
+                </svg>
+              </div>
+              <div className="alb-mini-ledger">
+                {cfg.rows.map((r) => (
+                  <div className="alb-ledger-row" key={r.shop}>
+                    <span>{r.shop} · {r.route}</span>
+                    <strong>{r.amt}</strong>
+                    <span className="alb-tag-ok">{r.badge}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {simTick === 2 && (
+            <div className="alb-scene alb-scene-receipt">
+              <div className="alb-receipt-card">
+                <div className="alb-receipt-head">
+                  <Receipt size={14} />
+                  <span>Digital Receipt #{cfg.receipt.id}</span>
+                  <span className="alb-tag-ok">{cfg.receipt.to}</span>
+                </div>
+                <div className="alb-receipt-meta">
+                  <div><span>Collected</span><strong>{cfg.receipt.amt}</strong></div>
+                  <div><span>Remaining</span><strong>{cfg.receipt.bal}</strong></div>
+                  <div><span>Print Mode</span><strong>58mm BT</strong></div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {simTick === 3 && (
+            <div className="alb-scene alb-scene-vault">
+              <div className="alb-vault-card">
+                <div className="alb-vault-top">
+                  <ShieldCheck size={16} className="alb-feed-ico" />
+                  <span>Central Branch Safe Reconciled</span>
+                  <span className="alb-tag-ok">{cfg.safe.status}</span>
+                </div>
+                <div className="alb-vault-bal">
+                  <span>Verified Liquid Treasury</span>
+                  <strong>{cfg.safe.total}</strong>
+                </div>
+                <div className="alb-vault-bar"><span /></div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -652,6 +753,17 @@ export const WelcomePage = () => {
               </div>
             </div>
           </div>
+
+          <div className="ap-left-cta">
+            <button
+              type="button"
+              className="btn-ap-save btn-blue"
+              onClick={() => triggerSchemeSave('REGULAR')}
+            >
+              <CheckCircle2 size={15} />
+              <span>{savedSchemeToast === 'REGULAR' ? '✓ Daily Advance Engine Active' : 'Enable Daily Advance Workflow'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
@@ -670,8 +782,8 @@ export const WelcomePage = () => {
                 <Smartphone size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Doorstep Cash Collection by Field Agents</h5>
-                <p className="wf-cap-desc">Field agents visit shops daily, record payments in the mobile app, and issue immediate Bluetooth thermal slips.</p>
+                <h5 className="wf-cap-title">Doorstep Cash Collection</h5>
+                <p className="wf-cap-desc">Field agents record payments daily and print 58mm thermal slips.</p>
               </div>
             </div>
 
@@ -680,8 +792,8 @@ export const WelcomePage = () => {
                 <MessageSquare size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Instant WhatsApp & SMS Confirmation</h5>
-                <p className="wf-cap-desc">The merchant immediately receives a digital receipt showing amount collected, remaining balance, and total days completed.</p>
+                <h5 className="wf-cap-title">Instant WhatsApp Receipt</h5>
+                <p className="wf-cap-desc">Borrowers receive digital receipts with live balance updates.</p>
               </div>
             </div>
 
@@ -690,8 +802,8 @@ export const WelcomePage = () => {
                 <CalendarCheck size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Holiday & Emergency Pause Protection</h5>
-                <p className="wf-cap-desc">Sundays and festive holidays are automatically skipped without generating overdue flags or unexpected penalty fees.</p>
+                <h5 className="wf-cap-title">Holiday Pause Protection</h5>
+                <p className="wf-cap-desc">Sundays and holidays skip automatically with zero penalty flags.</p>
               </div>
             </div>
 
@@ -700,21 +812,10 @@ export const WelcomePage = () => {
                 <CheckCircle2 size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Evening Cash Drawer & Vault Handover</h5>
-                <p className="wf-cap-desc">When agents return at end-of-day, total route cash is matched with the central safe before shifts can be closed.</p>
+                <h5 className="wf-cap-title">Evening Vault Handover</h5>
+                <p className="wf-cap-desc">Route cash is matched to the central safe before shift close.</p>
               </div>
             </div>
-          </div>
-
-          <div className="wf-footer-action">
-            <button
-              type="button"
-              className="btn-ap-save btn-blue"
-              onClick={() => triggerSchemeSave('REGULAR')}
-            >
-              <CheckCircle2 size={15} />
-              <span>{savedSchemeToast === 'REGULAR' ? '✓ Daily Advance Engine Active & Verified' : 'Enable Daily Advance Workflow'}</span>
-            </button>
           </div>
         </div>
       </div>
@@ -778,6 +879,17 @@ export const WelcomePage = () => {
               </div>
             </div>
           </div>
+
+          <div className="ap-left-cta">
+            <button
+              type="button"
+              className="btn-ap-save btn-green"
+              onClick={() => triggerSchemeSave('WEEKLY')}
+            >
+              <CheckCircle2 size={15} />
+              <span>{savedSchemeToast === 'WEEKLY' ? '✓ Weekly Syndicate Engine Active' : 'Enable Weekly Chit Workflow'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
@@ -796,8 +908,8 @@ export const WelcomePage = () => {
                 <Users size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Group Subscriber Capital Pooling</h5>
-                <p className="wf-cap-desc">Verified merchant members contribute their fixed weekly share into the syndicate escrow account on the scheduled cycle day.</p>
+                <h5 className="wf-cap-title">Group Capital Pooling</h5>
+                <p className="wf-cap-desc">Verified merchants pool fixed weekly shares into the syndicate escrow.</p>
               </div>
             </div>
 
@@ -806,8 +918,8 @@ export const WelcomePage = () => {
                 <TrendingUp size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Transparent Reverse Auction Bidding</h5>
-                <p className="wf-cap-desc">Members bid for the pool lump sum. The winning bid discount is automatically redistributed as dividends to all other members.</p>
+                <h5 className="wf-cap-title">Reverse Auction Bidding</h5>
+                <p className="wf-cap-desc">Winning bid discounts split automatically as member dividends.</p>
               </div>
             </div>
 
@@ -816,8 +928,8 @@ export const WelcomePage = () => {
                 <ShieldCheck size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Guaranteed Escrow Payout Protection</h5>
-                <p className="wf-cap-desc">Payouts require dual authorization by the Org Admin and Branch Officer before funds are transferred to the bid winner.</p>
+                <h5 className="wf-cap-title">Escrow Payout Protection</h5>
+                <p className="wf-cap-desc">Dual authorization required from Org Admin and Branch Officer.</p>
               </div>
             </div>
 
@@ -826,21 +938,10 @@ export const WelcomePage = () => {
                 <FileText size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Automated Digital Chit Passbook</h5>
-                <p className="wf-cap-desc">Each member's digital passbook updates in real time with dividend credits, net payout history, and future cycle schedules.</p>
+                <h5 className="wf-cap-title">Digital Chit Passbook</h5>
+                <p className="wf-cap-desc">Live member credits, payout history, and upcoming cycle dates.</p>
               </div>
             </div>
-          </div>
-
-          <div className="wf-footer-action">
-            <button
-              type="button"
-              className="btn-ap-save btn-green"
-              onClick={() => triggerSchemeSave('WEEKLY')}
-            >
-              <CheckCircle2 size={15} />
-              <span>{savedSchemeToast === 'WEEKLY' ? '✓ Weekly Syndicate Engine Active & Verified' : 'Enable Weekly Chit Workflow'}</span>
-            </button>
           </div>
         </div>
       </div>
@@ -905,6 +1006,17 @@ export const WelcomePage = () => {
               </div>
             </div>
           </div>
+
+          <div className="ap-left-cta">
+            <button
+              type="button"
+              className="btn-ap-save btn-cyan"
+              onClick={() => triggerSchemeSave('MONTHLY')}
+            >
+              <CheckCircle2 size={15} />
+              <span>{savedSchemeToast === 'MONTHLY' ? '✓ Monthly SME Facility Active' : 'Enable Monthly SME Workflow'}</span>
+            </button>
+          </div>
         </div>
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
@@ -923,8 +1035,8 @@ export const WelcomePage = () => {
                 <CreditCard size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Direct Bank NACH / e-Mandate Auto-Debit</h5>
-                <p className="wf-cap-desc">Monthly installments are automatically debited from the borrower's bank account on the chosen cycle date with zero manual follow-up.</p>
+                <h5 className="wf-cap-title">NACH / e-Mandate Auto-Debit</h5>
+                <p className="wf-cap-desc">Scheduled bank debits settle EMIs with zero manual follow-up.</p>
               </div>
             </div>
 
@@ -933,8 +1045,8 @@ export const WelcomePage = () => {
                 <FileCheck size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Digital KYC & Collateral Document Vault</h5>
-                <p className="wf-cap-desc">Aadhaar, PAN, GST returns, property deeds, and security checks are securely encrypted with bank-grade storage.</p>
+                <h5 className="wf-cap-title">Digital KYC Document Vault</h5>
+                <p className="wf-cap-desc">Encrypted storage for GST returns, deeds, and security records.</p>
               </div>
             </div>
 
@@ -943,8 +1055,8 @@ export const WelcomePage = () => {
                 <RefreshCw size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Prepayment & Foreclosure Recalculation</h5>
-                <p className="wf-cap-desc">Borrowers can make part-prepayments anytime to reduce their tenure or interest, followed by instant digital NOC generation.</p>
+                <h5 className="wf-cap-title">Foreclosure &amp; NOC Engine</h5>
+                <p className="wf-cap-desc">Instant part-prepayment recalculation and zero-dues NOC.</p>
               </div>
             </div>
 
@@ -953,21 +1065,10 @@ export const WelcomePage = () => {
                 <PieChart size={16} />
               </div>
               <div className="wf-content">
-                <h5 className="wf-cap-title">Multi-Branch Portfolio Risk & Aging Radar</h5>
-                <p className="wf-cap-desc">Central management tracks portfolio health, non-performing assets (NPAs), and monthly repayment yield across all branch locations.</p>
+                <h5 className="wf-cap-title">Portfolio Risk &amp; Aging Radar</h5>
+                <p className="wf-cap-desc">Track NPA health and monthly yields across all branches.</p>
               </div>
             </div>
-          </div>
-
-          <div className="wf-footer-action">
-            <button
-              type="button"
-              className="btn-ap-save btn-cyan"
-              onClick={() => triggerSchemeSave('MONTHLY')}
-            >
-              <CheckCircle2 size={15} />
-              <span>{savedSchemeToast === 'MONTHLY' ? '✓ Monthly SME Facility Active & Verified' : 'Enable Monthly SME Workflow'}</span>
-            </button>
           </div>
         </div>
       </div>
