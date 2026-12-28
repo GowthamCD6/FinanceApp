@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import logoImg from '../../../assets/logo-tight.png';
 import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
 import { HeroCardStack } from './components/HeroCardStack';
+import { AdminPromoVideo } from './components/AdminPromoVideo';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
 import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
@@ -279,204 +280,6 @@ export const WelcomePage = () => {
 
   const [savedSchemeToast, setSavedSchemeToast] = useState(null);
   const [adminTouchStartX, setAdminTouchStartX] = useState(null);
-  const [simTick, setSimTick] = useState(0);
-
-  // Continuous video-like live portal simulation ticker
-  useEffect(() => {
-    if (isAdminSlidePaused) return;
-    const t = setInterval(() => {
-      setSimTick((prev) => (prev + 1) % 4);
-    }, 2200);
-    return () => clearInterval(t);
-  }, [isAdminSlidePaused]);
-
-  const renderLivePortalSim = (schemeType) => {
-    const configs = {
-      DAILY: {
-        url: 'portal.financeapp.io/admin/daily-100',
-        metric: '₹3,84,250',
-        delta: '+18.4% Today',
-        rate: '10.0%',
-        tenure: '100 Days',
-        rows: [
-          { shop: 'Merchant #M-8821', route: 'Sector 04', amt: '₹125.00', badge: 'Thermal ✓' },
-          { shop: 'Merchant #M-4412', route: 'Sector 12', amt: '₹250.00', badge: 'Cleared ✓' },
-        ],
-        receipt: { id: 'TX-9042', amt: '₹125.00', bal: '₹8,750', to: 'WhatsApp Sent ✓' },
-        safe: { total: '₹12,45,000', status: '0.00 Discrepancy' },
-      },
-      WEEKLY: {
-        url: 'portal.financeapp.io/admin/weekly-chit',
-        metric: '₹10,00,000',
-        delta: 'Batch #W-20 Live',
-        rate: '12.0%',
-        tenure: '10 Weeks',
-        rows: [
-          { shop: 'Chit Group #G-104', route: 'Batch A', amt: '₹2,500.00', badge: 'Escrow ✓' },
-          { shop: 'Chit Group #G-208', route: 'Batch B', amt: '₹5,000.00', badge: 'Dividend ✓' },
-        ],
-        receipt: { id: 'CH-4410', amt: '₹2,500.00', bal: 'Cycle 04/10', to: 'Passbook Synced ✓' },
-        safe: { total: '₹38,50,000', status: 'Dual-Custody Locked' },
-      },
-      MONTHLY: {
-        url: 'portal.financeapp.io/admin/monthly-sme',
-        metric: '₹4,82,50,000',
-        delta: '99.1% On-Time',
-        rate: '18.0%',
-        tenure: '12 Months',
-        rows: [
-          { shop: 'SME Facility #F-904', route: 'NACH Auto', amt: '₹14,200', badge: 'Cleared ✓' },
-          { shop: 'Wholesale #W-212', route: 'UPI Debit', amt: '₹22,500', badge: 'Settled ✓' },
-        ],
-        receipt: { id: 'SM-7721', amt: '₹14,200', bal: '08/12 EMIs', to: 'NOC Ledger Updated ✓' },
-        safe: { total: '₹84,20,500', status: 'RBI Audit Ready' },
-      },
-    };
-    const cfg = configs[schemeType] || configs.DAILY;
-    const steps = [
-      { id: 0, label: '01 Rate Rule' },
-      { id: 1, label: '02 Route Sync' },
-      { id: 2, label: '03 Receipt' },
-      { id: 3, label: '04 Safe Lock' },
-    ];
-
-    return (
-      <div className="admin-live-browser" aria-hidden="true">
-        <div className="alb-chrome">
-          <div className="alb-dots">
-            <span /><span /><span />
-          </div>
-          <div className="alb-url">{cfg.url}</div>
-          <div className="alb-live-pill">
-            <span className="alb-live-dot" />
-            <span>INSIDE PORTAL</span>
-          </div>
-        </div>
-
-        {/* Video Progress Track */}
-        <div className="alb-video-progress">
-          <div
-            className="alb-video-progress-fill"
-            style={{ width: `${((simTick + 1) / 4) * 100}%` }}
-          />
-        </div>
-
-        {/* Step Navigation Bar inside Simulated Portal */}
-        <div className="alb-step-bar">
-          {steps.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`alb-step-chip ${simTick === s.id ? 'active' : ''}`}
-              onClick={() => setSimTick(s.id)}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Animated Inside-Screen Viewport */}
-        <div className="alb-screen-stage" key={`${schemeType}-stage-${simTick}`}>
-          {simTick === 0 && (
-            <div className="alb-scene alb-scene-config">
-              <div className="alb-scene-row">
-                <div className="alb-mini-tile">
-                  <span>Configured Fee</span>
-                  <strong>{cfg.rate}</strong>
-                </div>
-                <div className="alb-mini-tile">
-                  <span>Active Tenure</span>
-                  <strong>{cfg.tenure}</strong>
-                </div>
-                <div className="alb-mini-tile accent">
-                  <span>Status</span>
-                  <strong>Active ✓</strong>
-                </div>
-              </div>
-              <div className="alb-rule-bar">
-                <span>Calendar &amp; Penalty Grace Rules Synced to 12 Branches</span>
-                <span className="alb-tag-ok">APPLIED</span>
-              </div>
-            </div>
-          )}
-
-          {simTick === 1 && (
-            <div className="alb-scene alb-scene-route">
-              <div className="alb-body">
-                <div className="alb-stat-col">
-                  <span className="alb-stat-lbl">LIVE COLLECTION VOLUME</span>
-                  <strong className="alb-stat-val">{cfg.metric}</strong>
-                  <span className="alb-stat-delta">{cfg.delta}</span>
-                </div>
-                <svg className="alb-sparkline" viewBox="0 0 120 38" fill="none">
-                  <defs>
-                    <linearGradient id={`albGrad-${schemeType}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3 L118 37 L2 37 Z"
-                    fill={`url(#albGrad-${schemeType})`}
-                  />
-                  <path
-                    d="M2 32 C18 28, 28 18, 44 21 C60 24, 72 10, 88 12 C100 13, 110 5, 118 3"
-                    stroke="#34D399"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="118" cy="3" r="3" fill="#34D399" />
-                </svg>
-              </div>
-              <div className="alb-mini-ledger">
-                {cfg.rows.map((r) => (
-                  <div className="alb-ledger-row" key={r.shop}>
-                    <span>{r.shop} · {r.route}</span>
-                    <strong>{r.amt}</strong>
-                    <span className="alb-tag-ok">{r.badge}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {simTick === 2 && (
-            <div className="alb-scene alb-scene-receipt">
-              <div className="alb-receipt-card">
-                <div className="alb-receipt-head">
-                  <Receipt size={14} />
-                  <span>Digital Receipt #{cfg.receipt.id}</span>
-                  <span className="alb-tag-ok">{cfg.receipt.to}</span>
-                </div>
-                <div className="alb-receipt-meta">
-                  <div><span>Collected</span><strong>{cfg.receipt.amt}</strong></div>
-                  <div><span>Remaining</span><strong>{cfg.receipt.bal}</strong></div>
-                  <div><span>Print Mode</span><strong>58mm BT</strong></div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {simTick === 3 && (
-            <div className="alb-scene alb-scene-vault">
-              <div className="alb-vault-card">
-                <div className="alb-vault-top">
-                  <ShieldCheck size={16} className="alb-feed-ico" />
-                  <span>Central Branch Safe Reconciled</span>
-                  <span className="alb-tag-ok">{cfg.safe.status}</span>
-                </div>
-                <div className="alb-vault-bal">
-                  <span>Verified Liquid Treasury</span>
-                  <strong>{cfg.safe.total}</strong>
-                </div>
-                <div className="alb-vault-bar"><span /></div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
 
   // Auto-slide every 3.5 seconds forward when not paused
   useEffect(() => {
@@ -768,7 +571,7 @@ export const WelcomePage = () => {
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
-          {renderLivePortalSim('DAILY')}
+          <AdminPromoVideo scheme="DAILY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 0} />
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill blue">OPERATIONAL CAPABILITIES</span>
@@ -894,7 +697,7 @@ export const WelcomePage = () => {
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
-          {renderLivePortalSim('WEEKLY')}
+          <AdminPromoVideo scheme="WEEKLY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 1} />
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill green">OPERATIONAL CAPABILITIES</span>
@@ -1021,7 +824,7 @@ export const WelcomePage = () => {
 
         {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
         <div className="sc-card-right">
-          {renderLivePortalSim('MONTHLY')}
+          <AdminPromoVideo scheme="MONTHLY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 2} />
           <div className="wf-rules-header">
             <div className="wf-title-group">
               <span className="wf-badge-pill cyan">OPERATIONAL CAPABILITIES</span>
