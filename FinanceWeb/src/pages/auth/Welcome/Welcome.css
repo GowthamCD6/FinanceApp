@@ -573,7 +573,6 @@
   transform: scale(1.08);
 }
 
-/* Interactive Top Navigation Menu Dropdown */
 .et-menu-overlay {
   position: fixed;
   inset: 0;
@@ -6325,41 +6324,16 @@ html {
 }
 
 /* ==========================================================================
-   7. SCROLL-REACTIVE DUAL-TRACK CAPABILITIES MARQUEE
+   7. CLEAN ARCHITECTURAL CAPABILITIES MARQUEE
    ========================================================================== */
 .scroll-marquee-band {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 26px 0 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: linear-gradient(135deg, #0F172A 0%, #111E36 50%, #0F172A 100%);
-  border-top: 1px solid rgba(52, 211, 153, 0.22);
-  border-bottom: 1px solid rgba(52, 211, 153, 0.22);
-  box-shadow: inset 0 1px 24px rgba(5, 150, 105, 0.12);
-}
-
-.marquee-eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #94A3B8;
-  text-transform: uppercase;
-  margin-bottom: 2px;
-}
-
-.marquee-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
-  background: #34D399;
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+  padding: 18px 0;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
 }
 
 @keyframes marqueeScrollLeft {
@@ -6384,8 +6358,8 @@ html {
   display: flex;
   width: max-content;
   will-change: transform;
-  mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
 }
 
 .track-forward {
@@ -6393,7 +6367,7 @@ html {
 }
 
 .track-reverse {
-  animation: marqueeScrollRight 44s linear infinite;
+  animation: marqueeScrollRight 42s linear infinite;
 }
 
 .scroll-marquee-band:hover .marquee-track {
@@ -6403,56 +6377,33 @@ html {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding-right: 14px;
+  gap: 24px;
+  padding-right: 24px;
 }
 
-.marquee-chip {
+.marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px 8px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-  color: #F8FAFC;
-  font-size: 0.82rem;
+  gap: 9px;
+  color: #0F172A;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.86rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.marquee-chip-ico {
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
-  background: rgba(5, 150, 105, 0.22);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #34D399;
+.marquee-ico {
+  color: #059669;
   flex-shrink: 0;
 }
 
-.marquee-chip-tag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(52, 211, 153, 0.14);
-  color: #6EE7B7;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-.marquee-chip:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(52, 211, 153, 0.5);
-  box-shadow: 0 8px 22px rgba(5, 150, 105, 0.22);
+.marquee-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #CBD5E1;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -6547,7 +6498,7 @@ html {
 
 /* Marquee Band Override */
 .scroll-marquee-band {
-  background: linear-gradient(135deg, #0F172A 0%, #111E36 50%, #0F172A 100%);
+  background: #FFFFFF;
 }
 
 /* Hero Section Typography & CTAs (#0F172A Brand + #059669 Primary CTA) */
@@ -7167,92 +7118,102 @@ html {
 }
 
 .sc-card-left {
-  background: linear-gradient(155deg, #0F172A 0%, #132238 65%, #0D262B 100%) !important;
-  padding: 1.65rem 1.85rem !important;
-  color: #F8FAFC !important;
+  background: #FFFFFF !important;
+  padding: 1.85rem 2rem !important;
+  color: #0F172A !important;
+  border-right: 1px solid #E2E8F0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.85rem !important;
+  gap: 0.9rem !important;
   height: 100%;
   position: relative;
 }
 
 .sc-card-left .sc-title {
-  color: #FFFFFF !important;
-  font-size: 1.38rem !important;
+  color: #0F172A !important;
+  font-size: 1.42rem !important;
   font-weight: 800 !important;
-  letter-spacing: -0.02em !important;
-  margin-top: 0.5rem !important;
+  letter-spacing: -0.025em !important;
+  margin-top: 0.35rem !important;
 }
 
 .sc-card-left .sc-desc {
-  color: #CBD5E1 !important;
-  font-size: 0.86rem !important;
-  line-height: 1.55 !important;
-  margin-bottom: 0.25rem !important;
+  color: #475569 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 0.2rem !important;
 }
 
 .sc-card-left .sc-badge {
-  background: rgba(5, 150, 105, 0.2) !important;
-  border: 1px solid rgba(52, 211, 153, 0.4) !important;
-  color: #6EE7B7 !important;
+  background: #F1F5F9 !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
 }
 
 .sc-card-left .sc-tag-status {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: #E2E8F0 !important;
+  background: transparent !important;
+  border: none !important;
+  color: #059669 !important;
+  padding: 0 !important;
 }
 
 .sc-card-left .sc-pulse-micro {
-  background: #34D399 !important;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85) !important;
+  background: #059669 !important;
+  box-shadow: none !important;
 }
 
 .sc-card-left .ap-lbl {
-  color: #94A3B8 !important;
+  color: #64748B !important;
   font-size: 0.78rem !important;
   font-weight: 600 !important;
 }
 
 .sc-card-left .ap-input-row {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 12px !important;
-  padding: 0.65rem 0.85rem !important;
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 10px !important;
+  padding: 0.65rem 0.9rem !important;
+  box-shadow: none !important;
 }
 
 .sc-card-left .ap-badge-tenure {
-  background: rgba(5, 150, 105, 0.18) !important;
-  border: 1px solid rgba(52, 211, 153, 0.35) !important;
-  color: #6EE7B7 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
 }
 
 .sc-card-left .day-chip {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: #CBD5E1 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 8px !important;
+  color: #64748B !important;
 }
 
 .sc-card-left .day-chip.active {
-  background: #059669 !important;
-  border-color: #10B981 !important;
+  background: #0F172A !important;
+  border-color: #0F172A !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.4) !important;
+  box-shadow: none !important;
 }
 
 .sc-card-left .chip-indicator {
-  background: #A7F3D0 !important;
+  display: none !important;
+}
+
+.ap-left-cta .btn-ap-save {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25) !important;
 }
 
 .sc-card-right {
-  background: #FFFFFF !important;
-  padding: 1.55rem 1.8rem !important;
+  background: #F8FAFC !important;
+  padding: 1.5rem 1.65rem !important;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.85rem !important;
+  justify-content: center;
 }
 
 .ap-left-cta {
@@ -7742,6 +7703,339 @@ html {
     border-bottom: none;
     padding-bottom: 0;
   }
+}
+
+/* ==========================================================================
+   12. HERO-PALETTE COLORFUL UPGRADE FOR #multi-tenancy
+   ========================================================================== */
+.architecture-section {
+  background: #FFFFFF !important;
+}
+
+.arch-live-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.arch-live-card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 1.4rem 1.45rem;
+  color: #0F172A;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.arch-live-card:nth-child(1) {
+  background: linear-gradient(160deg, #F0F9FF 0%, #E0F2FE 100%);
+  border-color: #BAE6FD;
+}
+
+.arch-live-card:nth-child(2) {
+  background: linear-gradient(160deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-color: #A7F3D0;
+}
+
+.arch-live-card:nth-child(3) {
+  background: linear-gradient(160deg, #F0FDFA 0%, #CCFBF1 100%);
+  border-color: #99F6E4;
+}
+
+.arch-live-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.12);
+}
+
+.alc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.alc-index {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #059669;
+}
+
+.arch-live-card:nth-child(1) .alc-index {
+  color: #0284C7;
+}
+
+.arch-live-card:nth-child(3) .alc-index {
+  color: #0D9488;
+}
+
+.alc-meta-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #0F172A;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.alc-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0F172A;
+}
+
+.alc-desc {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.alc-table {
+  margin-top: auto;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.alc-tr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.76rem;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.alc-tr:last-child {
+  border-bottom: none;
+}
+
+.alc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #0284C7;
+}
+
+.alc-label {
+  color: #475569;
+  flex: 1;
+}
+
+.alc-num {
+  color: #0F172A;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.alc-num-emerald {
+  color: #059669;
+}
+
+/* White-Background 4-Tier Cards with Colorful Content Accents */
+.architecture-grid {
+  align-items: stretch !important;
+}
+
+.architecture-grid .arch-card,
+.architecture-grid .arch-card.tier-1,
+.architecture-grid .arch-card.tier-2,
+.architecture-grid .arch-card.tier-3,
+.architecture-grid .arch-card.tier-4 {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 18px !important;
+  padding: 1.5rem 1.4rem !important;
+  box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.06) !important;
+}
+
+.architecture-grid .arch-card.tier-1 .arch-icon-orb {
+  background: rgba(2, 132, 199, 0.14) !important;
+  color: #0284C7 !important;
+  border-color: rgba(2, 132, 199, 0.28) !important;
+}
+
+.architecture-grid .arch-card.tier-2 .arch-icon-orb {
+  background: rgba(5, 150, 105, 0.14) !important;
+  color: #059669 !important;
+  border-color: rgba(5, 150, 105, 0.28) !important;
+}
+
+.architecture-grid .arch-card.tier-3 .arch-icon-orb {
+  background: rgba(13, 148, 136, 0.14) !important;
+  color: #0D9488 !important;
+  border-color: rgba(13, 148, 136, 0.28) !important;
+}
+
+.architecture-grid .arch-card.tier-4 .arch-icon-orb {
+  background: rgba(15, 23, 42, 0.1) !important;
+  color: #0F172A !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+
+.architecture-grid .arch-card.tier-1 .arch-metric-footer { color: #0284C7 !important; }
+.architecture-grid .arch-card.tier-2 .arch-metric-footer { color: #059669 !important; }
+.architecture-grid .arch-card.tier-3 .arch-metric-footer { color: #0D9488 !important; }
+.architecture-grid .arch-card.tier-4 .arch-metric-footer { color: #0F172A !important; }
+
+.architecture-grid .arch-card:hover {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+  box-shadow: 0 16px 32px -10px rgba(5, 150, 105, 0.14) !important;
+}
+
+.architecture-grid .arch-tier-pill {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+.architecture-grid .arch-icon-orb {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: #059669 !important;
+  border: 1px solid rgba(5, 150, 105, 0.22) !important;
+}
+
+.architecture-grid .arch-title {
+  color: #0F172A !important;
+}
+
+.architecture-grid .arch-desc {
+  color: #475569 !important;
+}
+
+.architecture-grid .arch-metric-footer {
+  margin-top: auto !important;
+  padding-top: 0.85rem !important;
+  border-top: 1px solid #F1F5F9 !important;
+  color: #059669 !important;
+  background: transparent !important;
+}
+
+@media (max-width: 960px) {
+  .arch-live-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   13. UNIFIED HERO-WAVE PALETTE ACROSS ALL LOWER SCREENS
+       Midnight Navy (#0F172A) + Ocean Blue (#0284C7) + Emerald (#059669)
+   ========================================================================== */
+/* Repayment Modes Section */
+.rm-toggle-btn.active {
+  background: linear-gradient(135deg, #0F172A 0%, #0369A1 55%, #059669 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.35) !important;
+}
+
+.rm-schedule-box.highlight {
+  border-color: rgba(5, 150, 105, 0.35) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+}
+
+.sched-tag.purple {
+  background: rgba(2, 132, 199, 0.12) !important;
+  color: #0284C7 !important;
+}
+
+/* Solutions Section */
+.tab-nav-btn.active {
+  background: linear-gradient(135deg, #0F172A 0%, #0369A1 55%, #059669 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 8px 22px -6px rgba(2, 132, 199, 0.32) !important;
+}
+
+.solution-content-card {
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 16px 40px -14px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Calculator Section */
+.summary-card {
+  background: linear-gradient(155deg, #0F172A 0%, #0B2235 60%, #064E3B 100%) !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+  box-shadow: 0 24px 54px -16px rgba(15, 23, 42, 0.35) !important;
+}
+
+.summary-card .stat-label,
+.summary-card .track-labels {
+  color: #94A3B8 !important;
+}
+
+.summary-card .stat-val {
+  color: #FFFFFF !important;
+}
+
+.summary-card .stat-val.highlight-blue {
+  color: #38BDF8 !important;
+}
+
+.summary-card .summary-badge {
+  background: rgba(5, 150, 105, 0.24) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+}
+
+.summary-card .rate-badge {
+  background: rgba(2, 132, 199, 0.22) !important;
+  color: #7DD3FC !important;
+}
+
+.summary-card .installment-box {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(52, 211, 153, 0.25) !important;
+}
+
+.summary-card .inst-sub,
+.summary-card .inst-note {
+  color: #CBD5E1 !important;
+}
+
+.summary-card .inst-amount {
+  color: #34D399 !important;
+}
+
+.fill-principal {
+  background: linear-gradient(90deg, #0284C7, #38BDF8) !important;
+}
+
+.fill-yield {
+  background: linear-gradient(90deg, #059669, #34D399) !important;
+}
+
+/* Metrics Banner matching Hero Wave Gradient */
+.metrics-banner-inner {
+  background: linear-gradient(135deg, #0F172A 0%, #0B2A3E 52%, #064E3B 100%) !important;
+  border: 1px solid rgba(52, 211, 153, 0.28) !important;
+}
+
+.metric-progress-bar span {
+  background: linear-gradient(90deg, #38BDF8 0%, #34D399 100%) !important;
+}
+
+/* FAQ Open State */
+.faq-row-item.open {
+  border-color: rgba(2, 132, 199, 0.45) !important;
+  box-shadow: 0 8px 22px -6px rgba(2, 132, 199, 0.14) !important;
+}
+
+.faq-row-item.open .faq-arrow-icon {
+  color: #0284C7 !important;
 }
 
 @keyframes vaultFill {

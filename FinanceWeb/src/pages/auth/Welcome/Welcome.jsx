@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import logoImg from '../../../assets/logo-tight.png';
-import { LiquidHeroArtwork } from './components/LiquidHeroArtwork';
-import { HeroCardStack } from './components/HeroCardStack';
-import { AdminPromoVideo } from './components/AdminPromoVideo';
-import { ThreeVaultEnclave } from './components/ThreeVaultEnclave';
-import { ThreeCollectionDemo } from './components/ThreeCollectionDemo';
+import { LiquidHeroArtwork } from './components/LiquidHeroArtwork/LiquidHeroArtwork';
+import { HeroCardStack } from './components/HeroCardStack/HeroCardStack';
+import { AdminPromoVideo } from './components/AdminPromoVideo/AdminPromoVideo';
+import { ThreeVaultEnclave } from './components/ThreeVaultEnclave/ThreeVaultEnclave';
+import { ThreeCollectionDemo } from './components/ThreeCollectionDemo/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import sphere1Img from '../../../assets/sphere-1.png';
 import sphere4Img from '../../../assets/sphere-4.png';
@@ -260,9 +260,6 @@ export const WelcomePage = () => {
   }, [isAdminTransitioning]);
 
   const jumpToSlide = (idx) => {
-    if (isSlidingRef.current) return;
-    isSlidingRef.current = true;
-    setIsAdminTransitioning(true);
     setAdminTrackIndex(idx + 1);
   };
 
@@ -279,16 +276,6 @@ export const WelcomePage = () => {
   const [adminMonthlySchedule, setAdminMonthlySchedule] = useState('1ST_OF_MONTH');
 
   const [savedSchemeToast, setSavedSchemeToast] = useState(null);
-  const [adminTouchStartX, setAdminTouchStartX] = useState(null);
-
-  // Auto-slide every 3.5 seconds forward when not paused
-  useEffect(() => {
-    if (isAdminSlidePaused) return;
-    const interval = setInterval(() => {
-      nextAdminSlide();
-    }, 3500);
-    return () => clearInterval(interval);
-  }, [isAdminSlidePaused, adminTrackIndex]);
 
   const triggerSchemeSave = (schemeName) => {
     setSavedSchemeToast(schemeName);
@@ -569,57 +556,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
+        {/* Right Column: Full-Height Interactive Promo Video */}
         <div className="sc-card-right">
-          <AdminPromoVideo scheme="DAILY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 0} />
-          <div className="wf-rules-header">
-            <div className="wf-title-group">
-              <span className="wf-badge-pill blue">OPERATIONAL CAPABILITIES</span>
-              <h4 className="wf-heading">How Daily Advances Work in Real Life</h4>
-            </div>
-          </div>
-
-          <div className="wf-capabilities-grid">
-            <div className="wf-capability-item">
-              <div className="wf-icon-box blue">
-                <Smartphone size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Doorstep Cash Collection</h5>
-                <p className="wf-cap-desc">Field agents record payments daily and print 58mm thermal slips.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box blue">
-                <MessageSquare size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Instant WhatsApp Receipt</h5>
-                <p className="wf-cap-desc">Borrowers receive digital receipts with live balance updates.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box blue">
-                <CalendarCheck size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Holiday Pause Protection</h5>
-                <p className="wf-cap-desc">Sundays and holidays skip automatically with zero penalty flags.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box blue">
-                <CheckCircle2 size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Evening Vault Handover</h5>
-                <p className="wf-cap-desc">Route cash is matched to the central safe before shift close.</p>
-              </div>
-            </div>
-          </div>
+          <AdminPromoVideo scheme="DAILY" />
         </div>
       </div>
     </div>
@@ -695,57 +634,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
+        {/* Right Column: Full-Height Interactive Promo Video */}
         <div className="sc-card-right">
-          <AdminPromoVideo scheme="WEEKLY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 1} />
-          <div className="wf-rules-header">
-            <div className="wf-title-group">
-              <span className="wf-badge-pill green">OPERATIONAL CAPABILITIES</span>
-              <h4 className="wf-heading">How Weekly Chit Funds Work in Real Life</h4>
-            </div>
-          </div>
-
-          <div className="wf-capabilities-grid">
-            <div className="wf-capability-item">
-              <div className="wf-icon-box green">
-                <Users size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Group Capital Pooling</h5>
-                <p className="wf-cap-desc">Verified merchants pool fixed weekly shares into the syndicate escrow.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box green">
-                <TrendingUp size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Reverse Auction Bidding</h5>
-                <p className="wf-cap-desc">Winning bid discounts split automatically as member dividends.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box green">
-                <ShieldCheck size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Escrow Payout Protection</h5>
-                <p className="wf-cap-desc">Dual authorization required from Org Admin and Branch Officer.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box green">
-                <FileText size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Digital Chit Passbook</h5>
-                <p className="wf-cap-desc">Live member credits, payout history, and upcoming cycle dates.</p>
-              </div>
-            </div>
-          </div>
+          <AdminPromoVideo scheme="WEEKLY" />
         </div>
       </div>
     </div>
@@ -822,57 +713,9 @@ export const WelcomePage = () => {
           </div>
         </div>
 
-        {/* Right Column: Live Video-Like Portal Simulation & Capabilities */}
+        {/* Right Column: Full-Height Interactive Promo Video */}
         <div className="sc-card-right">
-          <AdminPromoVideo scheme="MONTHLY" externalPaused={isAdminSlidePaused || activeAdminSlide !== 2} />
-          <div className="wf-rules-header">
-            <div className="wf-title-group">
-              <span className="wf-badge-pill cyan">OPERATIONAL CAPABILITIES</span>
-              <h4 className="wf-heading">How Monthly SME Term Loans Work in Real Life</h4>
-            </div>
-          </div>
-
-          <div className="wf-capabilities-grid">
-            <div className="wf-capability-item">
-              <div className="wf-icon-box cyan">
-                <CreditCard size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">NACH / e-Mandate Auto-Debit</h5>
-                <p className="wf-cap-desc">Scheduled bank debits settle EMIs with zero manual follow-up.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box cyan">
-                <FileCheck size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Digital KYC Document Vault</h5>
-                <p className="wf-cap-desc">Encrypted storage for GST returns, deeds, and security records.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box cyan">
-                <RefreshCw size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Foreclosure &amp; NOC Engine</h5>
-                <p className="wf-cap-desc">Instant part-prepayment recalculation and zero-dues NOC.</p>
-              </div>
-            </div>
-
-            <div className="wf-capability-item">
-              <div className="wf-icon-box cyan">
-                <PieChart size={16} />
-              </div>
-              <div className="wf-content">
-                <h5 className="wf-cap-title">Portfolio Risk &amp; Aging Radar</h5>
-                <p className="wf-cap-desc">Track NPA health and monthly yields across all branches.</p>
-              </div>
-            </div>
-          </div>
+          <AdminPromoVideo scheme="MONTHLY" />
         </div>
       </div>
     </div>
@@ -1214,36 +1057,36 @@ export const WelcomePage = () => {
         <div className="marquee-track track-reverse">
           {[0, 1].map((dup) => (
             <div className="marquee-group" key={`top-marq-${dup}`}>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><MessageSquare size={14} /></span>
+              <span className="marquee-item">
+                <MessageSquare size={15} className="marquee-ico" />
                 <span>Automated WhatsApp Receipts</span>
-                <span className="marquee-chip-tag">INSTANT</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Lock size={14} /></span>
-                <span>Zero Credential Leakage</span>
-                <span className="marquee-chip-tag">AES-256</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Lock size={15} className="marquee-ico" />
+                <span>AES-256 Tenant Isolation</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><CheckCircle2 size={14} /></span>
-                <span>1-Click Last-Date Maturity Settle</span>
-                <span className="marquee-chip-tag">BULLET</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <CheckCircle2 size={15} className="marquee-ico" />
+                <span>Last-Date Maturity Settlement</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Building2 size={14} /></span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Building2 size={15} className="marquee-ico" />
                 <span>Multi-Branch Safe Reconciliation</span>
-                <span className="marquee-chip-tag">ZERO GAP</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><TrendingUp size={14} /></span>
-                <span>Real-Time Portfolio Yield Analytics</span>
-                <span className="marquee-chip-tag">LIVE</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <TrendingUp size={15} className="marquee-ico" />
+                <span>Real-Time Portfolio Analytics</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Server size={14} /></span>
-                <span>60-Second Tenant Provisioning</span>
-                <span className="marquee-chip-tag">CLOUD</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Server size={15} className="marquee-ico" />
+                <span>60-Second Org Provisioning</span>
               </span>
+              <span className="marquee-sep" />
             </div>
           ))}
         </div>
@@ -1255,34 +1098,79 @@ export const WelcomePage = () => {
       <section className="architecture-section" id="multi-tenancy">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">ENTERPRISE SAAS INFRASTRUCTURE</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Enterprise SaaS Infrastructure</span>
+            </div>
             <h2 className="section-title">Engineered from the ground up for multi-tenancy</h2>
             <p className="section-subtitle">
               Scale from a single finance organization to hundreds of autonomous tenant companies with institutional-grade separation.
             </p>
           </div>
 
-          {/* Real-World Operations Visual Gallery */}
-          <div className="arch-photo-gallery" data-reveal="fade-up" data-stagger="1">
-            <div className="arch-photo-tile">
-              <img src={financeDailyMerchantImg} alt="Bazaar Daily Merchant Collection" />
-              <div className="arch-photo-meta">
-                <span className="arch-photo-tag">FIELD OPERATIONS</span>
-                <strong>Doorstep Merchant POS & Thermal Receipts</strong>
+          {/* Real-Time Operations Product Showcase */}
+          <div className="arch-live-gallery" data-reveal="fade-up" data-stagger="1">
+            {/* 1. Field Operations Live POS */}
+            <div className="arch-live-card">
+              <div className="alc-top">
+                <span className="alc-index">01 · Field Operations</span>
+                <span className="alc-meta-tag">48 Agents</span>
+              </div>
+              <h4 className="alc-title">Doorstep POS &amp; Thermal Receipts</h4>
+              <p className="alc-desc">Offline-ready route collection with instant 58mm Bluetooth receipt printing.</p>
+              <div className="alc-table">
+                <div className="alc-tr">
+                  <span className="alc-mono">TX-9042</span>
+                  <span className="alc-label">Merchant #M-8821</span>
+                  <strong className="alc-num">₹125.00</strong>
+                </div>
+                <div className="alc-tr">
+                  <span className="alc-mono">TX-9043</span>
+                  <span className="alc-label">Merchant #M-4412</span>
+                  <strong className="alc-num">₹250.00</strong>
+                </div>
               </div>
             </div>
-            <div className="arch-photo-tile">
-              <img src={financeWeeklyChitImg} alt="Syndicate & Tenant Executive Review" />
-              <div className="arch-photo-meta">
-                <span className="arch-photo-tag">TENANT GOVERNANCE</span>
-                <strong>Multi-Branch Audit & Syndicate Ledgers</strong>
+
+            {/* 2. Tenant Governance Live Audit */}
+            <div className="arch-live-card">
+              <div className="alc-top">
+                <span className="alc-index">02 · Tenant Governance</span>
+                <span className="alc-meta-tag">12 Branches</span>
+              </div>
+              <h4 className="alc-title">Multi-Branch Audit &amp; Syndicate Ledgers</h4>
+              <p className="alc-desc">Cryptographically isolated organization workspaces with real-time SLA tracking.</p>
+              <div className="alc-table">
+                <div className="alc-tr">
+                  <span className="alc-mono">ORG-8041</span>
+                  <span className="alc-label">Central Hub</span>
+                  <strong className="alc-num alc-num-emerald">99.4% SLA</strong>
+                </div>
+                <div className="alc-tr">
+                  <span className="alc-mono">ORG-9214</span>
+                  <span className="alc-label">Chit Batch #W-20</span>
+                  <strong className="alc-num">Reconciled</strong>
+                </div>
               </div>
             </div>
-            <div className="arch-photo-tile">
-              <img src={financeMonthlyVaultImg} alt="Enterprise Treasury & Branch Vault" />
-              <div className="arch-photo-meta">
-                <span className="arch-photo-tag">TREASURY VAULT</span>
-                <strong>Centralized Double-Entry Branch Safes</strong>
+
+            {/* 3. Treasury Vault Live Safe */}
+            <div className="arch-live-card">
+              <div className="alc-top">
+                <span className="alc-index">03 · Treasury Vault</span>
+                <span className="alc-meta-tag">Zero Gap</span>
+              </div>
+              <h4 className="alc-title">Centralized Double-Entry Branch Safes</h4>
+              <p className="alc-desc">Dual-custody branch safe reconciliation with zero cash discrepancy.</p>
+              <div className="alc-table">
+                <div className="alc-tr">
+                  <span className="alc-label">Liquid Safe Balance</span>
+                  <strong className="alc-num alc-num-emerald">₹84,20,500</strong>
+                </div>
+                <div className="alc-tr">
+                  <span className="alc-label">Dual-Custody Signoff</span>
+                  <strong className="alc-num">Balanced</strong>
+                </div>
               </div>
             </div>
           </div>
@@ -1430,36 +1318,36 @@ export const WelcomePage = () => {
         <div className="marquee-track track-forward">
           {[0, 1].map((dup) => (
             <div className="marquee-group" key={`fwd-${dup}`}>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><ShieldCheck size={14} /></span>
-                <span>Cryptographic Tenant Isolation</span>
-                <span className="marquee-chip-tag">RLS</span>
+              <span className="marquee-item">
+                <ShieldCheck size={15} className="marquee-ico" />
+                <span>Row-Level Cryptographic Isolation</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Activity size={14} /></span>
-                <span>100-Day Daily Bazaar Advances</span>
-                <span className="marquee-chip-tag">99.4%</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Activity size={15} className="marquee-ico" />
+                <span>100-Day Daily Merchant Advances</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Calendar size={14} /></span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Calendar size={15} className="marquee-ico" />
                 <span>Weekly Chit Syndicate Engine</span>
-                <span className="marquee-chip-tag">AUTO</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Wallet size={14} /></span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Wallet size={15} className="marquee-ico" />
                 <span>Double-Entry Branch Vaults</span>
-                <span className="marquee-chip-tag">24/7</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Smartphone size={14} /></span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Smartphone size={15} className="marquee-ico" />
                 <span>Offline SQLite Field Fleet</span>
-                <span className="marquee-chip-tag">SYNC</span>
               </span>
-              <span className="marquee-chip">
-                <span className="marquee-chip-ico"><Receipt size={14} /></span>
-                <span>58mm Bluetooth Thermal Print</span>
-                <span className="marquee-chip-tag">POS</span>
+              <span className="marquee-sep" />
+              <span className="marquee-item">
+                <Receipt size={15} className="marquee-ico" />
+                <span>58mm Bluetooth Thermal Receipts</span>
               </span>
+              <span className="marquee-sep" />
             </div>
           ))}
         </div>
@@ -1471,20 +1359,18 @@ export const WelcomePage = () => {
       <section className="admin-powers-section" id="admin-powers">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">TENANT AUTONOMY & CONTROL</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Tenant Autonomy &amp; Control</span>
+            </div>
             <h2 className="section-title">Complete power in the hands of the Org Admin</h2>
             <p className="section-subtitle">
               Configure custom interest percentage rates per scheme, manage lending operating calendars, and delegate branch administrators with explicit permission tiers.
             </p>
           </div>
 
-          <div
-            className="admin-continuous-showcase"
-            data-reveal="scale-in"
-            onMouseEnter={() => setIsAdminSlidePaused(true)}
-            onMouseLeave={() => setIsAdminSlidePaused(false)}
-          >
-            {/* Top Segmented Scheme Switcher */}
+          <div className="admin-continuous-showcase" data-reveal="scale-in">
+            {/* Top Segmented Scheme Switcher (No horizontal auto-scroll) */}
             <div className="admin-scheme-tabs" role="tablist" aria-label="Lending scheme controls">
               {[
                 { idx: 0, num: '01', label: 'Daily Advance' },
@@ -1505,78 +1391,12 @@ export const WelcomePage = () => {
               ))}
             </div>
 
-            {/* Carousel Stage with Floating Side Navigation Arrows */}
-            <div className="admin-slider-stage">
-              <button
-                type="button"
-                className="carousel-side-arrow arrow-prev"
-                onClick={prevAdminSlide}
-                title="Previous Scheme"
-                aria-label="Previous Scheme"
-              >
-                <ChevronLeft size={22} />
-              </button>
-
-              {/* Sliding Viewport & Continuous Track */}
-              <div
-                className="admin-slider-viewport"
-              onTouchStart={(e) => setAdminTouchStartX(e.touches[0].clientX)}
-              onTouchEnd={(e) => {
-                if (adminTouchStartX === null) return;
-                const diff = adminTouchStartX - e.changedTouches[0].clientX;
-                if (diff > 40) nextAdminSlide();
-                else if (diff < -40) prevAdminSlide();
-                setAdminTouchStartX(null);
-              }}
-            >
-              <div
-                className="admin-slider-track"
-                onTransitionEnd={handleAdminTransitionEnd}
-                style={{
-                  transform: `translateX(-${adminTrackIndex * 100}%)`,
-                  transition: isAdminTransitioning ? 'transform 0.42s ease-in-out' : 'none',
-                }}
-              >
-                {/* 0: Clone of Monthly Scheme (enables seamless backward wrap) */}
-                {renderMonthlyCard('pos-0-monthly-clone')}
-
-                {/* 1: Regular Daily Advance */}
-                {renderDailyCard('pos-1-daily-real')}
-
-                {/* 2: Weekly Chit Syndicate */}
-                {renderWeeklyCard('pos-2-weekly-real')}
-
-                {/* 3: Monthly SME Term Loan */}
-                {renderMonthlyCard('pos-3-monthly-real')}
-
-                {/* 4: Clone of Daily Scheme (enables seamless forward wrap in the SAME direction) */}
-                {renderDailyCard('pos-4-daily-clone')}
-              </div>
+            {/* Static Active Scheme Card */}
+            <div className="admin-static-stage" key={`scheme-${activeAdminSlide}`}>
+              {activeAdminSlide === 0 && renderDailyCard('static-daily')}
+              {activeAdminSlide === 1 && renderWeeklyCard('static-weekly')}
+              {activeAdminSlide === 2 && renderMonthlyCard('static-monthly')}
             </div>
-
-            <button
-              type="button"
-              className="carousel-side-arrow arrow-next"
-              onClick={nextAdminSlide}
-              title="Next Scheme"
-              aria-label="Next Scheme"
-            >
-              <ChevronRight size={22} />
-            </button>
-          </div>
-
-          {/* Bottom Morphing Indicator Dots */}
-          <div className="admin-slider-dots" data-active={activeAdminSlide}>
-            {[0, 1, 2].map((idx) => (
-              <button
-                key={idx}
-                type="button"
-                className={`admin-slider-dot ${activeAdminSlide === idx ? 'active' : ''}`}
-                onClick={() => jumpToSlide(idx)}
-                aria-label={`Jump to Card ${idx + 1}`}
-              />
-            ))}
-          </div>
           </div>
         </div>
       </section>
@@ -1587,7 +1407,10 @@ export const WelcomePage = () => {
       <section className="repayment-modes-section" id="repayment-modes">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">SPECIALIZED FINTECH WORKFLOW</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Specialized Fintech Workflow</span>
+            </div>
             <h2 className="section-title">Cycle installments or collect full amount at the last date</h2>
             <p className="section-subtitle">
               Support diverse merchant cashflows: standard daily installments or bullet repayment at tenure maturity with early settlement waivers.
@@ -1719,7 +1542,10 @@ export const WelcomePage = () => {
       <section className="solutions-section" id="solutions">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">FLEXIBLE TENANT SCHEMES</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Flexible Tenant Schemes</span>
+            </div>
             <h2 className="section-title">Support every financial model on your tenant workspace</h2>
             <p className="section-subtitle">
               Configure daily 100-day bazaar advances, weekly chit group auctions, or monthly SME term loans.
@@ -1993,7 +1819,10 @@ export const WelcomePage = () => {
       <section className="calculator-section" id="calculator">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">INTERACTIVE AMORTIZATION ENGINE</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Interactive Amortization Engine</span>
+            </div>
             <h2 className="section-title">Simulate any lending scheme in real time</h2>
             <p className="section-subtitle">
               Adjust principal disbursal amount, collection frequency, and tenure to see exact installment amounts and total yields.
@@ -2233,7 +2062,10 @@ export const WelcomePage = () => {
       <section className="faq-section" id="faq">
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
-            <div className="section-pill">FREQUENTLY ASKED QUESTIONS</div>
+            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
+              <span className="stage-eyebrow-rule" />
+              <span>Frequently Asked Questions</span>
+            </div>
             <h2 className="section-title">Everything you need to know about the SaaS platform</h2>
             <p className="section-subtitle">
               Clear answers on tenant isolation, data confidentiality, and multi-branch onboarding.

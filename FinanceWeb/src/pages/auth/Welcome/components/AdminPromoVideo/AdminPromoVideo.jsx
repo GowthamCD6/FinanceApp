@@ -10,51 +10,75 @@ import {
   ShieldCheck,
   Activity,
   Send,
+  LayoutDashboard,
+  Wallet,
+  Users,
 } from 'lucide-react';
 import './AdminPromoVideo.css';
 
 const SCHEME_SCRIPTS = {
   DAILY: {
     url: 'portal.financeapp.io/admin/daily-100',
-    actor: 'Org Admin',
+    actor: 'Admin',
+    pageTitle: 'Daily 100-Day Route Ledger',
     actionBtn: '+ New Advance',
     typingText: 'Merchant #M-8821 · ₹125',
     submitBtn: 'Dispatch',
     baseVolume: '₹3,84,125',
     updatedVolume: '₹3,84,250',
-    initialRow: { title: 'Merchant #M-4412 · Sector 12', amt: '₹250.00', status: 'Cleared' },
+    activeRoutes: '42 / 42',
+    recoverySla: '99.4%',
+    rows: [
+      { id: 'TX-9041', title: 'Merchant #M-4412 · Sector 12', amt: '₹250.00', status: 'Completed' },
+      { id: 'TX-9040', title: 'Merchant #M-7709 · Sector 02', amt: '₹500.00', status: 'Completed' },
+    ],
+    newRowId: 'TX-9042',
     newRowTitle: 'Merchant #M-8821 · Sector 04',
     newRowAmt: '₹125.00',
   },
   WEEKLY: {
     url: 'portal.financeapp.io/admin/weekly-chit',
-    actor: 'Org Admin',
+    actor: 'Admin',
+    pageTitle: 'Weekly Chit Syndicate Pool',
     actionBtn: '+ Record Chit',
     typingText: 'Chit #G-104 · ₹2,500',
     submitBtn: 'Verify',
     baseVolume: '₹9,97,500',
     updatedVolume: '₹10,00,000',
-    initialRow: { title: 'Chit Group #G-208 · Batch B', amt: '₹5,000', status: 'Cleared' },
+    activeRoutes: '18 / 18',
+    recoverySla: '99.8%',
+    rows: [
+      { id: 'CH-4409', title: 'Chit Group #G-208 · Batch B', amt: '₹5,000', status: 'Completed' },
+      { id: 'CH-4408', title: 'Chit Group #G-112 · Batch A', amt: '₹2,500', status: 'Completed' },
+    ],
+    newRowId: 'CH-4410',
     newRowTitle: 'Chit Group #G-104 · Batch A',
     newRowAmt: '₹2,500',
   },
   MONTHLY: {
     url: 'portal.financeapp.io/admin/monthly-sme',
-    actor: 'Org Admin',
+    actor: 'Admin',
+    pageTitle: 'Monthly SME Term Facilities',
     actionBtn: '+ Post EMI',
     typingText: 'SME #F-904 · ₹14,200',
     submitBtn: 'Settle',
     baseVolume: '₹4,82,35,800',
     updatedVolume: '₹4,82,50,000',
-    initialRow: { title: 'Wholesale #W-212 · UPI', amt: '₹22,500', status: 'Cleared' },
+    activeRoutes: '12 Branches',
+    recoverySla: '99.1%',
+    rows: [
+      { id: 'SM-7720', title: 'Wholesale #W-212 · UPI', amt: '₹22,500', status: 'Completed' },
+      { id: 'SM-7719', title: 'Retail Hub #R-108 · NACH', amt: '₹18,000', status: 'Completed' },
+    ],
+    newRowId: 'SM-7721',
     newRowTitle: 'SME Facility #F-904 · NACH',
     newRowAmt: '₹14,200',
   },
 };
 
-const LOOP_DURATION_MS = 8600;
+const LOOP_DURATION_MS = 8400;
 
-export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) => {
+export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
   const cfg = SCHEME_SCRIPTS[scheme] || SCHEME_SCRIPTS.DAILY;
 
   const layerRef = useRef(null);
@@ -66,23 +90,22 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsedMs, setElapsedMs] = useState(0);
 
-  // Choreographed mini-UI states
   const [composerOpen, setComposerOpen] = useState(false);
   const [typedText, setTypedText] = useState('');
   const [newRowVisible, setNewRowVisible] = useState(false);
   const [newRowCleared, setNewRowCleared] = useState(false);
   const [zoomState, setZoomState] = useState({ scale: 1, x: 0, y: 0 });
-  const [cursorPos, setCursorPos] = useState({ x: 240, y: 130 });
+  const [cursorPos, setCursorPos] = useState({ x: 300, y: 90 });
   const [isClicking, setIsClicking] = useState(false);
   const [ripples, setRipples] = useState([]);
-  const [stepLabel, setStepLabel] = useState('Opening quick entry');
+  const [stepLabel, setStepLabel] = useState('1/4 · Opening entry');
 
   const phaseFiredRef = useRef({ s1: false, s2: false, s3: false, s4: false });
   const prevCycleRef = useRef(0);
 
   const getCenterInLayer = useCallback((el) => {
     const layer = layerRef.current;
-    if (!el || !layer) return { x: 200, y: 100 };
+    if (!el || !layer) return { x: 240, y: 120 };
     const elRect = el.getBoundingClientRect();
     const layerRect = layer.getBoundingClientRect();
     const scaleX = layer.offsetWidth ? layerRect.width / layer.offsetWidth : 1;
@@ -107,21 +130,21 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
     setNewRowVisible(false);
     setNewRowCleared(false);
     setZoomState({ scale: 1, x: 0, y: 0 });
-    setStepLabel('Opening quick entry');
+    setStepLabel('1/4 · Opening entry');
     phaseFiredRef.current = { s1: false, s2: false, s3: false, s4: false };
-    if (newBtnRef.current) {
-      setCursorPos(getCenterInLayer(newBtnRef.current));
-    }
+    requestAnimationFrame(() => {
+      if (newBtnRef.current) {
+        setCursorPos(getCenterInLayer(newBtnRef.current));
+      }
+    });
   }, [getCenterInLayer]);
 
-  // Reset cleanly when scheme changes
   useEffect(() => {
     resetSequence();
   }, [scheme, resetSequence]);
 
-  // Main timeline rAF ticker
   useEffect(() => {
-    if (!isPlaying || externalPaused) return;
+    if (!isPlaying) return;
 
     let rafId = null;
     let last = performance.now();
@@ -129,13 +152,7 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
     const tick = (now) => {
       const dt = Math.min(60, now - last);
       last = now;
-      setElapsedMs((prev) => {
-        const next = prev + dt;
-        if (next >= LOOP_DURATION_MS) {
-          return next % LOOP_DURATION_MS;
-        }
-        return next;
-      });
+      setElapsedMs((prev) => (prev + dt) % LOOP_DURATION_MS);
       rafId = requestAnimationFrame(tick);
     };
 
@@ -143,12 +160,10 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, [isPlaying, externalPaused]);
+  }, [isPlaying]);
 
-  // Drive choreographed actor & UI reactions from elapsedMs
   useEffect(() => {
     if (elapsedMs < prevCycleRef.current) {
-      // Wrapped around loop: reset sequence
       setComposerOpen(false);
       setTypedText('');
       setNewRowVisible(false);
@@ -158,7 +173,6 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
     }
     prevCycleRef.current = elapsedMs;
 
-    // Step 1 (400ms): Move to + New button & click
     if (elapsedMs >= 350 && !phaseFiredRef.current.s1) {
       phaseFiredRef.current.s1 = true;
       setStepLabel(`1/4 · Click ${cfg.actionBtn}`);
@@ -167,14 +181,13 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
       setTimeout(() => {
         triggerClickAt(pt);
         setComposerOpen(true);
-        setZoomState({ scale: 1.04, x: 0, y: 4 });
+        setZoomState({ scale: 1.035, x: 0, y: 6 });
       }, 420);
     }
 
-    // Step 2 (1500ms): Move to input, click, and start typing
-    if (elapsedMs >= 1500 && !phaseFiredRef.current.s2) {
+    if (elapsedMs >= 1450 && !phaseFiredRef.current.s2) {
       phaseFiredRef.current.s2 = true;
-      setStepLabel('2/4 · Enter collection entry');
+      setStepLabel('2/4 · Enter collection details');
       requestAnimationFrame(() => {
         const pt = getCenterInLayer(inputRef.current);
         setCursorPos(pt);
@@ -182,31 +195,28 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
       });
     }
 
-    // Human-like character-by-character typing between 1950ms and 3950ms
-    if (elapsedMs >= 1950 && elapsedMs < 4100 && composerOpen) {
-      const progress = Math.min(1, (elapsedMs - 1950) / 1850);
+    if (elapsedMs >= 1900 && elapsedMs < 4050 && composerOpen) {
+      const progress = Math.min(1, (elapsedMs - 1900) / 1850);
       const count = Math.floor(progress * cfg.typingText.length);
       const slice = cfg.typingText.slice(0, count);
       if (slice !== typedText) setTypedText(slice);
     }
 
-    // Step 3 (4200ms): Move to Submit button, click, insert Pending row
-    if (elapsedMs >= 4200 && !phaseFiredRef.current.s3) {
+    if (elapsedMs >= 4150 && !phaseFiredRef.current.s3) {
       phaseFiredRef.current.s3 = true;
       setTypedText(cfg.typingText);
-      setStepLabel(`3/4 · Click ${cfg.submitBtn}`);
+      setStepLabel(`3/4 · Submit (${cfg.submitBtn})`);
       const pt = getCenterInLayer(submitBtnRef.current);
       setCursorPos(pt);
       setTimeout(() => {
         triggerClickAt(pt);
         setNewRowVisible(true);
         setComposerOpen(false);
-        setZoomState({ scale: 1.04, x: 0, y: -12 });
+        setZoomState({ scale: 1.035, x: 0, y: -10 });
       }, 380);
     }
 
-    // Step 4 (5600ms): Move to Pending status badge, click -> Cleared ✓, zoom back out
-    if (elapsedMs >= 5600 && !phaseFiredRef.current.s4) {
+    if (elapsedMs >= 5500 && !phaseFiredRef.current.s4) {
       phaseFiredRef.current.s4 = true;
       setStepLabel('4/4 · Verify & reconcile ledger');
       requestAnimationFrame(() => {
@@ -232,8 +242,8 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
         </div>
         <div className="apv-url">{cfg.url}</div>
         <div className="apv-live-badge">
-          <span className={`apv-live-dot ${!isPlaying || externalPaused ? 'paused' : ''}`} />
-          <span>{isPlaying && !externalPaused ? 'DEMO LIVE' : 'PAUSED'}</span>
+          <span className={`apv-live-dot ${!isPlaying ? 'paused' : ''}`} />
+          <span>{isPlaying ? 'AUTO DEMO' : 'PAUSED'}</span>
         </div>
       </div>
 
@@ -249,18 +259,21 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
           }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* Mini App Workspace */}
           <div className="apv-app-shell">
+            {/* Mini App Sidebar */}
             <div className="apv-app-sidebar">
-              <div className="apv-side-ico active"><Activity size={12} /></div>
-              <div className="apv-side-ico"><ShieldCheck size={12} /></div>
-              <div className="apv-side-ico"><Clock size={12} /></div>
+              <div className="apv-side-ico active"><LayoutDashboard size={13} /></div>
+              <div className="apv-side-ico"><Activity size={13} /></div>
+              <div className="apv-side-ico"><Users size={13} /></div>
+              <div className="apv-side-ico"><Wallet size={13} /></div>
+              <div className="apv-side-ico"><ShieldCheck size={13} /></div>
             </div>
 
+            {/* Mini App Main Content */}
             <div className="apv-app-main">
               <div className="apv-app-topbar">
                 <div>
-                  <span className="apv-app-kicker">LIVE PORTAL LEDGER</span>
+                  <span className="apv-app-kicker">{cfg.pageTitle}</span>
                   <strong className="apv-app-vol">
                     {newRowCleared ? cfg.updatedVolume : cfg.baseVolume}
                   </strong>
@@ -271,9 +284,25 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
                   tabIndex={-1}
                   className={`apv-btn-new ${composerOpen ? 'active' : ''}`}
                 >
-                  <Plus size={11} />
+                  <Plus size={12} />
                   <span>{cfg.actionBtn.replace('+ ', '')}</span>
                 </button>
+              </div>
+
+              {/* KPI Strip inside Mini Web App */}
+              <div className="apv-kpi-strip">
+                <div className="apv-kpi-box">
+                  <span>Active Routes</span>
+                  <strong>{cfg.activeRoutes}</strong>
+                </div>
+                <div className="apv-kpi-box">
+                  <span>Recovery SLA</span>
+                  <strong className="is-green">{cfg.recoverySla}</strong>
+                </div>
+                <div className="apv-kpi-box">
+                  <span>Vault Status</span>
+                  <strong className="is-green">{newRowCleared ? 'Synced' : 'Live'}</strong>
+                </div>
               </div>
 
               {/* Animated Quick-Entry Input Drawer */}
@@ -293,7 +322,7 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
                       <span className="apv-caret" />
                     </div>
                     <button ref={submitBtnRef} type="button" tabIndex={-1} className="apv-btn-submit">
-                      <Send size={10} />
+                      <Send size={11} />
                       <span>{cfg.submitBtn}</span>
                     </button>
                   </motion.div>
@@ -312,6 +341,7 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     >
+                      <span className="apv-row-id">{cfg.newRowId}</span>
                       <span className="apv-row-title">{cfg.newRowTitle}</span>
                       <strong className="apv-row-amt">{cfg.newRowAmt}</strong>
                       <span
@@ -334,14 +364,17 @@ export const AdminPromoVideo = ({ scheme = 'DAILY', externalPaused = false }) =>
                   )}
                 </AnimatePresence>
 
-                <div className="apv-ledger-row cleared">
-                  <span className="apv-row-title">{cfg.initialRow.title}</span>
-                  <strong className="apv-row-amt">{cfg.initialRow.amt}</strong>
-                  <span className="apv-status-pill is-cleared">
-                    <CheckCircle2 size={10} />
-                    <span>Completed</span>
-                  </span>
-                </div>
+                {cfg.rows.map((r) => (
+                  <div className="apv-ledger-row cleared" key={r.id}>
+                    <span className="apv-row-id">{r.id}</span>
+                    <span className="apv-row-title">{r.title}</span>
+                    <strong className="apv-row-amt">{r.amt}</strong>
+                    <span className="apv-status-pill is-cleared">
+                      <CheckCircle2 size={10} />
+                      <span>{r.status}</span>
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -1,12 +1,13 @@
 .apv-frame {
   position: relative;
-  border-radius: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
   overflow: hidden;
-  background: linear-gradient(155deg, #0F172A 0%, #152238 100%);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  box-shadow:
-    0 18px 38px -12px rgba(15, 23, 42, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: #0F172A;
+  border: 1px solid #1E293B;
+  box-shadow: 0 18px 38px -14px rgba(15, 23, 42, 0.28);
   user-select: none;
 }
 
@@ -16,7 +17,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 9px 14px;
   background: rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -27,8 +28,8 @@
 }
 
 .apv-dots span {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 9999px;
 }
 
@@ -37,7 +38,7 @@
 .apv-dots span:nth-child(3) { background: #10B981; }
 
 .apv-url {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #94A3B8;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -50,12 +51,12 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
+  padding: 2px 9px;
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.22);
   border: 1px solid rgba(52, 211, 153, 0.38);
   color: #6EE7B7;
-  font-size: 0.58rem;
+  font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
@@ -76,9 +77,13 @@
 /* 2. Viewport & Zoom Layer */
 .apv-viewport {
   position: relative;
+  flex: 1;
   overflow: hidden;
-  padding: 10px 12px;
-  min-height: 158px;
+  padding: 16px 18px;
+  min-height: 295px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .apv-zoom-layer {
@@ -88,24 +93,24 @@
 
 .apv-app-shell {
   display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 10px;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
 }
 
 .apv-app-sidebar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 8px 0;
-  border-radius: 10px;
+  gap: 8px;
+  padding: 10px 0;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .apv-side-ico {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 7px;
   display: grid;
   place-items: center;
@@ -120,27 +125,30 @@
 .apv-app-main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .apv-app-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .apv-app-kicker {
   display: block;
-  font-size: 0.56rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: #94A3B8;
+  margin-bottom: 2px;
 }
 
 .apv-app-vol {
-  font-size: 1.08rem;
+  font-size: 1.35rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: #FFFFFF;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
@@ -148,27 +156,61 @@
 .apv-btn-new {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
+  gap: 5px;
+  padding: 6px 12px;
   border-radius: 9999px;
   border: 1px solid rgba(52, 211, 153, 0.45);
   background: #059669;
   color: #FFFFFF;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: default;
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
 }
 
 .apv-btn-new.active {
   background: #047857;
 }
 
+/* KPI Strip */
+.apv-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.apv-kpi-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.apv-kpi-box span {
+  font-size: 0.6rem;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
+.apv-kpi-box strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  font-variant-numeric: tabular-nums;
+}
+
+.apv-kpi-box strong.is-green {
+  color: #34D399;
+}
+
 /* Composer */
 .apv-composer {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   overflow: hidden;
 }
 
@@ -176,12 +218,12 @@
   flex: 1;
   display: flex;
   align-items: center;
-  padding: 5px 9px;
-  border-radius: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(52, 211, 153, 0.45);
-  font-size: 0.68rem;
-  min-height: 26px;
+  font-size: 0.74rem;
+  min-height: 30px;
 }
 
 .apv-fake-input .has-text {
@@ -196,7 +238,7 @@
 .apv-caret {
   display: inline-block;
   width: 1.5px;
-  height: 11px;
+  height: 13px;
   margin-left: 2px;
   background: #34D399;
   animation: apvBlink 0.9s step-end infinite;
@@ -210,13 +252,13 @@
 .apv-btn-submit {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 9px;
-  border-radius: 8px;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 9px;
   border: none;
   background: #10B981;
   color: #0F172A;
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   font-weight: 800;
   cursor: default;
 }
@@ -225,7 +267,7 @@
 .apv-ledger-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
 }
 
 .apv-ledger-row {
@@ -233,19 +275,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 9px;
-  border-radius: 9px;
+  padding: 8px 11px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.68rem;
+  font-size: 0.73rem;
 }
 
 .apv-ledger-row.pending {
-  border-color: rgba(251, 191, 36, 0.35);
+  border-color: rgba(251, 191, 36, 0.38);
 }
 
 .apv-ledger-row.cleared {
-  border-color: rgba(52, 211, 153, 0.25);
+  border-color: rgba(52, 211, 153, 0.24);
+}
+
+.apv-row-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #38BDF8;
 }
 
 .apv-row-title {
@@ -259,6 +308,7 @@
 .apv-row-amt {
   color: #FFFFFF;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin-left: auto;
 }
 
@@ -266,9 +316,9 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 7px;
+  padding: 3px 8px;
   border-radius: 9999px;
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 700;
   white-space: nowrap;
   transition: all 0.25s ease;
@@ -316,11 +366,11 @@
 
 .apv-actor-tag {
   margin-top: 14px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 9999px;
   background: #059669;
   color: #FFFFFF;
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   font-weight: 800;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -331,15 +381,15 @@
 .apv-player-bar {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 10px;
-  background: rgba(0, 0, 0, 0.28);
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.3);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .apv-ctrl-btn {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
@@ -370,7 +420,7 @@
 }
 
 .apv-step-caption {
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   font-weight: 600;
   color: #94A3B8;
   white-space: nowrap;
