@@ -7572,12 +7572,176 @@ html {
   overflow: hidden;
 }
 
-.alb-vault-bar span {
+.apv-vault-bar span {
   display: block;
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #059669, #34D399);
   animation: vaultFill 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================================================
+   11. SENIOR EDITORIAL REFACTOR FOR #workspace-preview LEFT COLUMN
+   ========================================================================== */
+.stage-editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #059669;
+  margin-bottom: 0.9rem;
+}
+
+.stage-eyebrow-rule {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #059669;
+}
+
+.plain-stage-copy .stage-headline {
+  font-size: clamp(1.95rem, 2.8vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  max-width: 540px;
+}
+
+.plain-stage-copy .stage-description {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #475569;
+  max-width: 500px;
+  margin: 0 0 1.75rem;
+}
+
+.stage-scheme-selector {
+  margin-bottom: 1.65rem;
+}
+
+.scheme-select-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748B;
+  margin-bottom: 0.55rem;
+}
+
+.scheme-segmented-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.scheme-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0.52rem 0.95rem;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.scheme-seg-btn:hover {
+  color: #0F172A;
+}
+
+.scheme-seg-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.scheme-seg-btn.active svg {
+  color: #059669;
+}
+
+.stage-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  padding: 1.25rem 0;
+  margin-bottom: 1.85rem;
+  border-top: 1px solid #E2E8F0;
+  border-bottom: 1px solid #E2E8F0;
+  animation: stageMetricsSwap 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding-right: 1rem;
+  border-right: 1px solid #E2E8F0;
+}
+
+.stage-stat-item:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.stage-stat-item .sm-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #64748B;
+}
+
+.stage-stat-item .sm-val {
+  font-size: 1.32rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.stage-stat-item .sm-val.highlight-green {
+  color: #059669;
+}
+
+.stage-stat-item .sm-sub {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #64748B;
+}
+
+@media (max-width: 640px) {
+  .stage-stat-strip {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stage-stat-item {
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+    padding-right: 0;
+    padding-bottom: 0.85rem;
+  }
+
+  .stage-stat-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
 }
 
 @keyframes vaultFill {

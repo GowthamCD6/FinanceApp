@@ -1115,11 +1115,11 @@ export const WelcomePage = () => {
         </div>
 
         <div className="plain-stage-container">
-          {/* Left Column: Arranged Text, Scheme Engine & Live Metrics */}
+          {/* Left Column: Clean Editorial Typography, Segmented Control & Stat Strip */}
           <div className="plain-stage-copy" data-reveal="fade-left">
-            <div className="stage-tag-pill">
-              <Sparkles size={14} className="tag-sparkle" />
-              <span>3D TREASURY & ROUTE MATRIX</span>
+            <div className="stage-editorial-eyebrow">
+              <span className="stage-eyebrow-rule" />
+              <span>Treasury &amp; Route Architecture</span>
             </div>
 
             <h2 className="stage-headline">
@@ -1128,44 +1128,50 @@ export const WelcomePage = () => {
             </h2>
 
             <p className="stage-description">
-              Enterprise-grade multi-tenant cloud infrastructure engineered for automated 100-day daily merchant advances, weekly chit syndicates, and real-time double-entry branch safe reconciliation.
+              Multi-tenant cloud infrastructure for automated daily merchant advances, weekly chit syndicates, and real-time double-entry branch safe reconciliation.
             </p>
 
-            {/* Clean Scheme Switcher */}
+            {/* Unified Segmented Scheme Switcher */}
             <div className="stage-scheme-selector">
-              <span className="scheme-select-label">SELECT LENDING ENGINE:</span>
-              <div className="scheme-pills-row">
+              <span className="scheme-select-label">Lending Engine</span>
+              <div className="scheme-segmented-bar" role="tablist" aria-label="Select lending engine">
                 <button
                   type="button"
-                  className={`stage-scheme-pill ${adminConfigScheme === 'DAILY' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={adminConfigScheme === 'DAILY'}
+                  className={`scheme-seg-btn ${adminConfigScheme === 'DAILY' ? 'active' : ''}`}
                   onClick={() => setAdminConfigScheme('DAILY')}
                 >
                   <Activity size={14} />
-                  <span>100-Day Daily Advance</span>
+                  <span>100-Day Daily</span>
                 </button>
                 <button
                   type="button"
-                  className={`stage-scheme-pill ${adminConfigScheme === 'WEEKLY' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={adminConfigScheme === 'WEEKLY'}
+                  className={`scheme-seg-btn ${adminConfigScheme === 'WEEKLY' ? 'active' : ''}`}
                   onClick={() => setAdminConfigScheme('WEEKLY')}
                 >
                   <Calendar size={14} />
-                  <span>Weekly Chit Syndicate</span>
+                  <span>Weekly Chit</span>
                 </button>
                 <button
                   type="button"
-                  className={`stage-scheme-pill ${adminConfigScheme === 'MONTHLY' ? 'active' : ''}`}
+                  role="tab"
+                  aria-selected={adminConfigScheme === 'MONTHLY'}
+                  className={`scheme-seg-btn ${adminConfigScheme === 'MONTHLY' ? 'active' : ''}`}
                   onClick={() => setAdminConfigScheme('MONTHLY')}
                 >
                   <Wallet size={14} />
-                  <span>Monthly SME Term Loan</span>
+                  <span>Monthly SME</span>
                 </button>
               </div>
             </div>
 
-            {/* Financial Capabilities Grid (Updates Dynamically per Lending Engine) */}
-            <div className="stage-metrics-grid" key={adminConfigScheme}>
+            {/* Clean Architectural Stat Strip */}
+            <div className="stage-stat-strip" key={adminConfigScheme}>
               {activeStageScheme.cards.map((item) => (
-                <div className="stage-metric-card" key={item.label}>
+                <div className="stage-stat-item" key={item.label}>
                   <span className="sm-label">{item.label}</span>
                   <div className={`sm-val ${item.green ? 'highlight-green' : ''}`}>{item.val}</div>
                   <span className="sm-sub">{item.sub}</span>
