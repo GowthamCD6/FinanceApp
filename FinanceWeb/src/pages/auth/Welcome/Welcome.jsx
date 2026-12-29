@@ -5,7 +5,6 @@ import { LiquidHeroArtwork } from './components/LiquidHeroArtwork/LiquidHeroArtw
 import { HeroCardStack } from './components/HeroCardStack/HeroCardStack';
 import { AdminPromoVideo } from './components/AdminPromoVideo/AdminPromoVideo';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave/ThreeVaultEnclave';
-import { ThreeCollectionDemo } from './components/ThreeCollectionDemo/ThreeCollectionDemo';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import sphere1Img from '../../../assets/sphere-1.png';
 import sphere4Img from '../../../assets/sphere-4.png';
@@ -282,9 +281,6 @@ export const WelcomePage = () => {
     setTimeout(() => setSavedSchemeToast(null), 3000);
   };
 
-  // Repayment Mode Demo State ('NORMAL' vs 'LUMP_SUM_END')
-  const [repaymentDemoMode, setRepaymentDemoMode] = useState('LUMP_SUM_END');
-
   // Interactive Loan Calculator State
   const [calcAmount, setCalcAmount] = useState(50000);
   const [calcScheme, setCalcScheme] = useState('DAILY');
@@ -304,7 +300,6 @@ export const WelcomePage = () => {
       'workspace-preview',
       'multi-tenancy',
       'admin-powers',
-      'repayment-modes',
       'solutions',
       'calculator',
       'metrics',
@@ -740,7 +735,7 @@ export const WelcomePage = () => {
           <nav className="exact-top-nav">
             <div className="et-links">
               <a href="#hero" onClick={(e) => scrollToSection(e, 'hero')} className={`et-link ${activeSection === 'hero' || activeSection === 'workspace-preview' ? 'active' : ''}`}>Home</a>
-              <a href="#multi-tenancy" onClick={(e) => scrollToSection(e, 'multi-tenancy')} className={`et-link ${activeSection === 'multi-tenancy' || activeSection === 'repayment-modes' ? 'active' : ''}`}>Service</a>
+              <a href="#multi-tenancy" onClick={(e) => scrollToSection(e, 'multi-tenancy')} className={`et-link ${activeSection === 'multi-tenancy' ? 'active' : ''}`}>Service</a>
               <a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')} className={`et-link ${activeSection === 'solutions' || activeSection === 'calculator' ? 'active' : ''}`}>Products</a>
               <a href="#admin-powers" onClick={(e) => scrollToSection(e, 'admin-powers')} className={`et-link ${activeSection === 'admin-powers' || activeSection === 'metrics' || activeSection === 'faq' ? 'active' : ''}`}>About Us</a>
               <a href="#footer" onClick={(e) => scrollToSection(e, 'footer')} className={`et-link ${activeSection === 'footer' ? 'active' : ''}`}>Contact</a>
@@ -1401,140 +1396,6 @@ export const WelcomePage = () => {
         </div>
       </section>
 
-      {/* ================================================================
-          3C. DUAL REPAYMENT ENGINE: NORMAL VS. LUMP_SUM_END (SETTLE AT LAST DATE)
-          ================================================================ */}
-      <section className="repayment-modes-section" id="repayment-modes">
-        <div className="standard-container">
-          <div className="section-header" data-reveal="fade-up">
-            <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
-              <span className="stage-eyebrow-rule" />
-              <span>Specialized Fintech Workflow</span>
-            </div>
-            <h2 className="section-title">Cycle installments or collect full amount at the last date</h2>
-            <p className="section-subtitle">
-              Support diverse merchant cashflows: standard daily installments or bullet repayment at tenure maturity with early settlement waivers.
-            </p>
-          </div>
-
-          {/* Repayment Modes Split Presentation: Independent 3D Visual & Right Content */}
-          <div className="rm-split-layout">
-            {/* Left Column: Realistic 3D Architectural Animation (Fixed & Clock Based) */}
-            <div className="rm-left-visual" data-reveal="fade-left">
-              <ThreeCollectionDemo mode={repaymentDemoMode} onModeChange={setRepaymentDemoMode} />
-            </div>
-
-            {/* Right Column: Mode Selector, Explanation & Live Schedule Preview */}
-            <div className="rm-right-content" data-reveal="fade-right">
-              <div className="rm-mode-selector">
-                <button
-                  type="button"
-                  className={`rm-toggle-btn ${repaymentDemoMode === 'NORMAL' ? 'active' : ''}`}
-                  onClick={() => setRepaymentDemoMode('NORMAL')}
-                >
-                  <Calendar size={18} />
-                  <div>
-                    <strong>NORMAL Collection Mode</strong>
-                    <span>Equal daily/weekly cycle installments</span>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  className={`rm-toggle-btn ${repaymentDemoMode === 'LUMP_SUM_END' ? 'active' : ''}`}
-                  onClick={() => setRepaymentDemoMode('LUMP_SUM_END')}
-                >
-                  <Wallet size={18} />
-                  <div>
-                    <strong>LUMP_SUM_END Mode (Get Amount at Last Date)</strong>
-                    <span>Zero daily dues during tenure · Settle full amount on last day</span>
-                  </div>
-                </button>
-              </div>
-
-              <div className="rm-mode-photo-strip" key={`rm-img-${repaymentDemoMode}`}>
-                <img
-                  src={repaymentDemoMode === 'NORMAL' ? financeDailyMerchantImg : financeMonthlyVaultImg}
-                  alt={repaymentDemoMode === 'NORMAL' ? 'Daily Merchant Collection' : 'Last-Date Maturity Settlement'}
-                />
-                <div className="rm-mode-photo-label">
-                  <span>
-                    {repaymentDemoMode === 'NORMAL'
-                      ? 'ACTIVE ROUTE · EQUAL DAILY INSTALLMENTS'
-                      : 'BULLET MATURITY · 1-CLICK LAST-DATE SETTLE'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="rm-demo-display">
-                {repaymentDemoMode === 'NORMAL' ? (
-                  <div className="rm-mode-details">
-                    <div className="rm-explanation">
-                      <h4>Standard Installment Recovery</h4>
-                      <p>
-                        Borrower receives principal (e.g. ₹10,000) and repays an exact equal installment (₹125.00) every single operating day for 100 days until ₹12,500 is recovered.
-                      </p>
-                      <ul className="rm-tags">
-                        <li><Check size={14} /> Fixed daily collections</li>
-                        <li><Check size={14} /> WhatsApp confirmation per installment</li>
-                        <li><Check size={14} /> Automated overdue flags if day is missed</li>
-                      </ul>
-                    </div>
-                    <div className="rm-schedule-box">
-                      <div className="rm-sched-header">
-                        <span>100-Day Schedule Preview (NORMAL)</span>
-                        <span className="sched-tag">Daily Dues</span>
-                      </div>
-                      <div className="sched-rows">
-                        <div className="s-row"><span className="s-day">Day 01</span><span className="s-amt">₹125.00</span><span className="status-tag green">Paid</span></div>
-                        <div className="s-row"><span className="s-day">Day 02</span><span className="s-amt">₹125.00</span><span className="status-tag green">Paid</span></div>
-                        <div className="s-row"><span className="s-day">Day ...</span><span className="s-amt">₹125.00 / day</span><span className="status-tag green">In Progress</span></div>
-                        <div className="s-row"><span className="s-day">Day 100</span><span className="s-amt">₹125.00</span><span className="status-tag green">Final Day Cleared</span></div>
-                      </div>
-                      <div className="sched-footer">Total Recovered: <strong>₹12,500.00</strong></div>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="rm-mode-details">
-                    <div className="rm-explanation">
-                      <h4>Settle Fixed Amount at Last Date (`LUMP_SUM_END`)</h4>
-                      <p>
-                        Specially designed for seasonal bazaar merchants, wholesale inventory purchases, and harvest traders. During days 1 to 99, daily dues are deferred (<code>DUE_AT_END</code>). On the final 100th date, the borrower repays the complete fixed amount (₹12,500.00).
-                      </p>
-                      <ul className="rm-tags">
-                        <li><Check size={14} /> Zero daily pressure during active sales cycle</li>
-                        <li><Check size={14} /> Settle full balance at last date with 1 click</li>
-                        <li><Check size={14} /> Early settlement interest waiver auto-calculated</li>
-                      </ul>
-                    </div>
-                    <div className="rm-schedule-box highlight">
-                      <div className="rm-sched-header">
-                        <span>100-Day Schedule Preview (LUMP_SUM_END)</span>
-                        <span className="sched-tag purple">Bullet Repayment</span>
-                      </div>
-                      <div className="sched-rows">
-                        <div className="s-row"><span className="s-day">Day 01 - 99</span><span className="s-amt">₹0.00 / day</span><span className="status-tag purple">DUE_AT_END</span></div>
-                        <div className="s-row highlight-final">
-                          <div>
-                            <span className="s-day">Day 100 (Final Maturity Date)</span>
-                            <div style={{ fontSize: '0.72rem', color: '#059669', fontWeight: 600 }}>Zero-Dues Certificate Issued Upon Settle</div>
-                          </div>
-                          <span className="s-amt highlight">₹12,500.00</span>
-                          <span className="status-tag green">Settle Full Balance</span>
-                        </div>
-                      </div>
-                      <div className="sched-footer">
-                        <span>Total Settle at Last Date: <strong style={{ color: '#4F46E5', fontSize: '1.05rem' }}>₹12,500.00</strong></span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
 
       {/* ================================================================
           5. SOLUTIONS: TAILORED FOR DAILY, WEEKLY & MONTHLY LENDING
@@ -2152,7 +2013,6 @@ export const WelcomePage = () => {
               <ul>
                 <li><a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')}>Daily Merchant 100-Day</a></li>
                 <li><a href="#solutions" onClick={(e) => scrollToSection(e, 'solutions')}>Weekly Chit Funds</a></li>
-                <li><a href="#repayment-modes" onClick={(e) => scrollToSection(e, 'repayment-modes')}>Repayment Cycles & Settlement</a></li>
                 <li><a href="#calculator" onClick={(e) => scrollToSection(e, 'calculator')}>Loan Engine Simulator</a></li>
               </ul>
             </div>

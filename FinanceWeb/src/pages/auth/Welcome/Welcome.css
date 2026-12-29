@@ -3483,7 +3483,7 @@
 }
 
 /* ==========================================================================
-   INDIVIDUAL CARD: TOP LINE REMOVED · AMBIENT MESH BACKDROP
+   INDIVIDUAL CARD: TOP LINE REMOVED Â· AMBIENT MESH BACKDROP
    ========================================================================== */
 
 .admin-slider-card {
@@ -5217,320 +5217,6 @@
 }
 
 /* ==========================================================================
-   REPAYMENT MODES SECTION
-   ========================================================================== */
-
-.repayment-modes-section {
-  padding: clamp(2.5rem, 3.5vw, 4rem) clamp(1.5rem, 5vw, 4.5rem);
-  background: #FFFFFF;
-  border-top: none;
-}
-
-.repayment-modes-section .standard-container {
-  max-width: 1340px;
-  margin: 0 auto;
-  padding: 0;
-  width: 100%;
-}
-
-.rm-split-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(1.75rem, 2.5vw, 2.75rem);
-  align-items: start;
-  margin-top: 2.25rem;
-}
-
-.rm-left-visual {
-  width: 100%;
-}
-
-.rm-right-content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-}
-
-.rm-mode-selector {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #F8FAFC;
-  padding: 0.45rem;
-  border-radius: 14px;
-  border: 1px solid #E2E8F0;
-  gap: 0.5rem;
-}
-
-.rm-toggle-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  background: transparent;
-  border: 1px solid transparent;
-  padding: 0.85rem 1.15rem;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  color: #64748B;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-.rm-toggle-btn strong {
-  display: block;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #0F172A;
-  margin-bottom: 0.2rem;
-  letter-spacing: -0.01em;
-}
-
-.rm-toggle-btn span {
-  display: block;
-  font-size: 0.74rem;
-  color: #64748B;
-  line-height: 1.35;
-  font-weight: 500;
-}
-
-.rm-toggle-btn:hover {
-  background: rgba(241, 245, 249, 0.7);
-  color: #0F172A;
-}
-
-.rm-toggle-btn.active {
-  background: #FFFFFF;
-  border-color: #E2E8F0;
-  box-shadow: 0 4px 14px -2px rgba(8, 13, 43, 0.07), 0 1px 3px rgba(0, 0, 0, 0.02);
-  color: var(--primary);
-}
-
-.rm-toggle-btn.active strong {
-  color: var(--primary);
-}
-
-.rm-demo-display {
-  animation: rmFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes rmFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.rm-mode-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1.65rem;
-}
-
-.rm-explanation h4 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(1.35rem, 2vw, 1.65rem);
-  font-weight: 800;
-  color: #080D2B;
-  margin: 0 0 0.75rem 0;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-.rm-explanation p {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(0.92rem, 1.1vw, 1rem);
-  color: #475569;
-  line-height: 1.65;
-  margin-bottom: 1.25rem;
-  font-weight: 450;
-}
-
-.rm-tags {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.rm-tags li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.86rem;
-  font-weight: 650;
-  color: #1E293B;
-  background: #FFFFFF;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
-  transition: all 0.2s ease;
-}
-
-.rm-tags li:hover {
-  transform: translateX(3px);
-  border-color: #CBD5E1;
-  background: #F8FAFC;
-}
-
-.rm-tags li svg {
-  color: #059669;
-  flex-shrink: 0;
-}
-
-.rm-schedule-box {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 20px -4px rgba(8, 13, 43, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s ease;
-}
-
-.rm-schedule-box:hover {
-  box-shadow: 0 10px 30px -6px rgba(8, 13, 43, 0.09);
-  border-color: #CBD5E1;
-}
-
-.rm-schedule-box.highlight {
-  border-color: #DDD6FE;
-  box-shadow: 0 8px 24px -4px rgba(124, 58, 237, 0.08);
-}
-
-.rm-sched-header {
-  background: #F8FAFC;
-  padding: 0.95rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #E2E8F0;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: #0F172A;
-  letter-spacing: -0.01em;
-}
-
-.sched-tag {
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
-  background: #EFF6FF;
-  color: #1D4ED8;
-  border: 1px solid #DBEAFE;
-}
-
-.sched-tag.purple {
-  background: #FAF5FF;
-  color: #7C3AED;
-  border-color: #EDE9FE;
-}
-
-.sched-rows {
-  display: flex;
-  flex-direction: column;
-}
-
-.s-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid #F1F5F9;
-  background: #FFFFFF;
-  font-size: 0.88rem;
-  transition: all 0.18s ease;
-}
-
-.s-row:hover {
-  background: #F8FAFC;
-}
-
-.s-row:last-child {
-  border-bottom: none;
-}
-
-.s-row.highlight-final {
-  background: #F0FDF4;
-  border-left: 4px solid #059669;
-}
-
-.s-row.highlight-final:hover {
-  background: #ECFDF5;
-}
-
-.s-day {
-  font-weight: 750;
-  color: #0F172A;
-  font-size: 0.88rem;
-}
-
-.s-amt {
-  font-weight: 800;
-  color: #0F172A;
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-variant-numeric: tabular-nums;
-  font-size: 0.96rem;
-  letter-spacing: -0.01em;
-}
-
-.s-amt.highlight {
-  color: #059669;
-  font-size: 1.08rem;
-}
-
-.status-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.02em;
-}
-
-.status-tag.green {
-  background: #ECFDF5;
-  color: #059669;
-  border: 1px solid #D1FAE5;
-}
-
-.status-tag.purple {
-  background: #FAF5FF;
-  color: #7C3AED;
-  border: 1px solid #EDE9FE;
-}
-
-.sched-footer {
-  background: #F8FAFC;
-  padding: 0.95rem 1.25rem;
-  border-top: 1px solid #E2E8F0;
-  font-size: 0.85rem;
-  color: #64748B;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  font-weight: 600;
-}
-
-.sched-footer strong {
-  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #0F172A;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* ==========================================================================
    RESPONSIVE MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -5568,21 +5254,12 @@
     gap: 2.5rem;
   }
 
-  .rm-split-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
   .metrics-banner-inner {
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
   }
 
   .admin-powers-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .rm-demo-display {
     grid-template-columns: 1fr;
   }
 
@@ -6419,7 +6096,6 @@ html {
 .plain-finance-stage-section,
 .architecture-section,
 .admin-powers-section,
-.repayment-modes-section,
 .solutions-section,
 .calculator-section,
 .metrics-banner-section,
@@ -6580,7 +6256,6 @@ html {
 /* Active Tabs, Scheme Pills & Toggles (#059669 Accent) */
 .stage-scheme-pill.active,
 .tab-nav-btn.active,
-.rm-toggle-btn.active,
 .calc-chip.active,
 .scheme-btn.active {
   background: #059669 !important;
@@ -6589,9 +6264,6 @@ html {
   box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24) !important;
 }
 
-.rm-toggle-btn.active strong,
-.rm-toggle-btn.active span,
-.rm-toggle-btn.active svg,
 .tab-nav-btn.active svg,
 .stage-scheme-pill.active svg {
   color: #FFFFFF !important;
@@ -6841,44 +6513,6 @@ html {
   color: #FFFFFF;
   font-size: 0.92rem;
   font-weight: 700;
-}
-
-.rm-mode-photo-strip {
-  position: relative;
-  width: 100%;
-  height: 145px;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 1rem;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
-  animation: stageMetricsSwap 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.rm-mode-photo-strip img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.rm-mode-photo-label {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 40%, rgba(15, 23, 42, 0.78) 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 12px 14px;
-}
-
-.rm-mode-photo-label span {
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: rgba(5, 150, 105, 0.92);
-  color: #FFFFFF;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
 }
 
 .calc-summary-photo {
@@ -7935,23 +7569,6 @@ html {
    13. UNIFIED HERO-WAVE PALETTE ACROSS ALL LOWER SCREENS
        Midnight Navy (#0F172A) + Ocean Blue (#0284C7) + Emerald (#059669)
    ========================================================================== */
-/* Repayment Modes Section */
-.rm-toggle-btn.active {
-  background: linear-gradient(135deg, #0F172A 0%, #0369A1 55%, #059669 100%) !important;
-  border-color: transparent !important;
-  box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.35) !important;
-}
-
-.rm-schedule-box.highlight {
-  border-color: rgba(5, 150, 105, 0.35) !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
-}
-
-.sched-tag.purple {
-  background: rgba(2, 132, 199, 0.12) !important;
-  color: #0284C7 !important;
-}
-
 /* Solutions Section */
 .tab-nav-btn.active {
   background: linear-gradient(135deg, #0F172A 0%, #0369A1 55%, #059669 100%) !important;

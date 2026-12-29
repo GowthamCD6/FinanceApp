@@ -1,9 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Play,
-  Pause,
-  RotateCcw,
   Plus,
   CheckCircle2,
   Clock,
@@ -21,7 +18,7 @@ const SCHEME_SCRIPTS = {
     url: 'portal.financeapp.io/admin/daily-100',
     actor: 'Admin',
     pageTitle: 'Daily 100-Day Route Ledger',
-    actionBtn: '+ New Advance',
+    actionBtn: 'New Advance',
     typingText: 'Merchant #M-8821 · ₹125',
     submitBtn: 'Dispatch',
     baseVolume: '₹3,84,125',
@@ -40,7 +37,7 @@ const SCHEME_SCRIPTS = {
     url: 'portal.financeapp.io/admin/weekly-chit',
     actor: 'Admin',
     pageTitle: 'Weekly Chit Syndicate Pool',
-    actionBtn: '+ Record Chit',
+    actionBtn: 'Record Chit',
     typingText: 'Chit #G-104 · ₹2,500',
     submitBtn: 'Verify',
     baseVolume: '₹9,97,500',
@@ -59,7 +56,7 @@ const SCHEME_SCRIPTS = {
     url: 'portal.financeapp.io/admin/monthly-sme',
     actor: 'Admin',
     pageTitle: 'Monthly SME Term Facilities',
-    actionBtn: '+ Post EMI',
+    actionBtn: 'Post EMI',
     typingText: 'SME #F-904 · ₹14,200',
     submitBtn: 'Settle',
     baseVolume: '₹4,82,35,800',
@@ -76,8 +73,6 @@ const SCHEME_SCRIPTS = {
   },
 };
 
-const LOOP_DURATION_MS = 8400;
-
 export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
   const cfg = SCHEME_SCRIPTS[scheme] || SCHEME_SCRIPTS.DAILY;
 
@@ -87,21 +82,16 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
   const submitBtnRef = useRef(null);
   const statusBadgeRef = useRef(null);
 
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [elapsedMs, setElapsedMs] = useState(0);
-
+  const [activeNavIdx, setActiveNavIdx] = useState(0);
+  const [hoveredTarget, setHoveredTarget] = useState(null); // 'new' | 'submit' | 'status' | null
   const [composerOpen, setComposerOpen] = useState(false);
   const [typedText, setTypedText] = useState('');
   const [newRowVisible, setNewRowVisible] = useState(false);
   const [newRowCleared, setNewRowCleared] = useState(false);
   const [zoomState, setZoomState] = useState({ scale: 1, x: 0, y: 0 });
-  const [cursorPos, setCursorPos] = useState({ x: 300, y: 90 });
+  const [cursorPos, setCursorPos] = useState({ x: 310, y: 95 });
   const [isClicking, setIsClicking] = useState(false);
   const [ripples, setRipples] = useState([]);
-  const [stepLabel, setStepLabel] = useState('1/4 · Opening entry');
-
-  const phaseFiredRef = useRef({ s1: false, s2: false, s3: false, s4: false });
-  const prevCycleRef = useRef(0);
 
   const getCenterInLayer = useCallback((el) => {
     const layer = layerRef.current;
@@ -123,115 +113,103 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
     setTimeout(() => setIsClicking(false), 180);
   }, []);
 
-  const resetSequence = useCallback(() => {
-    setElapsedMs(0);
-    setComposerOpen(false);
-    setTypedText('');
-    setNewRowVisible(false);
-    setNewRowCleared(false);
-    setZoomState({ scale: 1, x: 0, y: 0 });
-    setStepLabel('1/4 · Opening entry');
-    phaseFiredRef.current = { s1: false, s2: false, s3: false, s4: false };
-    requestAnimationFrame(() => {
-      if (newBtnRef.current) {
-        setCursorPos(getCenterInLayer(newBtnRef.current));
-      }
-    });
-  }, [getCenterInLayer]);
-
   useEffect(() => {
-    resetSequence();
-  }, [scheme, resetSequence]);
+    let cancelled = false;
+    const timers = [];
 
-  useEffect(() => {
-    if (!isPlaying) return;
+    const wait = (ms) =>
+      new Promise((resolve) => {
+        const id = setTimeout(resolve, ms);
+        timers.push(id);
+      });
 
-    let rafId = null;
-    let last = performance.now();
-
-    const tick = (now) => {
-      const dt = Math.min(60, now - last);
-      last = now;
-      setElapsedMs((prev) => (prev + dt) % LOOP_DURATION_MS);
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
-  }, [isPlaying]);
-
-  useEffect(() => {
-    if (elapsedMs < prevCycleRef.current) {
+    const resetAll = () => {
+      setActiveNavIdx(0);
+      setHoveredTarget(null);
       setComposerOpen(false);
       setTypedText('');
       setNewRowVisible(false);
       setNewRowCleared(false);
       setZoomState({ scale: 1, x: 0, y: 0 });
-      phaseFiredRef.current = { s1: false, s2: false, s3: false, s4: false };
-    }
-    prevCycleRef.current = elapsedMs;
+    };
 
-    if (elapsedMs >= 350 && !phaseFiredRef.current.s1) {
-      phaseFiredRef.current.s1 = true;
-      setStepLabel(`1/4 · Click ${cfg.actionBtn}`);
-      const pt = getCenterInLayer(newBtnRef.current);
-      setCursorPos(pt);
-      setTimeout(() => {
-        triggerClickAt(pt);
+    const runLoop = async () => {
+      while (!cancelled) {
+        resetAll();
+        await wait(450);
+        if (cancelled) break;
+
+        // Step 1: Glide to + New button & click
+        const ptNew = getCenterInLayer(newBtnRef.current);
+        setCursorPos(ptNew);
+        await wait(550);
+        if (cancelled) break;
+        setHoveredTarget('new');
+        await wait(160);
+        triggerClickAt(ptNew);
         setComposerOpen(true);
-        setZoomState({ scale: 1.035, x: 0, y: 6 });
-      }, 420);
-    }
+        setActiveNavIdx(1);
+        setZoomState({ scale: 1.035, x: -4, y: 6 });
 
-    if (elapsedMs >= 1450 && !phaseFiredRef.current.s2) {
-      phaseFiredRef.current.s2 = true;
-      setStepLabel('2/4 · Enter collection details');
-      requestAnimationFrame(() => {
-        const pt = getCenterInLayer(inputRef.current);
-        setCursorPos(pt);
-        setTimeout(() => triggerClickAt(pt), 360);
-      });
-    }
+        // Step 2: Glide to input, click, & type smoothly character-by-character
+        await wait(480);
+        if (cancelled) break;
+        const ptInput = getCenterInLayer(inputRef.current);
+        setHoveredTarget(null);
+        setCursorPos(ptInput);
+        await wait(480);
+        if (cancelled) break;
+        triggerClickAt(ptInput);
 
-    if (elapsedMs >= 1900 && elapsedMs < 4050 && composerOpen) {
-      const progress = Math.min(1, (elapsedMs - 1900) / 1850);
-      const count = Math.floor(progress * cfg.typingText.length);
-      const slice = cfg.typingText.slice(0, count);
-      if (slice !== typedText) setTypedText(slice);
-    }
+        for (let i = 1; i <= cfg.typingText.length; i++) {
+          if (cancelled) break;
+          setTypedText(cfg.typingText.slice(0, i));
+          await wait(55);
+        }
+        if (cancelled) break;
 
-    if (elapsedMs >= 4150 && !phaseFiredRef.current.s3) {
-      phaseFiredRef.current.s3 = true;
-      setTypedText(cfg.typingText);
-      setStepLabel(`3/4 · Submit (${cfg.submitBtn})`);
-      const pt = getCenterInLayer(submitBtnRef.current);
-      setCursorPos(pt);
-      setTimeout(() => {
-        triggerClickAt(pt);
+        // Step 3: Glide to Submit button & click
+        await wait(240);
+        const ptSubmit = getCenterInLayer(submitBtnRef.current);
+        setCursorPos(ptSubmit);
+        await wait(480);
+        if (cancelled) break;
+        setHoveredTarget('submit');
+        await wait(140);
+        triggerClickAt(ptSubmit);
+        setHoveredTarget(null);
         setNewRowVisible(true);
         setComposerOpen(false);
-        setZoomState({ scale: 1.035, x: 0, y: -10 });
-      }, 380);
-    }
+        setActiveNavIdx(3);
+        setZoomState({ scale: 1.035, x: -4, y: -12 });
 
-    if (elapsedMs >= 5500 && !phaseFiredRef.current.s4) {
-      phaseFiredRef.current.s4 = true;
-      setStepLabel('4/4 · Verify & reconcile ledger');
-      requestAnimationFrame(() => {
-        const pt = getCenterInLayer(statusBadgeRef.current);
-        setCursorPos(pt);
-        setTimeout(() => {
-          triggerClickAt(pt);
-          setNewRowCleared(true);
-          setZoomState({ scale: 1, x: 0, y: 0 });
-        }, 420);
-      });
-    }
-  }, [elapsedMs, cfg, composerOpen, typedText, getCenterInLayer, triggerClickAt]);
+        // Step 4: Glide to Pending pill & mark Completed
+        await wait(700);
+        if (cancelled) break;
+        const ptBadge = getCenterInLayer(statusBadgeRef.current);
+        setCursorPos(ptBadge);
+        await wait(560);
+        if (cancelled) break;
+        setHoveredTarget('status');
+        await wait(160);
+        triggerClickAt(ptBadge);
+        setHoveredTarget(null);
+        setNewRowCleared(true);
+        setActiveNavIdx(4);
+        setZoomState({ scale: 1, x: 0, y: 0 });
 
-  const progressPct = Math.min(100, (elapsedMs / LOOP_DURATION_MS) * 100);
+        // Hold completed state smoothly before next seamless cycle
+        await wait(2200);
+      }
+    };
+
+    runLoop();
+
+    return () => {
+      cancelled = true;
+      timers.forEach((id) => clearTimeout(id));
+    };
+  }, [scheme, cfg, getCenterInLayer, triggerClickAt]);
 
   return (
     <div className="apv-frame" aria-label="Interactive product walkthrough video">
@@ -242,8 +220,8 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
         </div>
         <div className="apv-url">{cfg.url}</div>
         <div className="apv-live-badge">
-          <span className={`apv-live-dot ${!isPlaying ? 'paused' : ''}`} />
-          <span>{isPlaying ? 'AUTO DEMO' : 'PAUSED'}</span>
+          <span className="apv-live-dot" />
+          <span>LIVE PORTAL</span>
         </div>
       </div>
 
@@ -257,16 +235,19 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
             x: zoomState.x,
             y: zoomState.y,
           }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="apv-app-shell">
             {/* Mini App Sidebar */}
             <div className="apv-app-sidebar">
-              <div className="apv-side-ico active"><LayoutDashboard size={13} /></div>
-              <div className="apv-side-ico"><Activity size={13} /></div>
-              <div className="apv-side-ico"><Users size={13} /></div>
-              <div className="apv-side-ico"><Wallet size={13} /></div>
-              <div className="apv-side-ico"><ShieldCheck size={13} /></div>
+              {[LayoutDashboard, Activity, Users, Wallet, ShieldCheck].map((IconComp, idx) => (
+                <div
+                  key={idx}
+                  className={`apv-side-ico ${activeNavIdx === idx ? 'active' : ''}`}
+                >
+                  <IconComp size={13} />
+                </div>
+              ))}
             </div>
 
             {/* Mini App Main Content */}
@@ -274,18 +255,24 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
               <div className="apv-app-topbar">
                 <div>
                   <span className="apv-app-kicker">{cfg.pageTitle}</span>
-                  <strong className="apv-app-vol">
+                  <motion.strong
+                    key={newRowCleared ? 'upd' : 'base'}
+                    className="apv-app-vol"
+                    initial={{ opacity: 0.65, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35 }}
+                  >
                     {newRowCleared ? cfg.updatedVolume : cfg.baseVolume}
-                  </strong>
+                  </motion.strong>
                 </div>
                 <button
                   ref={newBtnRef}
                   type="button"
                   tabIndex={-1}
-                  className={`apv-btn-new ${composerOpen ? 'active' : ''}`}
+                  className={`apv-btn-new ${composerOpen || hoveredTarget === 'new' ? 'active' : ''}`}
                 >
                   <Plus size={12} />
-                  <span>{cfg.actionBtn.replace('+ ', '')}</span>
+                  <span>{cfg.actionBtn}</span>
                 </button>
               </div>
 
@@ -311,9 +298,9 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
                   <motion.div
                     className="apv-composer"
                     initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    animate={{ opacity: 1, height: 'auto', marginBottom: 8 }}
+                    animate={{ opacity: 1, height: 'auto', marginBottom: 6 }}
                     exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <div ref={inputRef} className="apv-fake-input">
                       <span className={typedText ? 'has-text' : 'placeholder'}>
@@ -321,7 +308,12 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
                       </span>
                       <span className="apv-caret" />
                     </div>
-                    <button ref={submitBtnRef} type="button" tabIndex={-1} className="apv-btn-submit">
+                    <button
+                      ref={submitBtnRef}
+                      type="button"
+                      tabIndex={-1}
+                      className={`apv-btn-submit ${hoveredTarget === 'submit' ? 'hovered' : ''}`}
+                    >
                       <Send size={11} />
                       <span>{cfg.submitBtn}</span>
                     </button>
@@ -336,17 +328,17 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
                     <motion.div
                       key="new-row"
                       className={`apv-ledger-row ${newRowCleared ? 'cleared' : 'pending'}`}
-                      initial={{ opacity: 0, y: -10, scale: 0.97 }}
+                      initial={{ opacity: 0, y: -12, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
                     >
                       <span className="apv-row-id">{cfg.newRowId}</span>
                       <span className="apv-row-title">{cfg.newRowTitle}</span>
                       <strong className="apv-row-amt">{cfg.newRowAmt}</strong>
                       <span
                         ref={statusBadgeRef}
-                        className={`apv-status-pill ${newRowCleared ? 'is-cleared' : 'is-pending'}`}
+                        className={`apv-status-pill ${newRowCleared ? 'is-cleared' : 'is-pending'} ${hoveredTarget === 'status' ? 'is-hovered' : ''}`}
                       >
                         {newRowCleared ? (
                           <>
@@ -385,13 +377,13 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
               key={r.id}
               className="apv-click-ripple"
               style={{ left: r.x, top: r.y }}
-              initial={{ scale: 0.2, opacity: 0.85 }}
-              animate={{ scale: 2.4, opacity: 0 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
+              initial={{ scale: 0.25, opacity: 0.9 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
             />
           ))}
 
-          {/* Choreographed Actor SVG Cursor */}
+          {/* Choreographed Actor SVG Cursor with Spring Physics */}
           <motion.div
             className="apv-cursor"
             animate={{
@@ -400,11 +392,12 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
               scale: isClicking ? 0.84 : 1,
             }}
             transition={{
-              x: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
-              y: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
+              x: { type: 'spring', stiffness: 165, damping: 24, mass: 0.85 },
+              y: { type: 'spring', stiffness: 165, damping: 24, mass: 0.85 },
               scale: { duration: 0.14 },
             }}
           >
+            <span className="apv-cursor-halo" />
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="apv-cursor-svg">
               <path
                 d="M4 3L19.5 11.2L12.6 13.4L10.2 20.5L4 3Z"
@@ -417,38 +410,6 @@ export const AdminPromoVideo = ({ scheme = 'DAILY' }) => {
             <span className="apv-actor-tag">{cfg.actor}</span>
           </motion.div>
         </motion.div>
-      </div>
-
-      {/* 3. Minimal Video-Player Control Bar */}
-      <div className="apv-player-bar">
-        <button
-          type="button"
-          className="apv-ctrl-btn"
-          onClick={() => setIsPlaying((p) => !p)}
-          title={isPlaying ? 'Pause demo' : 'Play demo'}
-          aria-label={isPlaying ? 'Pause demo' : 'Play demo'}
-        >
-          {isPlaying ? <Pause size={12} /> : <Play size={12} />}
-        </button>
-
-        <button
-          type="button"
-          className="apv-ctrl-btn"
-          onClick={() => {
-            resetSequence();
-            setIsPlaying(true);
-          }}
-          title="Restart demo"
-          aria-label="Restart demo"
-        >
-          <RotateCcw size={12} />
-        </button>
-
-        <div className="apv-progress-track">
-          <div className="apv-progress-fill" style={{ width: `${progressPct}%` }} />
-        </div>
-
-        <span className="apv-step-caption">{stepLabel}</span>
       </div>
     </div>
   );

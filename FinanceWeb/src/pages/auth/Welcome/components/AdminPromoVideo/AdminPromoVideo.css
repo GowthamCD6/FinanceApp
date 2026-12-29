@@ -115,6 +115,7 @@
   display: grid;
   place-items: center;
   color: #64748B;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .apv-side-ico.active {
@@ -261,6 +262,12 @@
   font-size: 0.7rem;
   font-weight: 800;
   cursor: default;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.apv-btn-submit.hovered {
+  background: #34D399;
+  transform: scale(1.03);
 }
 
 /* Ledger Rows */
@@ -330,6 +337,11 @@
   border: 1px solid rgba(251, 191, 36, 0.4);
 }
 
+.apv-status-pill.is-pending.is-hovered {
+  transform: scale(1.06);
+  background: rgba(245, 158, 11, 0.32);
+}
+
 .apv-status-pill.is-cleared {
   background: rgba(5, 150, 105, 0.24);
   color: #6EE7B7;
@@ -364,6 +376,17 @@
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 
+.apv-cursor-halo {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  left: -5px;
+  top: -5px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .apv-actor-tag {
   margin-top: 14px;
   padding: 2px 7px;
@@ -375,53 +398,4 @@
   letter-spacing: 0.03em;
   white-space: nowrap;
   box-shadow: 0 3px 8px rgba(5, 150, 105, 0.45);
-}
-
-/* 3. Bottom Video Player Bar */
-.apv-player-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: rgba(0, 0, 0, 0.3);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.apv-ctrl-btn {
-  width: 24px;
-  height: 24px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #E2E8F0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.apv-ctrl-btn:hover {
-  background: rgba(5, 150, 105, 0.35);
-  border-color: rgba(52, 211, 153, 0.55);
-}
-
-.apv-progress-track {
-  flex: 1;
-  height: 4px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.apv-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #059669 0%, #34D399 100%);
-  border-radius: 9999px;
-}
-
-.apv-step-caption {
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: #94A3B8;
-  white-space: nowrap;
 }
