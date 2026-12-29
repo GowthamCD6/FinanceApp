@@ -1,10 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import logoImg from '../../../assets/logo-tight.png';
 import { LiquidHeroArtwork } from './components/LiquidHeroArtwork/LiquidHeroArtwork';
 import { HeroCardStack } from './components/HeroCardStack/HeroCardStack';
 import { AdminPromoVideo } from './components/AdminPromoVideo/AdminPromoVideo';
 import { ThreeVaultEnclave } from './components/ThreeVaultEnclave/ThreeVaultEnclave';
+import {
+  PixelVaultSprite,
+  PixelCoinStackSprite,
+  PixelChartSprite,
+  PixelShieldSprite,
+} from './components/PixelFinanceSprites/PixelFinanceSprites';
+import singleHeroImg from '../../../assets/singleHero.png';
 import singleBottomHeroImg from '../../../assets/singleBottomhero.png';
 import sphere1Img from '../../../assets/sphere-1.png';
 import sphere4Img from '../../../assets/sphere-4.png';
@@ -1091,6 +1099,11 @@ export const WelcomePage = () => {
           3. MULTI-TENANT ARCHITECTURE: 4-TIER GOVERNANCE
           ================================================================ */}
       <section className="architecture-section" id="multi-tenancy">
+        <div className="section-sprite-layer" aria-hidden="true">
+          <img src={singleHeroImg} alt="" className="sec-wave-sprite sec-wave-tr" draggable="false" />
+          <PixelShieldSprite className="sec-pos-tl" />
+          <PixelVaultSprite className="sec-pos-br" />
+        </div>
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
             <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
@@ -1352,6 +1365,11 @@ export const WelcomePage = () => {
           3B. ORG ADMIN POWERS: RATE CONFIGURATION & ADMIN DELEGATION
           ================================================================ */}
       <section className="admin-powers-section" id="admin-powers">
+        <div className="section-sprite-layer" aria-hidden="true">
+          <img src={singleBottomHeroImg} alt="" className="sec-wave-sprite sec-wave-bl" draggable="false" />
+          <PixelChartSprite className="sec-pos-tr" />
+          <PixelCoinStackSprite className="sec-pos-bl" />
+        </div>
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
             <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
@@ -1401,6 +1419,11 @@ export const WelcomePage = () => {
           5. SOLUTIONS: TAILORED FOR DAILY, WEEKLY & MONTHLY LENDING
           ================================================================ */}
       <section className="solutions-section" id="solutions">
+        <div className="section-sprite-layer" aria-hidden="true">
+          <img src={singleHeroImg} alt="" className="sec-wave-sprite sec-wave-tr" draggable="false" />
+          <PixelCoinStackSprite className="sec-pos-tl" />
+          <PixelVaultSprite className="sec-pos-br" />
+        </div>
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
             <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
@@ -1413,36 +1436,49 @@ export const WelcomePage = () => {
             </p>
           </div>
 
-          <div className="solutions-tabs-nav" data-reveal="fade-up" data-stagger="1">
-            <button
-              type="button"
-              className={`tab-nav-btn ${activeTab === 'daily' ? 'active' : ''}`}
-              onClick={() => setActiveTab('daily')}
-            >
-              <Activity size={18} />
-              <span>Daily Merchant Advance (100-Day)</span>
-            </button>
-            <button
-              type="button"
-              className={`tab-nav-btn ${activeTab === 'weekly' ? 'active' : ''}`}
-              onClick={() => setActiveTab('weekly')}
-            >
-              <Calendar size={18} />
-              <span>Weekly Chit & Market Loans</span>
-            </button>
-            <button
-              type="button"
-              className={`tab-nav-btn ${activeTab === 'vault' ? 'active' : ''}`}
-              onClick={() => setActiveTab('vault')}
-            >
-              <Wallet size={18} />
-              <span>Multi-Branch Vault Treasury</span>
-            </button>
+          <div className="solutions-tabs-nav" role="tablist" data-reveal="fade-up" data-stagger="1">
+            {[
+              { id: 'daily', label: 'Daily Merchant Advance (100-Day)', Icon: Activity },
+              { id: 'weekly', label: 'Weekly Chit & Market Loans', Icon: Calendar },
+              { id: 'vault', label: 'Multi-Branch Vault Treasury', Icon: Wallet },
+            ].map(({ id, label, Icon }) => {
+              const isActive = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`tab-nav-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => setActiveTab(id)}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="solActiveTab"
+                      className="tab-nav-pill-bg"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="tab-nav-btn-inner">
+                    <Icon size={17} />
+                    <span>{label}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="solution-content-card" data-reveal="scale-in" data-stagger="2">
+            <AnimatePresence mode="wait">
             {activeTab === 'daily' && (
-              <div className="solution-grid">
+              <motion.div
+                className="solution-grid"
+                key="sol-daily"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="solution-copy">
                   <div className="sol-tag">100-DAY BAZAAR AMORTIZATION</div>
                   <h3 className="sol-heading">Daily bazaar merchant advance with zero collection leakage</h3>
@@ -1463,6 +1499,20 @@ export const WelcomePage = () => {
                       <span><strong>Route Risk Engine:</strong> Auto-flags overdue accounts and optimizes field agent sweep orders.</span>
                     </li>
                   </ul>
+                  <div className="sol-kpi-strip">
+                    <div className="sol-kpi-item">
+                      <strong>99.4%</strong>
+                      <span>On-Time Recovery</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>58mm</strong>
+                      <span>Thermal Receipts</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>Offline</strong>
+                      <span>SQLite Sync Ready</span>
+                    </div>
+                  </div>
                   <button type="button" className="btn-sol-action" onClick={() => navigate('/login')}>
                     <span>Deploy Daily Advance Scheme</span>
                     <ArrowRight size={16} />
@@ -1472,7 +1522,8 @@ export const WelcomePage = () => {
                 <div className="solution-preview-box">
                   <div className="solution-photo-banner">
                     <img src={financeDailyMerchantImg} alt="Daily Merchant Advance Operations" />
-                    <span className="solution-photo-caption">Doorstep Merchant POS & Thermal Receipt Collection</span>
+                    <span className="solution-photo-live"><span className="live-dot" /> LIVE ROUTE</span>
+                    <span className="solution-photo-caption">Doorstep Merchant POS &amp; Thermal Receipt Collection</span>
                   </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
@@ -1526,11 +1577,18 @@ export const WelcomePage = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {activeTab === 'weekly' && (
-              <div className="solution-grid">
+              <motion.div
+                className="solution-grid"
+                key="sol-weekly"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="solution-copy">
                   <div className="sol-tag">WEEKLY CHIT FUND MANAGEMENT</div>
                   <h3 className="sol-heading">Weekly chit fund tracking and auction ledger administration</h3>
@@ -1551,6 +1609,20 @@ export const WelcomePage = () => {
                       <span><strong>Early Settlement Waivers:</strong> Instant zero-dues computation when borrowers pay off the lump sum before tenure ends.</span>
                     </li>
                   </ul>
+                  <div className="sol-kpi-strip">
+                    <div className="sol-kpi-item">
+                      <strong>₹10L+</strong>
+                      <span>Syndicate Pools</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>Auto</strong>
+                      <span>Dividend Ledger</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>1-Click</strong>
+                      <span>Early Settle Waiver</span>
+                    </div>
+                  </div>
                   <button type="button" className="btn-sol-action" onClick={() => navigate('/login')}>
                     <span>Deploy Weekly Chit Scheme</span>
                     <ArrowRight size={16} />
@@ -1560,7 +1632,8 @@ export const WelcomePage = () => {
                 <div className="solution-preview-box">
                   <div className="solution-photo-banner">
                     <img src={financeWeeklyChitImg} alt="Weekly Chit Syndicate Governance" />
-                    <span className="solution-photo-caption">Weekly Chit Syndicate Auctions & Dividend Ledgers</span>
+                    <span className="solution-photo-live"><span className="live-dot" /> AUCTION CYCLE</span>
+                    <span className="solution-photo-caption">Weekly Chit Syndicate Auctions &amp; Dividend Ledgers</span>
                   </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
@@ -1607,11 +1680,18 @@ export const WelcomePage = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
 
             {activeTab === 'vault' && (
-              <div className="solution-grid">
+              <motion.div
+                className="solution-grid"
+                key="sol-vault"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <div className="solution-copy">
                   <div className="sol-tag">DOUBLE-ENTRY TREASURY</div>
                   <h3 className="sol-heading">Sovereign vault balancing across all physical branch safes</h3>
@@ -1632,6 +1712,20 @@ export const WelcomePage = () => {
                       <span><strong>Audit-Ready Ledger:</strong> Export RBI and tax-ready journal vouchers in Excel and PDF formats instantly.</span>
                     </li>
                   </ul>
+                  <div className="sol-kpi-strip">
+                    <div className="sol-kpi-item">
+                      <strong>₹84.2L</strong>
+                      <span>Liquid Treasury</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>0.00</strong>
+                      <span>Ledger Variance</span>
+                    </div>
+                    <div className="sol-kpi-item">
+                      <strong>Dual</strong>
+                      <span>Custody Signoff</span>
+                    </div>
+                  </div>
                   <button type="button" className="btn-sol-action" onClick={() => navigate('/login')}>
                     <span>Deploy Multi-Branch Vault</span>
                     <ArrowRight size={16} />
@@ -1641,7 +1735,8 @@ export const WelcomePage = () => {
                 <div className="solution-preview-box">
                   <div className="solution-photo-banner">
                     <img src={financeMonthlyVaultImg} alt="Multi-Branch Treasury Vault" />
-                    <span className="solution-photo-caption">Centralized Double-Entry Branch Safe & Treasury Hub</span>
+                    <span className="solution-photo-live"><span className="live-dot" /> VAULT SYNCED</span>
+                    <span className="solution-photo-caption">Centralized Double-Entry Branch Safe &amp; Treasury Hub</span>
                   </div>
                   <div className="mini-ledger-card">
                     <div className="ml-header">
@@ -1650,26 +1745,35 @@ export const WelcomePage = () => {
                     </div>
                     <div className="vault-split-summary">
                       <div className="v-stat-item">
-                        <span className="v-label">Physical Cash in Branch Safes</span>
+                        <div className="v-stat-top">
+                          <span className="v-label">Physical Cash in Branch Safes</span>
+                          <span className="v-share">29.5%</span>
+                        </div>
                         <span className="v-amount">₹24,80,000.00</span>
+                        <div className="v-bar-track"><div className="v-bar-fill emerald" style={{ width: '29.5%' }} /></div>
                       </div>
                       <div className="v-stat-item">
-                        <span className="v-label">Bank Accounts / UPI Balance</span>
+                        <div className="v-stat-top">
+                          <span className="v-label">Bank Accounts / UPI Balance</span>
+                          <span className="v-share sky">70.5%</span>
+                        </div>
                         <span className="v-amount">₹59,40,500.00</span>
+                        <div className="v-bar-track"><div className="v-bar-fill sky" style={{ width: '70.5%' }} /></div>
                       </div>
                     </div>
                     <div className="vault-audit-row">
-                      <ShieldCheck size={16} color="#059669" />
+                      <ShieldCheck size={16} color="#34D399" />
                       <span>Double-Entry Balancing: <strong>Zero Discrepancy Verified</strong></span>
                     </div>
                     <div className="ml-footer">
                       <span>Total Liquid Treasury: <strong>₹84,20,500.00</strong></span>
-                      <span>Status: <strong style={{ color: '#059669' }}>100% Balanced</strong></span>
+                      <span>Status: <strong className="ml-footer-ok">100% Balanced</strong></span>
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </div>
       </section>
@@ -1678,6 +1782,11 @@ export const WelcomePage = () => {
           6. INTERACTIVE LOAN CALCULATOR
           ================================================================ */}
       <section className="calculator-section" id="calculator">
+        <div className="section-sprite-layer" aria-hidden="true">
+          <img src={singleBottomHeroImg} alt="" className="sec-wave-sprite sec-wave-bl" draggable="false" />
+          <PixelChartSprite className="sec-pos-tl" />
+          <PixelCoinStackSprite className="sec-pos-br" />
+        </div>
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
             <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
@@ -1817,22 +1926,16 @@ export const WelcomePage = () => {
             {/* Breakdown Card */}
             <div className="calc-summary-column" data-reveal="fade-right">
               <div className="summary-card">
-                <div className="calc-summary-photo">
-                  <img
-                    src={
-                      calcScheme === 'DAILY'
-                        ? financeDailyMerchantImg
-                        : calcScheme === 'WEEKLY'
-                        ? financeWeeklyChitImg
-                        : financeMonthlyVaultImg
-                    }
-                    alt={`${calcScheme} Lending Scheme`}
-                  />
-                  <span className="calc-photo-badge">{calcScheme} LENDING ENGINE</span>
+                <div className="calc-summary-top-bar">
+                  <div className="calc-scheme-indicator">
+                    <span className="live-dot" />
+                    <span>{calcScheme} LENDING ENGINE</span>
+                  </div>
+                  <span className="rate-badge">{calcInterestRate}% Configured Fee</span>
                 </div>
                 <div className="summary-header">
                   <span className="summary-badge">SIMULATED SCHEDULE</span>
-                  <span className="rate-badge">{calcInterestRate}% Configured Fee</span>
+                  <span className="calc-tenure-pill">{calcTenure} {calcScheme === 'DAILY' ? 'Days' : calcScheme === 'WEEKLY' ? 'Weeks' : 'Months'}</span>
                 </div>
 
                 <div className="summary-stat-row">
@@ -1881,6 +1984,10 @@ export const WelcomePage = () => {
                   <span>Disburse in Portal</span>
                   <ArrowRight size={16} />
                 </button>
+                <div className="calc-compliance-note">
+                  <ShieldCheck size={14} />
+                  <span>Indicative flat-yield schedule · Fully configurable per tenant organization</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1896,21 +2003,25 @@ export const WelcomePage = () => {
             <div className="metric-box" data-reveal="fade-up" data-stagger="1">
               <div className="metric-big-num">{metricCounts.orgs}+</div>
               <div className="metric-small-label">Finance Organizations Supported</div>
+              <div className="metric-sub-note">Independent NBFC &amp; chit workspaces</div>
               <div className="metric-progress-bar"><span /></div>
             </div>
             <div className="metric-box" data-reveal="fade-up" data-stagger="2">
               <div className="metric-big-num">₹{metricCounts.cr} Cr+</div>
               <div className="metric-small-label">Circulating Portfolio Deployed</div>
+              <div className="metric-sub-note">Tracked in double-entry vaults</div>
               <div className="metric-progress-bar"><span /></div>
             </div>
             <div className="metric-box" data-reveal="fade-up" data-stagger="3">
               <div className="metric-big-num">{metricCounts.recovery.toFixed(1)}%</div>
               <div className="metric-small-label">On-Time Daily Recovery Rate</div>
+              <div className="metric-sub-note">Verified bazaar field sweeps</div>
               <div className="metric-progress-bar"><span /></div>
             </div>
             <div className="metric-box" data-reveal="fade-up" data-stagger="4">
               <div className="metric-big-num">{metricCounts.isolation}%</div>
               <div className="metric-small-label">Tenant Cryptographic Isolation</div>
+              <div className="metric-sub-note">UUID row-level data boundaries</div>
               <div className="metric-progress-bar"><span /></div>
             </div>
           </div>
@@ -1921,6 +2032,11 @@ export const WelcomePage = () => {
           8. FAQ SECTION
           ================================================================ */}
       <section className="faq-section" id="faq">
+        <div className="section-sprite-layer" aria-hidden="true">
+          <img src={singleHeroImg} alt="" className="sec-wave-sprite sec-wave-tr" draggable="false" />
+          <PixelShieldSprite className="sec-pos-tl" />
+          <PixelChartSprite className="sec-pos-br" />
+        </div>
         <div className="standard-container">
           <div className="section-header" data-reveal="fade-up">
             <div className="stage-editorial-eyebrow" style={{ justifyContent: 'center' }}>
@@ -1943,6 +2059,29 @@ export const WelcomePage = () => {
                   <p>Isolated cryptographic workspaces, custom subdomains, and 24/7 institutional support.</p>
                 </div>
               </div>
+              <div className="faq-trust-badges">
+                <div className="faq-trust-item">
+                  <Lock size={16} />
+                  <div>
+                    <strong>AES-256 Encrypted</strong>
+                    <span>End-to-end borrower &amp; OTP security</span>
+                  </div>
+                </div>
+                <div className="faq-trust-item">
+                  <Layers size={16} />
+                  <div>
+                    <strong>Strict Multi-Tenancy</strong>
+                    <span>Zero cross-organization visibility</span>
+                  </div>
+                </div>
+                <div className="faq-trust-item">
+                  <FileCheck size={16} />
+                  <div>
+                    <strong>Audit-Ready Vouchers</strong>
+                    <span>Export RBI &amp; tax-ready PDF/Excel</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div className="faq-accordion-list">
@@ -1958,19 +2097,64 @@ export const WelcomePage = () => {
                   className="faq-toggle-btn"
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
                 >
-                  <span>{faq.q}</span>
+                  <span className="faq-q-wrap">
+                    <span className="faq-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{faq.q}</span>
+                  </span>
                   <ChevronDown
                     size={18}
                     className="faq-arrow-icon"
                   />
                 </button>
-                {openFaq === idx && (
-                  <div className="faq-content-body">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {openFaq === idx && (
+                    <motion.div
+                      className="faq-content-body"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <p>{faq.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          9. EXECUTIVE PRE-FOOTER CALL TO ACTION
+          ================================================================ */}
+      <section className="exec-cta-section">
+        <div className="standard-container">
+          <div className="exec-cta-card" data-reveal="fade-up">
+            <div className="exec-cta-copy">
+              <span className="exec-cta-eyebrow">READY TO LAUNCH</span>
+              <h2>Bring institutional discipline to every branch and field route</h2>
+              <p>
+                Provision your isolated finance workspace with custom interest rules, offline collector apps, and double-entry safe reconciliation in under a minute.
+              </p>
+            </div>
+            <div className="exec-cta-actions">
+              <button
+                type="button"
+                className="btn-exec-primary"
+                onClick={() => navigate('/signup')}
+              >
+                <span>Create Tenant Workspace</span>
+                <ArrowRight size={16} />
+              </button>
+              <button
+                type="button"
+                className="btn-exec-secondary"
+                onClick={() => navigate('/login')}
+              >
+                <span>Sign In to Portal</span>
+              </button>
             </div>
           </div>
         </div>
